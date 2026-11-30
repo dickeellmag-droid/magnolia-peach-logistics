@@ -724,7 +724,6 @@ const CHECKLIST = [
   { cat:"Safety",    label:"Fire extinguisher present and charged" },
   { cat:"Safety",    label:"First aid kit present" },
   { cat:"Safety",    label:"Reflective warning devices present" },
-  { cat:"Documents", label:"BOL, delivery instructions and MPL contact on hand" },
 ];
 
 let currentDriver = null;
@@ -880,7 +879,8 @@ $("dp-submit-checklist-btn").addEventListener("click", function(){
     "PRE-TRIP CHECKLIST\n"+
     checklistLines+"\n"+
     "──────────────────────\n"+
-    flagLine;
+    flagLine+"\n"+
+    (concern ? "──────────────────────\nDRIVER NOTE: "+concern : "");
 
   if(window.emailjs){
     emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
