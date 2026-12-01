@@ -9,7 +9,7 @@
   --bg: #ffffff;
   --bg-mid: #ffffff;
   --rose: #00702D;
-  --rose-dark: #004d1f;
+  --rose-dark: #00702D;
   --gold: #FDD00D;
   --ink: #0A0F1E;
   --body-text: #0A0F1E;
@@ -330,7 +330,7 @@ textarea { resize: vertical; min-height: 110px; }
 .result-val { font-weight: 600; color: var(--ink); }
 .status-chip { display: inline-block; padding: 0.2rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
 .status-delivered { background: #ffffff; color: #00702D; border: 1px solid #00702D; }
-.status-transit { background: #ffffff; color: #004d1f; border: 1px solid #004d1f; }
+.status-transit { background: #ffffff; color: #00702D; border: 1px solid #00702D; }
 .status-pending { background: #ffffff; color: var(--rose-dark); border: 1px solid var(--rose-dark); }
 .error-msg { color: #00702D; font-size: 0.85rem; margin-top: 0.6rem; display: none; }
 
@@ -473,7 +473,7 @@ footer::after {
   <ul class="nav-links" id="navLinks">
     <li><a href="#" onclick="showPage('home'); return false;" id="nav-home" class="active">Home</a></li>
     <li><a href="#" onclick="showPage('services'); return false;" id="nav-services">Services</a></li>
-    <li><a href="#" onclick="showPage('clients'); return false;" id="nav-clients">Shipment Support</a></li>
+    <li><a href="#" onclick="showPage('clients'); return false;" id="nav-clients">Clients</a></li>
     <li><a href="#" onclick="showPage('drivers'); return false;" id="nav-drivers">Drivers</a></li>
     <li><a href="#" onclick="showPage('hiring'); return false;" id="nav-hiring">We're Hiring</a></li>
     <li><a href="#" onclick="showPage('about'); return false;" id="nav-about">About</a></li>
@@ -581,437 +581,685 @@ footer::after {
 </div>
 
 <!-- DRIVERS -->
+<!-- jsPDF for PDF generation in driver portal -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <div class="page" id="page-drivers">
-  <section style="padding-top:3rem;padding-bottom:3rem;">
-    <div class="section-inner">
 
-      <!-- LOGIN -->
-      <div id="dp-login" style="max-width:440px;margin:0 auto;">
-        <p class="section-label" style="text-align:center;">Secure Access</p>
-        <h2 class="section-title" style="text-align:center;">Driver Portal</h2>
-        <div class="form-card" style="margin-top:1.5rem;">
-          <div class="form-group" style="margin-bottom:1.2rem;">
-            <label for="dp-code">Access Code</label>
-            <input type="password" id="dp-code" placeholder="Enter your code" style="letter-spacing:0.12em;">
-          </div>
-          <button class="submit-btn" id="dp-enter-btn" style="width:100%;">Enter Portal</button>
-          <p id="dp-code-err" style="color:#c0392b;font-size:0.82rem;margin-top:0.7rem;display:none;text-align:center;">Incorrect code. Contact dispatch.</p>
-          <p style="font-size:0.75rem;color:#A0AECF;margin-top:1rem;text-align:center;">Need your code? Contact MPL dispatch.</p>
-        </div>
-      </div>
-
-      <!-- STEP PILLS -->
-      <div id="dp-steps" style="display:none;max-width:660px;margin:0 auto 1.5rem;">
-        <div style="display:flex;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;font-size:0.72rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;">
-          <div id="dp-pill-1" style="flex:1;padding:0.65rem 0.4rem;text-align:center;background:var(--rose);color:#fff;border-right:1px solid var(--border);">Pre-Trip</div>
-          <div id="dp-pill-2" style="flex:1;padding:0.65rem 0.4rem;text-align:center;background:#fff;color:#A0AECF;">BOL</div>
-        </div>
-      </div>
-
-      <!-- STEP 1: CHECKLIST -->
-      <div id="dp-step-checklist" style="display:none;max-width:660px;margin:0 auto;">
-        <div class="form-card">
-          <p class="section-label">Step 1 of 2 — Pre-Trip Inspection</p>
-          <h3 style="font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:0.05em;color:var(--ink);margin-bottom:0.3rem;" id="dp-load-label"></h3>
-          <p style="font-size:0.82rem;color:#A0AECF;margin-bottom:1.2rem;">Mark every item. All 15 must be reviewed before submitting.</p>
-          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.2rem;">
-            <div style="flex:1;height:5px;background:var(--border);border-radius:10px;overflow:hidden;">
-              <div id="dp-prog-bar" style="height:100%;background:var(--rose);border-radius:10px;width:0%;transition:width 0.25s;"></div>
-            </div>
-            <span id="dp-prog-label" style="font-size:0.75rem;font-weight:700;color:#A0AECF;white-space:nowrap;">0 / 15</span>
-          </div>
-          <div id="dp-checklist-items"></div>
-          <div id="dp-bad-warning" style="display:none;background:#fff8e1;border:1.5px solid var(--gold);border-radius:8px;padding:0.75rem 1rem;font-size:0.82rem;color:var(--ink);margin-top:1rem;line-height:1.5;"></div>
-          <div class="form-group" style="margin-top:1.2rem;">
-            <label for="dp-concern-text">Concerns / Notes <span style="font-weight:400;color:#A0AECF;">(optional)</span></label>
-            <textarea id="dp-concern-text" placeholder="Flag anything before your run — mechanical, cargo, safety..." style="min-height:80px;"></textarea>
-          </div>
-          <button id="dp-submit-checklist-btn" class="submit-btn" style="width:100%;margin-top:1rem;opacity:0.4;cursor:not-allowed;" disabled>Submit Checklist</button>
-          <div id="dp-checklist-sending" style="display:none;text-align:center;color:#A0AECF;font-size:0.82rem;margin-top:0.75rem;">Submitting...</div>
-          <div id="dp-checklist-ok" style="display:none;background:#e8f5ed;color:#00702D;border:1.5px solid #00702D;border-radius:10px;padding:1rem;text-align:center;font-weight:600;margin-top:1rem;"></div>
-        </div>
-      </div>
-
-      <!-- STEP 2: BOL -->
-      <div id="dp-step-bol" style="display:none;max-width:660px;margin:0 auto;">
-        <div class="form-card">
-          <p class="section-label">Step 2 of 2 — Bill of Lading</p>
-          <div style="background:var(--rose);border-radius:10px;padding:0.9rem 1.2rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:1.4rem;">
-            <div>
-              <div style="font-size:0.65rem;letter-spacing:0.09em;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:2px;">Load Reference</div>
-              <div id="dp-bol-num" style="font-size:1.15rem;font-weight:700;color:#fff;letter-spacing:0.04em;"></div>
-            </div>
-            <div id="dp-bol-date" style="font-size:0.75rem;color:rgba(255,255,255,0.7);text-align:right;line-height:1.6;"></div>
-          </div>
-
-          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:3px;margin-bottom:0.9rem;">Driver</div>
-          <div class="form-grid" style="margin-bottom:1.2rem;">
-            <div class="form-group"><label for="bol-driver">Driver Name</label><input type="text" id="bol-driver" placeholder="Full name"></div>
-            <div class="form-group"><label for="bol-truck">Truck / Unit #</label><input type="text" id="bol-truck" placeholder="e.g. MPL-01"></div>
-          </div>
-
-          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:3px;margin-bottom:0.9rem;">Route</div>
-          <div class="form-grid" style="margin-bottom:1.2rem;">
-            <div class="form-group"><label for="bol-pickup">Pickup City</label><input type="text" id="bol-pickup" placeholder="City, ST"></div>
-            <div class="form-group"><label for="bol-delivery">Delivery City</label><input type="text" id="bol-delivery" placeholder="City, ST"></div>
-          </div>
-
-          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:3px;margin-bottom:0.9rem;">Client &amp; Cargo</div>
-          <div class="form-grid" style="margin-bottom:1.2rem;">
-            <div class="form-group"><label for="bol-client">Client Name</label><input type="text" id="bol-client" placeholder="Company or person"></div>
-            <div class="form-group"><label for="bol-pieces">Pieces / Pallets</label><input type="text" id="bol-pieces" placeholder="e.g. 12 pallets"></div>
-          </div>
-
-          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:3px;margin-bottom:0.9rem;">Client Signature</div>
-          <div style="border:1.5px solid var(--border);border-radius:8px;overflow:hidden;position:relative;background:#fafafa;margin-bottom:0.5rem;">
-            <canvas id="dp-sig" style="display:block;width:100%;height:140px;touch-action:none;cursor:crosshair;"></canvas>
-            <div id="dp-sig-hint" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#A0AECF;font-size:0.82rem;pointer-events:none;">Sign here</div>
-          </div>
-          <div style="display:flex;justify-content:flex-end;margin-bottom:1.2rem;">
-            <button id="dp-sig-clear" style="background:none;border:1px solid var(--border);border-radius:6px;padding:0.3rem 0.8rem;font-size:0.75rem;cursor:pointer;color:#A0AECF;">Clear</button>
-          </div>
-
-          <button id="dp-bol-submit-btn" class="submit-btn" style="width:100%;">Submit BOL</button>
-          <div id="dp-bol-sending" style="display:none;text-align:center;color:#A0AECF;font-size:0.82rem;margin-top:0.75rem;">Submitting...</div>
-          <div id="dp-bol-ok" style="display:none;background:#e8f5ed;color:#00702D;border:1.5px solid #00702D;border-radius:10px;padding:1rem;text-align:center;font-weight:600;margin-top:1rem;">Load closed. BOL submitted to dispatch.</div>
-        </div>
-        <p style="font-size:0.75rem;color:#A0AECF;text-align:center;margin-top:1rem;">Magnolia Peach Logistics LLC — USDOT# 8904308</p>
-      </div>
-
-    </div>
-  </section>
-</div>
-
+<!-- DRIVER PORTAL CSS (scoped) -->
 <style>
-.dp-check-row{display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0.85rem;border:1.5px solid var(--border);border-radius:8px;margin-bottom:0.45rem;transition:border-color 0.15s,background 0.15s;}
-.dp-check-row.dp-ok{border-color:#00702D;background:#f0faf4;}
-.dp-check-row.dp-bad{border-color:#c0392b;background:#fdf5f5;}
-.dp-check-label{font-size:0.86rem;color:var(--ink);flex:1;padding-right:0.75rem;line-height:1.4;}
-.dp-check-cat{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#A0AECF;display:block;margin-bottom:1px;}
-.dp-toggle-grp{display:flex;gap:0.35rem;flex-shrink:0;}
-.dp-tbtn{width:38px;height:34px;border-radius:7px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:0.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#A0AECF;transition:background 0.12s,border-color 0.12s,color 0.12s;}
-.dp-tbtn.dp-ok-sel{background:#00702D;border-color:#00702D;color:#fff;}
-.dp-tbtn.dp-bad-sel{background:#c0392b;border-color:#c0392b;color:#fff;}
+/* ── DRIVER PORTAL STYLES ──────────────────────────────────────────────── */
+.dp-wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.dp-gate {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 70vh; padding: 2rem 0;
+}
+.dp-gate-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 420px; width: 100%;
+  text-align: center;
+}
+.dp-gate-logo {
+  width: 60px; height: 60px;
+  background: var(--rose-dark);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+}
+.dp-gate-logo span {
+  font-weight: 700; font-size: 0.95rem;
+  color: var(--gold); letter-spacing: 0.08em;
+}
+.dp-gate-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.3rem;
+}
+.dp-gate-sub {
+  font-size: 0.82rem; color: var(--rose);
+  font-weight: 500; margin-bottom: 1.8rem;
+}
+
+/* Step nav */
+.dp-step-nav {
+  display: flex; gap: 0; margin-bottom: 1.5rem;
+  border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.dp-step-btn {
+  flex: 1; padding: 0.6rem 0.5rem;
+  border: none; background: none; cursor: default;
+  font-size: 0.72rem; font-weight: 500;
+  color: #888; text-align: center; line-height: 1.3;
+  border-right: 1.5px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.dp-step-btn:last-child { border-right: none; }
+.dp-step-btn .dp-step-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: #eee; color: #888;
+  font-size: 0.7rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.dp-step-btn.active { background: var(--rose); color: #fff; }
+.dp-step-btn.active .dp-step-num { background: rgba(255,255,255,0.3); color: #fff; }
+.dp-step-btn.done { background: #ffffff; color: var(--rose); border-top: 2px solid var(--rose); }
+.dp-step-btn.done .dp-step-num { background: var(--rose); color: #fff; }
+
+/* Load banner */
+.dp-load-banner {
+  background: var(--rose-dark);
+  border-radius: 10px;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1.2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.dp-load-label {
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(253,208,13,0.7); margin-bottom: 2px;
+}
+.dp-load-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem; font-weight: 600;
+  color: var(--gold); letter-spacing: 0.02em;
+}
+.dp-load-driver {
+  font-size: 0.75rem; color: rgba(255,255,255,0.65);
+  font-weight: 500; text-align: right;
+}
+
+/* Cards */
+.dp-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-top: 3px solid var(--rose);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.dp-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 1rem;
+}
+
+/* Forms */
+.dp-field { margin-bottom: 1rem; }
+.dp-field label {
+  display: block; font-size: 0.78rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+.dp-field input, .dp-field select, .dp-field textarea {
+  width: 100%; padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  background: #fff; color: var(--ink);
+  outline: none; transition: border-color 0.15s;
+}
+.dp-field input:focus, .dp-field select:focus, .dp-field textarea:focus {
+  border-color: var(--rose);
+}
+.dp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.dp-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+
+/* Checklist */
+.dp-checklist { list-style: none; }
+.dp-checklist li {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.88rem; cursor: pointer;
+  transition: background 0.1s;
+}
+.dp-checklist li:hover { background: #f7f9fb; }
+.dp-checklist li input[type=checkbox] {
+  width: 18px; height: 18px; accent-color: var(--rose);
+  flex-shrink: 0; cursor: pointer;
+}
+.dp-checklist-group { margin-bottom: 1rem; }
+.dp-checklist-group-title {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.4rem;
+}
+
+/* Photo upload */
+.dp-photo-area {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.dp-photo-area:hover { border-color: var(--rose); background: #f8fffe; }
+.dp-photo-area input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.dp-photo-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.dp-photo-label { font-size: 0.85rem; font-weight: 600; color: var(--rose); }
+.dp-photo-sub { font-size: 0.75rem; color: #888; margin-top: 0.25rem; }
+.dp-photo-thumbs {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem;
+}
+.dp-photo-thumbs img {
+  width: 70px; height: 70px; object-fit: cover;
+  border-radius: 6px; border: 1.5px solid var(--border);
+}
+
+/* Status messages */
+.dp-success {
+  background: #ffffff; border: 1.5px solid var(--rose);
+  border-radius: 10px; padding: 1.5rem;
+  text-align: center; display: none;
+}
+.dp-success h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; color: var(--rose); margin-bottom: 0.5rem;
+}
+.dp-error {
+  background: #fff0f0; border: 1.5px solid #c62828;
+  color: #c62828; border-radius: 8px;
+  padding: 0.75rem 1rem; font-size: 0.85rem;
+  margin-top: 0.75rem; display: none;
+}
+.dp-loader { text-align: center; padding: 0.75rem; display: none; color: var(--rose); font-size: 0.85rem; }
+.dp-section-label {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.5rem;
+}
+.dp-screen { display: none; }
+.dp-screen.active { display: block; }
 </style>
 
-<script>
-document.addEventListener("DOMContentLoaded", function(){
+<div class="dp-wrap">
 
-const EMAILJS_SVC  = "service_qcks0nt";
-const EMAILJS_TPL  = "template_76xpuml";
-const EMAILJS_KEY  = "fPv0uJyUx_yAf4_zl";
-
-const DRIVERS = {
-  "MPL11": { name: "Driver 1" },
-  "MPL22": { name: "Driver 2" },
-  "MPL33": { name: "Driver 3" },
-  "MPL44": { name: "Driver 4" },
-  "MPL55": { name: "Driver 5" },
-};
-
-const CHECKLIST = [
-  { cat:"Lights",    label:"Headlights, taillights and turn signals" },
-  { cat:"Lights",    label:"Hazard lights functional" },
-  { cat:"Truck",     label:"Brakes — feel normal, no grinding or pull" },
-  { cat:"Truck",     label:"Tires — pressure and condition, no visible damage" },
-  { cat:"Truck",     label:"Mirrors — clean and properly adjusted" },
-  { cat:"Truck",     label:"Windshield clean, wipers functional" },
-  { cat:"Truck",     label:"Engine oil and fluid levels checked" },
-  { cat:"Cargo",     label:"Liftgate operational — tested before departure" },
-  { cat:"Cargo",     label:"Cargo area clean and free of debris" },
-  { cat:"Cargo",     label:"Load bars and straps present and in good condition" },
-  { cat:"Cargo",     label:"Pallet jack present and functional" },
-  { cat:"Safety",    label:"Fire extinguisher present and charged" },
-  { cat:"Safety",    label:"First aid kit present" },
-  { cat:"Safety",    label:"Reflective warning devices present" },
-];
-
-let currentDriver = null;
-let currentLoadId = null;
-let dpStates = {};
-let sigCanvas, sigCtx, sigDrawing = false, sigHasMark = false;
-
-function $(id){ return document.getElementById(id); }
-
-function newLoadId(driverCode){
-  var now = new Date();
-  var d = now.getFullYear()+""+String(now.getMonth()+1).padStart(2,"0")+""+String(now.getDate()).padStart(2,"0");
-  var r = String(Math.floor(Math.random()*900)+100);
-  return driverCode+"-"+d+"-"+r;
-}
-
-// LOGIN
-function checkDPCode(){
-  var v = $("dp-code").value.trim().toUpperCase();
-  $("dp-code-err").style.display = "none";
-  if(DRIVERS[v]){
-    currentDriver = v;
-    // Check localStorage for a saved session from today
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem("mpl_session_"+v) || "null"); } catch(e){}
-    var today = new Date().toISOString().slice(0,10);
-    if(saved && saved.date === today && saved.checklistDone && saved.loadId){
-      // Resume — skip straight to BOL
-      currentLoadId = saved.loadId;
-      $("dp-login").style.display = "none";
-      $("dp-steps").style.display = "block";
-      $("dp-load-label").textContent = "Load: "+currentLoadId;
-      dpStates = {};
-      initBOL();
-      showStep(2);
-    } else {
-      // Fresh start
-      currentLoadId = newLoadId(v);
-      try { localStorage.setItem("mpl_session_"+v, JSON.stringify({date:today, loadId:currentLoadId, checklistDone:false})); } catch(e){}
-      $("dp-login").style.display = "none";
-      $("dp-steps").style.display = "block";
-      $("dp-load-label").textContent = "Load: "+currentLoadId;
-      dpStates = {};
-      initChecklist();
-      showStep(1);
-    }
-  } else {
-    $("dp-code-err").style.display = "block";
-    $("dp-code").value = "";
-  }
-}
-window.checkDPCode = checkDPCode;
-var dpEnterBtn = $("dp-enter-btn");
-if(dpEnterBtn) dpEnterBtn.addEventListener("click", checkDPCode);
-var dpCodeEl = $("dp-code");
-if(dpCodeEl) dpCodeEl.addEventListener("keydown", function(e){ if(e.key==="Enter") checkDPCode(); });
-
-// STEP DISPLAY
-function showStep(n){
-  $("dp-step-checklist").style.display = n===1?"block":"none";
-  $("dp-step-bol").style.display       = n===2?"block":"none";
-  [1,2].forEach(function(i){
-    var p = $("dp-pill-"+i);
-    if(!p) return;
-    if(i<n){ p.style.background="var(--rose-dark)"; p.style.color="#fff"; }
-    else if(i===n){ p.style.background="var(--rose)"; p.style.color="#fff"; }
-    else { p.style.background="#fff"; p.style.color="#A0AECF"; }
-  });
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-// CHECKLIST
-function initChecklist(){
-  var wrap = $("dp-checklist-items");
-  wrap.innerHTML = "";
-  CHECKLIST.forEach(function(item, i){
-    dpStates[i] = null;
-    var div = document.createElement("div");
-    div.className = "dp-check-row";
-    div.id = "dp-row-"+i;
-    div.innerHTML = '<div class="dp-check-label"><span class="dp-check-cat">'+item.cat+'</span>'+item.label+'</div>'
-      +'<div class="dp-toggle-grp">'
-      +'<button class="dp-tbtn" id="dp-ok-'+i+'" onclick="dpSet('+i+',\'ok\')">OK</button>'
-      +'<button class="dp-tbtn" id="dp-bad-'+i+'" onclick="dpSet('+i+',\'bad\')">NO</button>'
-      +'</div>';
-    wrap.appendChild(div);
-  });
-  updateProgress();
-}
-
-function dpSet(i, state){
-  dpStates[i] = state;
-  $("dp-row-"+i).className = "dp-check-row "+(state==="ok"?"dp-ok":"dp-bad");
-  $("dp-ok-"+i).className  = "dp-tbtn"+(state==="ok"?" dp-ok-sel":"");
-  $("dp-bad-"+i).className = "dp-tbtn"+(state==="bad"?" dp-bad-sel":"");
-  updateProgress();
-}
-window.dpSet = dpSet;
-
-function updateProgress(){
-  var total = CHECKLIST.length;
-  var done  = Object.values(dpStates).filter(function(v){return v!==null;}).length;
-  var bad   = Object.entries(dpStates).filter(function(e){return e[1]==="bad";});
-  $("dp-prog-bar").style.width = (done/total*100)+"%";
-  $("dp-prog-label").textContent = done+" / "+total;
-  var allDone = done===total;
-  var btn = $("dp-submit-checklist-btn");
-  btn.disabled = !allDone;
-  btn.style.opacity = allDone?"1":"0.4";
-  btn.style.cursor  = allDone?"pointer":"not-allowed";
-  if(allDone && bad.length>0){
-    $("dp-bad-warning").style.display="block";
-    $("dp-bad-warning").textContent = bad.length+" item(s) marked NOT GOOD — add details in Concerns below.";
-  } else { $("dp-bad-warning").style.display="none"; }
-}
-
-// SUBMIT CHECKLIST
-$("dp-submit-checklist-btn").addEventListener("click", function(){
-  var bad = Object.entries(dpStates).filter(function(e){return e[1]==="bad";}).map(function(e){return CHECKLIST[+e[0]].label;});
-  var checklistLines = CHECKLIST.map(function(item,i){ return item.label+": "+(dpStates[i]==="ok"?"OK":"NOT GOOD"); }).join("\n");
-  var concern = $("dp-concern-text").value.trim() || "None";
-  var now = new Date();
-
-  $("dp-checklist-sending").style.display="block";
-  $("dp-submit-checklist-btn").disabled=true;
-
-  function afterEmail(){
-    $("dp-checklist-sending").style.display="none";
-    $("dp-checklist-ok").textContent = "Checklist submitted ✓ — Load "+currentLoadId+". Proceed to BOL when delivery is complete.";
-    $("dp-checklist-ok").style.display="block";
-    $("dp-submit-checklist-btn").style.display="none";
-    setTimeout(function(){
-      initBOL();
-      showStep(2);
-    }, 2000);
-  }
-
-  // Save checklist completion to localStorage
-  try {
-    var today = new Date().toISOString().slice(0,10);
-    var sess = JSON.parse(localStorage.getItem("mpl_session_"+currentDriver) || "{}");
-    sess.checklistDone = true; sess.date = today; sess.loadId = currentLoadId;
-    localStorage.setItem("mpl_session_"+currentDriver, JSON.stringify(sess));
-  } catch(e){}
-
-  var flagLine = bad.length>0 ? "⚠️ FLAGS: "+bad.join(" | ") : "✅ No flags";
-  var emailBody =
-    "LOAD REF: "+currentLoadId+"\n"+
-    "DATE: "+now.toLocaleString()+"\n"+
-    "──────────────────────\n"+
-    "DRIVER: "+DRIVERS[currentDriver].name+" ("+currentDriver+")\n"+
-    "──────────────────────\n"+
-    "PRE-TRIP CHECKLIST\n"+
-    checklistLines+"\n"+
-    "──────────────────────\n"+
-    flagLine+"\n"+
-    (concern ? "──────────────────────\nDRIVER NOTE: "+concern : "");
-
-  if(window.emailjs){
-    emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number:      currentLoadId+" — PRE-TRIP CHECKLIST",
-      submission_time: now.toLocaleString(),
-      driver_name:     DRIVERS[currentDriver].name+" ("+currentDriver+")",
-      driver_phone:    flagLine,
-      client_name:     concern || "—",
-      signature_image: emailBody
-    }, EMAILJS_KEY).then(afterEmail).catch(afterEmail);
-  } else {
-    afterEmail();
-  }
-});
-
-// BOL INIT
-function initBOL(){
-  var now = new Date();
-  $("dp-bol-num").textContent = currentLoadId;
-  $("dp-bol-date").innerHTML  = now.toLocaleDateString("en-US",{weekday:"short",year:"numeric",month:"long",day:"numeric"})+"<br>"+now.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});
-  initSig();
-}
-
-// SIGNATURE
-function initSig(){
-  sigCanvas = $("dp-sig");
-  sigCtx    = sigCanvas.getContext("2d");
-  sigCanvas.width  = sigCanvas.offsetWidth * window.devicePixelRatio;
-  sigCanvas.height = sigCanvas.offsetHeight * window.devicePixelRatio;
-  sigCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
-  sigCtx.strokeStyle = "#0A0F1E";
-  sigCtx.lineWidth   = 2;
-  sigCtx.lineCap     = "round";
-  sigHasMark = false;
-  function pos(e){ var r=sigCanvas.getBoundingClientRect(); var src=e.touches?e.touches[0]:e; return {x:src.clientX-r.left,y:src.clientY-r.top}; }
-  sigCanvas.addEventListener("mousedown",  function(e){ sigDrawing=true; var p=pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x,p.y); });
-  sigCanvas.addEventListener("mousemove",  function(e){ if(!sigDrawing) return; var p=pos(e); sigCtx.lineTo(p.x,p.y); sigCtx.stroke(); sigHasMark=true; $("dp-sig-hint").style.display="none"; });
-  sigCanvas.addEventListener("mouseup",    function(){ sigDrawing=false; });
-  sigCanvas.addEventListener("touchstart", function(e){ e.preventDefault(); sigDrawing=true; var p=pos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x,p.y); },{passive:false});
-  sigCanvas.addEventListener("touchmove",  function(e){ e.preventDefault(); if(!sigDrawing) return; var p=pos(e); sigCtx.lineTo(p.x,p.y); sigCtx.stroke(); sigHasMark=true; $("dp-sig-hint").style.display="none"; },{passive:false});
-  sigCanvas.addEventListener("touchend",   function(){ sigDrawing=false; });
-  $("dp-sig-clear").addEventListener("click", function(){ sigCtx.clearRect(0,0,sigCanvas.width,sigCanvas.height); sigHasMark=false; $("dp-sig-hint").style.display="block"; });
-}
-
-// SUBMIT BOL
-$("dp-bol-submit-btn").addEventListener("click", function(){
-  var driver   = $("bol-driver").value.trim();
-  var truck    = $("bol-truck").value.trim();
-  var pickup   = $("bol-pickup").value.trim();
-  var delivery = $("bol-delivery").value.trim();
-  var client   = $("bol-client").value.trim();
-  var pieces   = $("bol-pieces").value.trim();
-  if(!driver||!truck||!pickup||!delivery||!client){
-    alert("Please fill in Driver, Truck, Pickup City, Delivery City and Client.");
-    return;
-  }
-  if(!sigHasMark){ alert("Please sign before submitting."); return; }
-  var now = new Date();
-  $("dp-bol-sending").style.display="block";
-  $("dp-bol-submit-btn").disabled=true;
-
-  function afterBOL(){
-    $("dp-bol-sending").style.display="none";
-    $("dp-bol-ok").style.display="block";
-    $("dp-bol-submit-btn").style.display="none";
-  }
-
-  // Clear localStorage session after BOL submitted
-  try { localStorage.removeItem("mpl_session_"+currentDriver); } catch(e){}
-
-  var bolEmailBody =
-    "LOAD REF: "+currentLoadId+"\n"+
-    "DATE: "+now.toLocaleString()+"\n"+
-    "──────────────────────\n"+
-    "DRIVER: "+driver+" ("+currentDriver+")\n"+
-    "TRUCK / UNIT #: "+truck+"\n"+
-    "──────────────────────\n"+
-    "ROUTE\n"+
-    "PICKUP: "+pickup+"\n"+
-    "DELIVERY: "+delivery+"\n"+
-    "──────────────────────\n"+
-    "CLIENT: "+client+"\n"+
-    (pieces?"PIECES / PALLETS: "+pieces+"\n":"")+
-    "──────────────────────\n"+
-    "CLIENT SIGNATURE: Signed digitally at "+now.toLocaleString();
-
-  if(window.emailjs){
-    emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number:      currentLoadId+" — BILL OF LADING",
-      submission_time: now.toLocaleString(),
-      driver_name:     driver+" ("+currentDriver+")",
-      driver_phone:    "Truck/Unit: "+truck,
-      client_name:     client,
-      signature_image: bolEmailBody
-    }, EMAILJS_KEY).then(afterBOL).catch(afterBOL);
-  } else {
-    afterBOL();
-  }
-});
-
-// Load EmailJS
-var ejsScript = document.createElement("script");
-ejsScript.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@3.11.0/dist/email.min.js";
-ejsScript.onload = function(){ emailjs.init(EMAILJS_KEY); };
-document.head.appendChild(ejsScript);
-
-}); // end DOMContentLoaded
-</script>
-
-
-<!-- CLIENT PORTAL -->
-<div class="page" id="page-clients">
-  <section style="padding-top: 3rem;">
-    <div class="section-inner" style="text-align:center;">
-      
-      <p class="section-label">Shipment Support</p>
-      <h2 class="section-title">Shipment Support</h2>
-      <p class="section-sub" style="margin-left:auto; margin-right:auto;">Need information about your shipment? Contact us directly and we&#39;ll get back to you promptly.</p>
-      <div class="portal-box" style="margin:0 auto;">
-        <h3>Contact Dispatch</h3>
-        <p>For shipment status, delivery confirmations, or documentation requests, reach out to our team directly.</p>
-        <a href="mailto:loaded@magnoliapeachlogistics.com" class="btn btn-rose" style="margin-top:0.8rem; display:inline-block;">Email Dispatch</a>
-        <p style="font-size:0.83rem; color:var(--muted); margin-top:1.2rem; margin-bottom:0;">loaded@magnoliapeachlogistics.com</p>
+  <!-- GATE -->
+  <div class="dp-screen active" id="dp-screen-gate">
+    <div class="dp-gate">
+      <div class="dp-gate-card">
+        <p class="dp-gate-sub" style="margin-bottom:0.5rem;">SECURE ACCESS</p>
+        <h2 class="dp-gate-title">Driver Portal</h2>
+        <div class="dp-field">
+          <label for="dp-access-code">Access Code</label>
+          <input type="password" id="dp-access-code" placeholder="Enter your code" autocomplete="off">
+        </div>
+        <p id="dp-code-err" style="color:#c62828;font-size:0.8rem;display:none;margin-bottom:0.75rem;">Invalid code. Please check with dispatch.</p>
+        <button class="btn btn-rose" style="width:100%;" onclick="dpLogin()">Enter Portal</button>
       </div>
     </div>
-  </section>
-</div>
+  </div>
 
-<!-- ABOUT -->
+  <!-- STEP 1: PRE-TRIP INSPECTION -->
+  <div class="dp-screen" id="dp-screen-step1">
+    <div class="dp-load-banner">
+      <div>
+        <div class="dp-load-label">Load Number</div>
+        <div class="dp-load-num" id="dp-load-num-1">—</div>
+      </div>
+      <div class="dp-load-driver" id="dp-driver-label-1"></div>
+    </div>
 
-<!-- HIRING -->
+    <div class="dp-step-nav">
+      <div class="dp-step-btn active" id="dp-nav-1">
+        <span class="dp-step-num">1</span>Pre-Trip
+      </div>
+      <div class="dp-step-btn" id="dp-nav-2">
+        <span class="dp-step-num">2</span>Pickup
+      </div>
+      <div class="dp-step-btn" id="dp-nav-3">
+        <span class="dp-step-num">3</span>Delivery
+      </div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">Driver Information</div>
+      <div class="dp-row">
+        <div class="dp-field"><label>First Name *</label><input type="text" id="dp-first" placeholder="First name"></div>
+        <div class="dp-field"><label>Last Name *</label><input type="text" id="dp-last" placeholder="Last name"></div>
+      </div>
+      <div class="dp-row">
+        <div class="dp-field"><label>Phone</label><input type="tel" id="dp-phone" placeholder="(404) 000-0000"></div>
+        <div class="dp-field"><label>Truck #</label><input type="text" id="dp-truck" placeholder="e.g. T-07"></div>
+      </div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">Pre-Trip Inspection Checklist</div>
+      <p style="font-size:0.8rem;color:#666;margin-bottom:1rem;">Check each item. All must be confirmed before departure.</p>
+
+      <div class="dp-checklist-group">
+        <div class="dp-checklist-group-title">🔆 Lights</div>
+        <ul class="dp-checklist">
+          <li><input type="checkbox" id="chk1"><label for="chk1">Headlights (high & low beam)</label></li>
+          <li><input type="checkbox" id="chk2"><label for="chk2">Brake lights, turn signals, hazards</label></li>
+        </ul>
+      </div>
+
+      <div class="dp-checklist-group">
+        <div class="dp-checklist-group-title">🚛 Truck</div>
+        <ul class="dp-checklist">
+          <li><input type="checkbox" id="chk3"><label for="chk3">Tires — pressure & condition (no flats/bulges)</label></li>
+          <li><input type="checkbox" id="chk4"><label for="chk4">Brakes — feel & function</label></li>
+          <li><input type="checkbox" id="chk5"><label for="chk5">Fluid levels — oil, coolant, DEF</label></li>
+          <li><input type="checkbox" id="chk6"><label for="chk6">Mirrors — clean & properly adjusted</label></li>
+          <li><input type="checkbox" id="chk7"><label for="chk7">Windshield — no obstructions or cracks</label></li>
+        </ul>
+      </div>
+
+      <div class="dp-checklist-group">
+        <div class="dp-checklist-group-title">📦 Cargo</div>
+        <ul class="dp-checklist">
+          <li><input type="checkbox" id="chk8"><label for="chk8">Load secured — straps, chains, or blocking in place</label></li>
+          <li><input type="checkbox" id="chk9"><label for="chk9">Cargo doors closed and sealed</label></li>
+          <li><input type="checkbox" id="chk10"><label for="chk10">Load weight within legal limits</label></li>
+          <li><input type="checkbox" id="chk11"><label for="chk11">No visible cargo damage before departure</label></li>
+        </ul>
+      </div>
+
+      <div class="dp-checklist-group">
+        <div class="dp-checklist-group-title">🦺 Safety</div>
+        <ul class="dp-checklist">
+          <li><input type="checkbox" id="chk12"><label for="chk12">Fire extinguisher present and charged</label></li>
+          <li><input type="checkbox" id="chk13"><label for="chk13">Emergency triangles / flares in cab</label></li>
+          <li><input type="checkbox" id="chk14"><label for="chk14">First aid / emergency kit in cab</label></li>
+          <li><input type="checkbox" id="chk15"><label for="chk15">Required documents on hand (license, registration, insurance)</label></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">Notes</div>
+      <div class="dp-field">
+        <label>Items with issues (describe each)</label>
+        <textarea id="dp-pretrip-issues" rows="2" placeholder="e.g. Left rear tire low pressure — still operable; Windshield small crack bottom corner" style="resize:vertical;"></textarea>
+      </div>
+      <div class="dp-field">
+        <label>Additional notes (optional)</label>
+        <textarea id="dp-pretrip-notes" rows="2" placeholder="Any other observations…" style="resize:vertical;"></textarea>
+      </div>
+    </div>
+
+    <div id="dp-s1-loader" class="dp-loader">⏳ Generating PDF &amp; sending report…</div>
+    <div id="dp-s1-error" class="dp-error"></div>
+
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button class="btn" style="background:#eee;color:var(--ink);border-radius:30px;" onclick="dpLogout()">← Back</button>
+      <button class="btn btn-rose" style="flex:1;" id="dp-s1-btn" onclick="dpSubmitPreTrip()">Submit Pre-Trip &amp; Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: LOAD LOG PART 1 — PICKUP -->
+  <div class="dp-screen" id="dp-screen-step2">
+    <div class="dp-load-banner">
+      <div>
+        <div class="dp-load-label">Load Number</div>
+        <div class="dp-load-num" id="dp-load-num-2">—</div>
+      </div>
+      <div class="dp-load-driver" id="dp-driver-label-2"></div>
+    </div>
+
+    <div class="dp-step-nav">
+      <div class="dp-step-btn done" id="dp-nav-2a">
+        <span class="dp-step-num">✓</span>Pre-Trip
+      </div>
+      <div class="dp-step-btn active" id="dp-nav-2b">
+        <span class="dp-step-num">2</span>Pickup
+      </div>
+      <div class="dp-step-btn" id="dp-nav-2c">
+        <span class="dp-step-num">3</span>Delivery
+      </div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">Load Log — Part 1: Pickup</div>
+      <div class="dp-row">
+        <div class="dp-field"><label>Shipper / Facility Name *</label><input type="text" id="dp-shipper" placeholder="Company or facility name"></div>
+        <div class="dp-field"><label>Pickup City *</label><input type="text" id="dp-pickup-city" placeholder="City, State"></div>
+      </div>
+      <div class="dp-row">
+        <div class="dp-field"><label>Pickup Date</label><input type="date" id="dp-pickup-date"></div>
+        <div class="dp-field"><label>Pickup Time</label><input type="time" id="dp-pickup-time"></div>
+      </div>
+      <div class="dp-field"><label>Cargo Description *</label><input type="text" id="dp-cargo" placeholder="e.g. Commercial goods, 12 pallets"></div>
+      <div class="dp-row">
+        <div class="dp-field"><label>Pieces / Units</label><input type="text" id="dp-pieces" placeholder="e.g. 48 boxes"></div>
+        <div class="dp-field"><label>Weight (lbs)</label><input type="text" id="dp-weight" placeholder="e.g. 24,000"></div>
+      </div>
+      <div class="dp-field"><label>BOL / Reference #</label><input type="text" id="dp-ref" placeholder="Shipper's BOL or PO number"></div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">📸 Pickup Photos</div>
+      <p style="font-size:0.8rem;color:#666;margin-bottom:0.75rem;">Photograph cargo condition, seals, and loaded truck before departure.</p>
+      <div class="dp-photo-area" onclick="document.getElementById('dp-pickup-photos').click()">
+        <input type="file" id="dp-pickup-photos" accept="image/*" multiple onchange="dpAddPhotos(this,'dp-pickup-thumbs','dpPickupPhotos')">
+        <div class="dp-photo-icon">📷</div>
+        <div class="dp-photo-label">Tap to add photos</div>
+        <div class="dp-photo-sub">JPG, PNG — multiple OK</div>
+      </div>
+      <div class="dp-photo-thumbs" id="dp-pickup-thumbs"></div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">Notes</div>
+      <div class="dp-field">
+        <label>Pickup notes (optional)</label>
+        <textarea id="dp-pickup-notes" rows="3" placeholder="Any issues, delays, or comments at pickup…" style="resize:vertical;"></textarea>
+      </div>
+    </div>
+
+    <div id="dp-s2-loader" class="dp-loader">⏳ Generating PDF &amp; sending report…</div>
+    <div id="dp-s2-error" class="dp-error"></div>
+
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button class="btn" style="background:#eee;color:var(--ink);border-radius:30px;" onclick="dpGoStep(1)">← Back</button>
+      <button class="btn btn-rose" style="flex:1;" id="dp-s2-btn" onclick="dpSubmitPickup()">Submit Pickup Log &amp; Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: LOAD LOG PART 2 — DELIVERY -->
+  <div class="dp-screen" id="dp-screen-step3">
+    <div class="dp-load-banner">
+      <div>
+        <div class="dp-load-label">Load Number</div>
+        <div class="dp-load-num" id="dp-load-num-3">—</div>
+      </div>
+      <div class="dp-load-driver" id="dp-driver-label-3"></div>
+    </div>
+
+    <div class="dp-step-nav">
+      <div class="dp-step-btn done">
+        <span class="dp-step-num">✓</span>Pre-Trip
+      </div>
+      <div class="dp-step-btn done">
+        <span class="dp-step-num">✓</span>Pickup
+      </div>
+      <div class="dp-step-btn active">
+        <span class="dp-step-num">3</span>Delivery
+      </div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">Load Log — Part 2: Delivery</div>
+      <div class="dp-row">
+        <div class="dp-field"><label>Consignee / Receiver *</label><input type="text" id="dp-consignee" placeholder="Company or facility name"></div>
+        <div class="dp-field"><label>Delivery City *</label><input type="text" id="dp-delivery-city" placeholder="City, State"></div>
+      </div>
+      <div class="dp-row">
+        <div class="dp-field"><label>Delivery Date</label><input type="date" id="dp-delivery-date"></div>
+        <div class="dp-field"><label>Delivery Time</label><input type="time" id="dp-delivery-time"></div>
+      </div>
+      <div class="dp-row">
+        <div class="dp-field"><label>Pieces Delivered</label><input type="text" id="dp-del-pieces" placeholder="e.g. 48 boxes"></div>
+        <div class="dp-field"><label>Receiver Name</label><input type="text" id="dp-receiver" placeholder="Who signed?"></div>
+      </div>
+      <div class="dp-field">
+        <label>Delivery Status</label>
+        <select id="dp-del-status">
+          <option value="Clean">Clean — no issues</option>
+          <option value="Short">Short — missing pieces</option>
+          <option value="Damaged">Damaged — noted on POD</option>
+          <option value="Refused">Refused by consignee</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">📸 Delivery Photos</div>
+      <p style="font-size:0.8rem;color:#666;margin-bottom:0.75rem;">Photograph delivered cargo, any damage, and signed POD.</p>
+      <div class="dp-photo-area" onclick="document.getElementById('dp-delivery-photos').click()">
+        <input type="file" id="dp-delivery-photos" accept="image/*" multiple onchange="dpAddPhotos(this,'dp-delivery-thumbs','dpDeliveryPhotos')">
+        <div class="dp-photo-icon">📷</div>
+        <div class="dp-photo-label">Tap to add photos</div>
+        <div class="dp-photo-sub">JPG, PNG — multiple OK</div>
+      </div>
+      <div class="dp-photo-thumbs" id="dp-delivery-thumbs"></div>
+    </div>
+
+    <div class="dp-card">
+      <div class="dp-card-title">Notes</div>
+      <div class="dp-field">
+        <label>Delivery notes (optional)</label>
+        <textarea id="dp-delivery-notes" rows="3" placeholder="Any issues, exceptions, or comments at delivery…" style="resize:vertical;"></textarea>
+      </div>
+    </div>
+
+    <div id="dp-s3-loader" class="dp-loader">⏳ Generating PDF &amp; sending report…</div>
+    <div id="dp-s3-error" class="dp-error"></div>
+
+    <div id="dp-s3-success" class="dp-success">
+      <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
+      <h3>Load Complete!</h3>
+      <p style="color:#555;font-size:0.9rem;">All three reports submitted. Load <strong id="dp-s3-loadnum"></strong> is closed.</p>
+      <button class="btn btn-rose" style="margin-top:1.2rem;" onclick="dpReset()">Start New Load</button>
+    </div>
+
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;" id="dp-s3-actions">
+      <button class="btn" style="background:#eee;color:var(--ink);border-radius:30px;" onclick="dpGoStep(2)">← Back</button>
+      <button class="btn btn-rose" style="flex:1;" id="dp-s3-btn" onclick="dpSubmitDelivery()">Submit Delivery &amp; Close Load →</button>
+    </div>
+  </div>
+
+</div><!-- .dp-wrap -->
+</div><!-- #page-drivers -->
+<div class="page" id="page-clients">
+
+<style>
+/* ── CLIENT PORTAL STYLES ─────────────────────────────────────────────── */
+.cp-wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+.cp-gate {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 70vh; padding: 2rem 0;
+}
+.cp-gate-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 420px; width: 100%;
+  text-align: center;
+}
+.cp-gate-logo {
+  width: 60px; height: 60px;
+  background: var(--rose-dark);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+}
+.cp-gate-logo span {
+  font-weight: 700; font-size: 0.95rem;
+  color: var(--gold); letter-spacing: 0.08em;
+}
+.cp-gate-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.3rem;
+}
+.cp-gate-sub {
+  font-size: 0.82rem; color: var(--rose);
+  font-weight: 500; margin-bottom: 1.8rem;
+}
+.cp-screen { display: none; }
+.cp-screen.active { display: block; }
+.cp-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-top: 3px solid var(--rose);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.cp-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.9rem;
+}
+.cp-field { margin-bottom: 1rem; }
+.cp-field label {
+  display: block; font-size: 0.78rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.35rem;
+}
+.cp-field input, .cp-field select, .cp-field textarea {
+  width: 100%; padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  background: #fff; color: var(--ink);
+  outline: none; transition: border-color 0.15s;
+}
+.cp-field input:focus, .cp-field select:focus, .cp-field textarea:focus {
+  border-color: var(--rose);
+}
+.cp-welcome {
+  background: var(--rose-dark);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cp-welcome-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; color: var(--gold);
+}
+.cp-welcome-label {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(253,208,13,0.65); margin-bottom: 2px;
+}
+/* Payment box */
+.cp-zelle-box {
+  background: #ffffff;
+  border: 1.5px solid var(--rose);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.cp-zelle-title {
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 0.6rem;
+}
+.cp-zelle-info {
+  font-size: 1rem; font-weight: 600; color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.cp-zelle-note { font-size: 0.8rem; color: #555; }
+.cp-success {
+  background: #ffffff; border: 1.5px solid var(--rose);
+  border-radius: 10px; padding: 1.5rem;
+  text-align: center; display: none;
+}
+.cp-success h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; color: var(--rose); margin-bottom: 0.5rem;
+}
+.cp-error {
+  background: #fff0f0; border: 1.5px solid #c62828;
+  color: #c62828; border-radius: 8px;
+  padding: 0.75rem 1rem; font-size: 0.85rem;
+  margin-top: 0.75rem; display: none;
+}
+.cp-loader { text-align: center; padding: 0.75rem; display: none; color: var(--rose); font-size: 0.85rem; }
+</style>
+
+<div class="cp-wrap">
+
+  <!-- GATE -->
+  <div class="cp-screen active" id="cp-screen-gate">
+    <div class="cp-gate">
+      <div class="cp-gate-card">
+        <p class="cp-gate-sub" style="margin-bottom:0.5rem;">SECURE ACCESS</p>
+        <h2 class="cp-gate-title">Client Portal</h2>
+        <div class="cp-field">
+          <label for="cp-access-code">Client Access Code</label>
+          <input type="password" id="cp-access-code" placeholder="Enter your code" autocomplete="off">
+        </div>
+        <p id="cp-code-err" style="color:#c62828;font-size:0.8rem;display:none;margin-bottom:0.75rem;">Invalid code. Please contact dispatch.</p>
+        <button class="btn btn-rose" style="width:100%;" onclick="cpLogin()">Access Portal</button>
+        <p style="font-size:0.75rem;color:#888;margin-top:1rem;">Need your access code? Contact us at<br><strong style="color:var(--rose)">loaded@magnoliapeachlogistics.com</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="cp-screen" id="cp-screen-dash">
+    <div class="cp-welcome">
+      <div>
+        <div class="cp-welcome-label">Client Portal</div>
+        <div class="cp-welcome-name" id="cp-client-name">—</div>
+      </div>
+      <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;padding:0.4rem 1rem;font-size:0.8rem;" onclick="cpLogout()">Log Out</button>
+    </div>
+
+    <!-- ZELLE PAYMENT INSTRUCTIONS -->
+    <div class="cp-card">
+      <div class="cp-card-title">💳 Make a Payment</div>
+      <p style="font-size:0.85rem;color:#555;margin-bottom:1rem;">To receive payment instructions, please contact MPL dispatch directly. Once confirmed, use this form to submit your payment notification.</p>
+
+      <div class="cp-zelle-box">
+        <div class="cp-zelle-title">🏦 Option 1 — ACH / Direct Deposit</div>
+        <div class="cp-zelle-note">Banking details are provided directly by dispatch. Please reference your invoice in the memo when sending payment. ACH transfers process within 1–2 business days.</div>
+        <div style="margin-top:0.75rem;">
+          <a href="mailto:loaded@magnoliapeachlogistics.com?subject=ACH%20Payment%20Info%20Request" style="display:inline-block;background:var(--rose);color:#fff;padding:0.5rem 1.2rem;border-radius:20px;font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Dispatch ↗</a>
+        </div>
+      </div>
+
+      <div class="cp-zelle-box" style="margin-top:0.75rem;">
+        <div class="cp-zelle-title">📲 Option 2 — Zelle</div>
+        <div class="cp-zelle-note">Zelle is available through most major bank apps (Chase, Wells Fargo, Bank of America, etc.). Open your bank app, go to Zelle, and send to the email provided by dispatch. Include your invoice in the memo. Instant, no fees.</div>
+        <div style="margin-top:0.75rem;font-size:0.82rem;color:#666;">Don't have Zelle yet? Find it inside your bank's app — no separate download needed for most banks.</div>
+      </div>
+
+      <div class="cp-field">
+        <label>Load / Invoice Number *</label>
+        <input type="text" id="cp-invoice-num" placeholder="e.g. MPL-20261201-1234">
+      </div>
+      <div class="cp-field">
+        <label>Payment Amount *</label>
+        <input type="text" id="cp-amount" placeholder="e.g. $1,250.00">
+      </div>
+      <div class="cp-field">
+        <label>Your Name / Company *</label>
+        <input type="text" id="cp-payer-name" placeholder="Your name or company">
+      </div>
+      <div class="cp-field">
+        <label>Payment Date</label>
+        <input type="date" id="cp-pay-date">
+      </div>
+      <div class="cp-field">
+        <label>Notes (optional)</label>
+        <textarea id="cp-pay-notes" rows="2" placeholder="Any additional info…" style="resize:vertical;"></textarea>
+      </div>
+
+      <div id="cp-pay-loader" class="cp-loader">⏳ Sending confirmation…</div>
+      <div id="cp-pay-error" class="cp-error"></div>
+
+      <div id="cp-pay-success" class="cp-success">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
+        <h3>Confirmation Sent</h3>
+        <p style="color:#555;font-size:0.85rem;">We've received your payment notification and will confirm receipt shortly.</p>
+        <button class="btn btn-rose" style="margin-top:1rem;" onclick="cpResetPayment()">Submit Another</button>
+      </div>
+
+      <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;" id="cp-pay-btn" onclick="cpSubmitPayment()">Submit Payment Confirmation</button>
+    </div>
+
+    <div class="cp-card" style="text-align:center;border-top-color:var(--border);">
+      <p style="font-size:0.85rem;color:#666;margin-bottom:0.5rem;">Questions about your invoice or load?</p>
+      <p style="font-weight:600;color:var(--rose);">loaded@magnoliapeachlogistics.com</p>
+      <p style="font-size:0.8rem;color:#888;margin-top:0.25rem;">Atlanta, Georgia</p>
+    </div>
+  </div>
+
+</div><!-- .cp-wrap -->
+</div><!-- #page-clients -->
 <div class="page" id="page-hiring">
   <section style="padding-top:3rem;">
     <div class="section-inner">
@@ -1111,110 +1359,541 @@ document.addEventListener('DOMContentLoaded', function() {
 // ── EMAILJS INIT ──
 if(typeof emailjs !== 'undefined') emailjs.init('fPv0uJyUx_yAf4_zl');
 
-// ── DRIVER PORTAL ──
-let dpSigDrawing = false, dpSigMark = false;
 
-function checkDPCode() {
-  const code = document.getElementById('dp-code').value.trim();
-  if (code.toUpperCase() === 'MPL2026') {
-    document.getElementById('dp-login').style.display = 'none';
-    document.getElementById('dp-portal').style.display = 'block';
-    dpInitPortal();
-  } else {
+// ══════════════════════════════════════════════════════════
+// DRIVER PORTAL — 3-STEP SYSTEM
+// ══════════════════════════════════════════════════════════
+const EMAILJS_SVC  = 'service_qcks0nt';
+const EMAILJS_TPL  = 'template_76xpuml';
+const EMAILJS_KEY  = 'fPv0uJyUx_yAf4_zl';
+
+const DRIVERS = {
+  'MPL11': { name: 'Driver 1' },
+  'MPL22': { name: 'Driver 2' },
+  'MPL33': { name: 'Driver 3' },
+  'MPL44': { name: 'Driver 4' },
+  'MPL55': { name: 'Driver 5' },
+};
+
+const CLIENTS = {
+  'CLT11': { name: 'Client 1' },
+  'CLT22': { name: 'Client 2' },
+};
+
+// Session state
+let dpDriverName = '';
+let dpDriverCode = '';
+let dpLoadNumber = '';
+let dpPickupPhotos  = [];
+let dpDeliveryPhotos = [];
+
+function dpGenLoadNumber() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth()+1).padStart(2,'0');
+  const d = String(now.getDate()).padStart(2,'0');
+  const r = String(Math.floor(1000 + Math.random() * 9000));
+  return 'MPL-' + y + m + d + '-' + r;
+}
+
+function dpLogin() {
+  const code = document.getElementById('dp-access-code').value.trim().toUpperCase();
+  const driver = DRIVERS[code];
+  if (!driver) {
     document.getElementById('dp-code-err').style.display = 'block';
+    return;
+  }
+  document.getElementById('dp-code-err').style.display = 'none';
+  dpDriverCode = code;
+  dpDriverName = driver.name;
+  dpLoadNumber = dpGenLoadNumber();
+  dpGoStep(1);
+}
+
+function dpLogout() {
+  dpReset();
+  dpShowScreen('dp-screen-gate');
+  document.getElementById('dp-access-code').value = '';
+}
+
+function dpReset() {
+  dpDriverName = ''; dpDriverCode = ''; dpLoadNumber = '';
+  dpPickupPhotos = []; dpDeliveryPhotos = [];
+  document.getElementById('dp-pickup-thumbs').innerHTML = '';
+  document.getElementById('dp-delivery-thumbs').innerHTML = '';
+  dpShowScreen('dp-screen-gate');
+}
+
+function dpShowScreen(id) {
+  document.querySelectorAll('.dp-screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+
+function dpGoStep(n) {
+  dpShowScreen('dp-screen-step' + n);
+  // Update load numbers
+  ['1','2','3'].forEach(i => {
+    const ln = document.getElementById('dp-load-num-' + i);
+    const dl = document.getElementById('dp-driver-label-' + i);
+    if (ln) ln.textContent = dpLoadNumber;
+    if (dl) dl.textContent = dpDriverName;
+  });
+  // Set date defaults for step 2 and 3
+  if (n === 2) {
+    const today = new Date().toISOString().split('T')[0];
+    if (!document.getElementById('dp-pickup-date').value)
+      document.getElementById('dp-pickup-date').value = today;
+  }
+  if (n === 3) {
+    const today = new Date().toISOString().split('T')[0];
+    if (!document.getElementById('dp-delivery-date').value)
+      document.getElementById('dp-delivery-date').value = today;
   }
 }
 
-function dpInitPortal() {
-  const seq = String(Math.floor(1000 + Math.random() * 9000));
-  const year = new Date().getFullYear();
-  document.getElementById('dp-bol').textContent = 'MPL-' + year + '-' + seq;
-  const now = new Date();
-  document.getElementById('dp-date').innerHTML =
-    now.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}) +
-    '<br>' + now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
-  dpInitSig();
+// Photo handling
+function dpAddPhotos(input, thumbsId, arrayName) {
+  const arr = arrayName === 'dpPickupPhotos' ? dpPickupPhotos : dpDeliveryPhotos;
+  const thumbs = document.getElementById(thumbsId);
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      arr.push({ data: e.target.result, name: file.name });
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      thumbs.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
-function dpInitSig() {
-  const canvas = document.getElementById('dp-sig');
-  const ctx = canvas.getContext('2d');
-  canvas.width = canvas.offsetWidth * window.devicePixelRatio;
-  canvas.height = canvas.offsetHeight * window.devicePixelRatio;
-  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-  ctx.strokeStyle = '#0A0F1E'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  function pos(e) { const r = canvas.getBoundingClientRect(), s = e.touches ? e.touches[0] : e; return { x: s.clientX - r.left, y: s.clientY - r.top }; }
-  canvas.addEventListener('mousedown', function(e) { dpSigDrawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); document.getElementById('dp-sig-hint').style.display = 'none'; });
-  canvas.addEventListener('mousemove', function(e) { if (!dpSigDrawing) return; dpSigMark = true; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
-  canvas.addEventListener('mouseup', function() { dpSigDrawing = false; });
-  canvas.addEventListener('touchstart', function(e) { e.preventDefault(); dpSigDrawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); document.getElementById('dp-sig-hint').style.display = 'none'; }, { passive: false });
-  canvas.addEventListener('touchmove', function(e) { e.preventDefault(); if (!dpSigDrawing) return; dpSigMark = true; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
-  canvas.addEventListener('touchend', function(e) { e.preventDefault(); dpSigDrawing = false; }, { passive: false });
+// Image compression for PDF
+function dpCompressImage(dataUrl, maxW, quality) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = function() {
+      const scale = Math.min(1, maxW / img.width);
+      const w = img.width * scale;
+      const h = img.height * scale;
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve({ dataUrl: canvas.toDataURL('image/jpeg', quality), w, h });
+    };
+    img.src = dataUrl;
+  });
 }
 
-function dpClearSig() {
-  const canvas = document.getElementById('dp-sig');
-  canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-  dpSigMark = false;
-  document.getElementById('dp-sig-hint').style.display = 'block';
-}
+// PDF generation helper
+async function dpMakePDF(title, sections) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+  const W = 215.9, H = 279.4;
+  const margin = 15;
+  let y = 15;
 
-async function dpSubmit() {
-  const firstName = document.getElementById('dp-first').value.trim();
-  const lastName = document.getElementById('dp-last').value.trim();
-  const phone = document.getElementById('dp-phone').value.trim();
-  const clientName = document.getElementById('dp-client').value.trim();
-  const bol = document.getElementById('dp-bol').textContent;
-  if (!firstName || !lastName) { alert('Please enter driver name.'); return; }
-  if (!dpSigMark) { alert('Please get the client signature before submitting.'); return; }
+  // Header band
+  doc.setFillColor(0, 77, 31); // rose-dark
+  doc.rect(0, 0, W, 30, 'F');
+  doc.setTextColor(253, 208, 13); // gold
+  doc.setFontSize(16); doc.setFont('helvetica','bold');
+  doc.text('MAGNOLIA PEACH LOGISTICS', margin, 11);
+  doc.setFontSize(9); doc.setFont('helvetica','normal');
+  doc.text('Motor Carrier  ·  Atlanta, Georgia  ·  USDOT# 8904308', margin, 18);
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(13); doc.setFont('helvetica','bold');
+  doc.text(title, margin, 26);
+  y = 38;
 
-  const btn = document.getElementById('dp-submit-btn');
-  btn.disabled = true;
-  document.getElementById('dp-loader').style.display = 'block';
+  // Load number badge
+  doc.setFillColor(240, 250, 244);
+  doc.setDrawColor(0, 112, 45);
+  doc.roundedRect(margin, y, W - margin*2, 12, 2, 2, 'FD');
+  doc.setTextColor(0, 77, 31); doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.text('LOAD NUMBER', margin + 3, y + 4.5);
+  doc.setTextColor(0, 112, 45); doc.setFontSize(12); doc.setFont('helvetica','bold');
+  doc.text(dpLoadNumber, margin + 38, y + 8.5);
+  doc.setTextColor(60,60,60); doc.setFontSize(8); doc.setFont('helvetica','normal');
+  doc.text('Driver: ' + dpDriverName, W - margin - 50, y + 4.5);
+  doc.text('Generated: ' + new Date().toLocaleString('en-US'), W - margin - 50, y + 9);
+  y += 18;
 
-  try {
-    // Get signature as image
-    var sigDataUrl = '';
-    if (dpSigMark) {
-      try {
-        var sigCanvas = document.getElementById('dp-sig');
-        var flatCanvas = document.createElement('canvas');
-        flatCanvas.width = sigCanvas.width; flatCanvas.height = sigCanvas.height;
-        var flatCtx = flatCanvas.getContext('2d');
-        flatCtx.fillStyle = '#ffffff'; flatCtx.fillRect(0,0,flatCanvas.width,flatCanvas.height);
-        flatCtx.drawImage(sigCanvas,0,0);
-        sigDataUrl = flatCanvas.toDataURL('image/png');
-      } catch(e) {}
+  // Sections
+  for (const sec of sections) {
+    if (y > H - 40) { doc.addPage(); y = 15; }
+    // Section title
+    doc.setFillColor(0, 112, 45);
+    doc.rect(margin, y, W - margin*2, 7, 'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(9); doc.setFont('helvetica','bold');
+    doc.text(sec.title.toUpperCase(), margin + 2, y + 5);
+    y += 10;
+
+    if (sec.rows) {
+      doc.setFontSize(9); doc.setFont('helvetica','normal');
+      for (const [label, value] of sec.rows) {
+        if (y > H - 20) { doc.addPage(); y = 15; }
+        doc.setTextColor(100,100,100); doc.text(label + ':', margin + 2, y);
+        doc.setTextColor(20,20,20); doc.text(String(value || '—'), margin + 55, y);
+        y += 6;
+      }
+      y += 3;
     }
 
-    emailjs.init('fPv0uJyUx_yAf4_zl');
-    await emailjs.send('service_qcks0nt', 'template_76xpuml', {
-      bol_number: bol,
-      driver_name: firstName + ' ' + lastName,
-      driver_cdl: '',
-      driver_phone: phone || '—',
-      client_name: clientName || '—',
-      photo_summary: 'N/A',
-      submission_time: new Date().toLocaleString('en-US'),
-      name: 'MPL Driver Portal',
-      email: 'noreply@magnoliapeachlogistics.com',
-      signature_image: sigDataUrl || '(no signature)',
+    if (sec.checklist) {
+      doc.setFontSize(8.5);
+      for (const [item, checked] of sec.checklist) {
+        if (y > H - 15) { doc.addPage(); y = 15; }
+        doc.setTextColor(checked ? 0 : 180, checked ? 100 : 0, 0);
+        doc.text(checked ? '☑' : '☐', margin + 2, y);
+        doc.setTextColor(30,30,30);
+        doc.text(item, margin + 10, y);
+        y += 5.5;
+      }
+      y += 3;
+    }
+
+    if (sec.photos && sec.photos.length > 0) {
+      let px = margin, py = y;
+      const imgW = 50, imgH = 38;
+      for (let i = 0; i < Math.min(sec.photos.length, 6); i++) {
+        if (px + imgW > W - margin) { px = margin; py += imgH + 4; }
+        if (py + imgH > H - 15) { doc.addPage(); py = 15; px = margin; }
+        try {
+          const comp = await dpCompressImage(sec.photos[i].data, 400, 0.72);
+          const ratio = comp.h / comp.w;
+          const dh = imgW * ratio;
+          doc.addImage(comp.dataUrl, 'JPEG', px, py, imgW, Math.min(dh, imgH));
+        } catch(e) {}
+        doc.setDrawColor(160,174,207);
+        doc.rect(px, py, imgW, imgH);
+        px += imgW + 4;
+      }
+      y = py + imgH + 6;
+    }
+  }
+
+  // Footer
+  doc.setFillColor(0,77,31);
+  doc.rect(0, H - 10, W, 10, 'F');
+  doc.setTextColor(255,255,255); doc.setFontSize(7); doc.setFont('helvetica','normal');
+  doc.text('MAGNOLIA PEACH LOGISTICS LLC  ·  Confidential — Internal Use Only', margin, H - 4);
+  doc.text('© 2026 Magnolia Peach Logistics LLC', W - margin - 55, H - 4);
+
+  return doc.output('datauristring');
+}
+
+// STEP 1 SUBMIT — Pre-Trip
+async function dpSubmitPreTrip() {
+  const first = document.getElementById('dp-first').value.trim();
+  const last  = document.getElementById('dp-last').value.trim();
+  if (!first || !last) { alert('Please enter driver first and last name.'); return; }
+
+  // Check all 14 boxes
+  const unchecked = [];
+  for (let i = 1; i <= 14; i++) {
+    const cb = document.getElementById('chk' + i);
+    if (cb && !cb.checked) unchecked.push(cb.nextElementSibling ? cb.nextElementSibling.textContent : 'Item ' + i);
+  }
+  if (unchecked.length > 0) {
+    if (!confirm('Not all checklist items are checked (' + unchecked.length + ' remaining). Submit anyway?')) return;
+  }
+
+  const btn = document.getElementById('dp-s1-btn');
+  btn.disabled = true;
+  document.getElementById('dp-s1-loader').style.display = 'block';
+  document.getElementById('dp-s1-error').style.display = 'none';
+
+  try {
+    // Build checklist array
+    const checklistItems = [
+      'Headlights (high & low beam)',
+      'Brake lights, turn signals, hazards',
+      'Tires — pressure & condition',
+      'Brakes — feel & function',
+      'Fluid levels — oil, coolant, DEF',
+      'Mirrors — clean & properly adjusted',
+      'Windshield — no obstructions or cracks',
+      'Load secured',
+      'Cargo doors closed and sealed',
+      'Load weight within legal limits',
+      'No visible cargo damage',
+      'Fire extinguisher present and charged',
+      'Emergency triangles / flares in cab',
+      'First aid / emergency kit in cab',
+      'Required documents on hand',
+    ];
+    const checklist = checklistItems.map((item, i) => {
+      const cb = document.getElementById('chk' + (i+1));
+      return [item, cb ? cb.checked : false];
     });
-    document.getElementById('dp-loader').style.display = 'none';
-    document.getElementById('dp-success').style.display = 'block';
-    btn.style.display = 'none';
+
+    const pdfDataUri = await dpMakePDF('PRE-TRIP INSPECTION REPORT', [
+      {
+        title: 'Driver Information',
+        rows: [
+          ['Driver Name', first + ' ' + last],
+          ['Truck #', document.getElementById('dp-truck').value || '—'],
+          ['Phone', document.getElementById('dp-phone').value || '—'],
+          ['Date', new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})],
+          ['Time', new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})],
+        ]
+      },
+      { title: 'Pre-Trip Checklist', checklist },
+      {
+        title: 'Notes',
+        rows: [
+          ['Issues Noted', document.getElementById('dp-pretrip-issues').value || 'None'],
+          ['Additional Notes', document.getElementById('dp-pretrip-notes').value || 'None'],
+        ]
+      }
+    ]);
+
+    // Download PDF locally for driver's records
+    const preLink = document.createElement('a');
+    preLink.href = pdfDataUri;
+    preLink.download = 'MPL-PreTrip-' + dpLoadNumber + '.pdf';
+    preLink.click();
+
+    const checkedItems = checklist.filter(([,v])=>v).map(([k])=>k).join(', ') || 'None';
+    const uncheckedItems = checklist.filter(([,v])=>!v).map(([k])=>k).join(', ') || 'None';
+    const issueDetails = document.getElementById('dp-pretrip-issues').value || 'None';
+    emailjs.init(EMAILJS_KEY);
+    await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
+      bol_number: dpLoadNumber,
+      driver_name: first + ' ' + last,
+      driver_cdl: '',
+      driver_phone: document.getElementById('dp-phone').value || '—',
+      client_name: 'MPL Dispatch',
+      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'—') + ' | Checked OK: ' + checkedItems + ' | Not checked: ' + uncheckedItems + ' | Issues noted: ' + issueDetails + ' | Additional notes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
+      submission_time: new Date().toLocaleString('en-US'),
+      name: 'MPL Driver Portal — Pre-Trip',
+      email: 'noreply@magnoliapeachlogistics.com',
+      signature_image: 'PDF emailed separately / downloaded by driver',
+    });
+
+    document.getElementById('dp-s1-loader').style.display = 'none';
+    btn.disabled = false;
+    dpGoStep(2);
 
   } catch(err) {
-    console.error(err);
-    document.getElementById('dp-loader').style.display = 'none';
-    var errDiv = document.getElementById('dp-error');
-    var errMsg = (err && err.text) ? err.text : (err && err.message) ? err.message : JSON.stringify(err);
-    errDiv.textContent = '⚠ Email error: ' + errMsg + ' — Status: ' + (err && err.status ? err.status : 'unknown');
+    document.getElementById('dp-s1-loader').style.display = 'none';
+    const errDiv = document.getElementById('dp-s1-error');
+    errDiv.textContent = '⚠ Error: ' + (err && err.text ? err.text : err && err.message ? err.message : JSON.stringify(err));
     errDiv.style.display = 'block';
     btn.disabled = false;
   }
 }
 
+// STEP 2 SUBMIT — Pickup
+async function dpSubmitPickup() {
+  const shipper = document.getElementById('dp-shipper').value.trim();
+  const city    = document.getElementById('dp-pickup-city').value.trim();
+  const cargo   = document.getElementById('dp-cargo').value.trim();
+  if (!shipper || !city || !cargo) { alert('Please fill in Shipper, City, and Cargo Description.'); return; }
+
+  const btn = document.getElementById('dp-s2-btn');
+  btn.disabled = true;
+  document.getElementById('dp-s2-loader').style.display = 'block';
+  document.getElementById('dp-s2-error').style.display = 'none';
+
+  try {
+    const pdfDataUri = await dpMakePDF('LOAD LOG — PART 1: PICKUP', [
+      {
+        title: 'Pickup Information',
+        rows: [
+          ['Shipper / Facility', shipper],
+          ['Pickup City', city],
+          ['Pickup Date', document.getElementById('dp-pickup-date').value || '—'],
+          ['Pickup Time', document.getElementById('dp-pickup-time').value || '—'],
+          ['Cargo Description', cargo],
+          ['Pieces / Units', document.getElementById('dp-pieces').value || '—'],
+          ['Weight (lbs)', document.getElementById('dp-weight').value || '—'],
+          ['BOL / Ref #', document.getElementById('dp-ref').value || '—'],
+        ]
+      },
+      { title: 'Pickup Notes', rows: [['Notes', document.getElementById('dp-pickup-notes').value || 'None']] },
+      { title: 'Pickup Photos (' + dpPickupPhotos.length + ')', photos: dpPickupPhotos }
+    ]);
+
+    // Download PDF locally for driver's records
+    const p1Link = document.createElement('a');
+    p1Link.href = pdfDataUri;
+    p1Link.download = 'MPL-Pickup-' + dpLoadNumber + '.pdf';
+    p1Link.click();
+
+    emailjs.init(EMAILJS_KEY);
+    await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
+      bol_number: dpLoadNumber,
+      driver_name: document.getElementById('dp-first').value + ' ' + document.getElementById('dp-last').value,
+      driver_cdl: '',
+      driver_phone: document.getElementById('dp-phone').value || '—',
+      client_name: shipper,
+      photo_summary: 'Shipper: ' + shipper + ' | City: ' + city + ' | Date: ' + (document.getElementById('dp-pickup-date').value||'—') + ' | Time: ' + (document.getElementById('dp-pickup-time').value||'—') + ' | Cargo: ' + cargo + ' | Pieces: ' + (document.getElementById('dp-pieces').value||'—') + ' | Weight: ' + (document.getElementById('dp-weight').value||'—') + ' lbs | BOL/Ref: ' + (document.getElementById('dp-ref').value||'—') + ' | Photos: ' + dpPickupPhotos.length + ' | Notes: ' + (document.getElementById('dp-pickup-notes').value||'None'),
+      submission_time: new Date().toLocaleString('en-US'),
+      name: 'MPL Driver Portal — Pickup',
+      email: 'noreply@magnoliapeachlogistics.com',
+      signature_image: 'PDF downloaded by driver — ' + dpPickupPhotos.length + ' photo(s) included in PDF',
+    });
+
+    document.getElementById('dp-s2-loader').style.display = 'none';
+    btn.disabled = false;
+    dpGoStep(3);
+
+  } catch(err) {
+    document.getElementById('dp-s2-loader').style.display = 'none';
+    const errDiv = document.getElementById('dp-s2-error');
+    errDiv.textContent = '⚠ Error: ' + (err && err.text ? err.text : err && err.message ? err.message : JSON.stringify(err));
+    errDiv.style.display = 'block';
+    btn.disabled = false;
+  }
+}
+
+// STEP 3 SUBMIT — Delivery
+async function dpSubmitDelivery() {
+  const consignee = document.getElementById('dp-consignee').value.trim();
+  const city      = document.getElementById('dp-delivery-city').value.trim();
+  if (!consignee || !city) { alert('Please fill in Consignee and Delivery City.'); return; }
+
+  const btn = document.getElementById('dp-s3-btn');
+  btn.disabled = true;
+  document.getElementById('dp-s3-loader').style.display = 'block';
+  document.getElementById('dp-s3-error').style.display = 'none';
+
+  try {
+    const pdfDataUri = await dpMakePDF('LOAD LOG — PART 2: DELIVERY', [
+      {
+        title: 'Delivery Information',
+        rows: [
+          ['Consignee / Receiver', consignee],
+          ['Delivery City', city],
+          ['Delivery Date', document.getElementById('dp-delivery-date').value || '—'],
+          ['Delivery Time', document.getElementById('dp-delivery-time').value || '—'],
+          ['Pieces Delivered', document.getElementById('dp-del-pieces').value || '—'],
+          ['Receiver Name', document.getElementById('dp-receiver').value || '—'],
+          ['Delivery Status', document.getElementById('dp-del-status').value],
+        ]
+      },
+      { title: 'Delivery Notes', rows: [['Notes', document.getElementById('dp-delivery-notes').value || 'None']] },
+      { title: 'Delivery Photos (' + dpDeliveryPhotos.length + ')', photos: dpDeliveryPhotos }
+    ]);
+
+    // Download PDF locally for driver's records
+    const p2Link = document.createElement('a');
+    p2Link.href = pdfDataUri;
+    p2Link.download = 'MPL-Delivery-' + dpLoadNumber + '.pdf';
+    p2Link.click();
+
+    emailjs.init(EMAILJS_KEY);
+    await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
+      bol_number: dpLoadNumber,
+      driver_name: document.getElementById('dp-first').value + ' ' + document.getElementById('dp-last').value,
+      driver_cdl: '',
+      driver_phone: document.getElementById('dp-phone').value || '—',
+      client_name: consignee,
+      photo_summary: 'Consignee: ' + consignee + ' | City: ' + city + ' | Date: ' + (document.getElementById('dp-delivery-date').value||'—') + ' | Time: ' + (document.getElementById('dp-delivery-time').value||'—') + ' | Pieces: ' + (document.getElementById('dp-del-pieces').value||'—') + ' | Receiver: ' + (document.getElementById('dp-receiver').value||'—') + ' | Status: ' + document.getElementById('dp-del-status').value + ' | Photos: ' + dpDeliveryPhotos.length + ' | Notes: ' + (document.getElementById('dp-delivery-notes').value||'None'),
+      submission_time: new Date().toLocaleString('en-US'),
+      name: 'MPL Driver Portal — Delivery',
+      email: 'noreply@magnoliapeachlogistics.com',
+      signature_image: 'PDF downloaded by driver — ' + dpDeliveryPhotos.length + ' photo(s) included in PDF',
+    });
+
+    document.getElementById('dp-s3-loader').style.display = 'none';
+    document.getElementById('dp-s3-actions').style.display = 'none';
+    document.getElementById('dp-s3-loadnum').textContent = dpLoadNumber;
+    document.getElementById('dp-s3-success').style.display = 'block';
+
+  } catch(err) {
+    document.getElementById('dp-s3-loader').style.display = 'none';
+    const errDiv = document.getElementById('dp-s3-error');
+    errDiv.textContent = '⚠ Error: ' + (err && err.text ? err.text : err && err.message ? err.message : JSON.stringify(err));
+    errDiv.style.display = 'block';
+    btn.disabled = false;
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+// CLIENT PORTAL
+// ══════════════════════════════════════════════════════════
+let cpClientName = '';
+
+function cpLogin() {
+  const code = document.getElementById('cp-access-code').value.trim().toUpperCase();
+  const client = CLIENTS[code];
+  if (!client) {
+    document.getElementById('cp-code-err').style.display = 'block';
+    return;
+  }
+  document.getElementById('cp-code-err').style.display = 'none';
+  cpClientName = client.name;
+  document.getElementById('cp-client-name').textContent = client.name;
+  // Set today as default payment date
+  document.getElementById('cp-pay-date').value = new Date().toISOString().split('T')[0];
+  cpShowScreen('cp-screen-dash');
+}
+
+function cpLogout() {
+  cpClientName = '';
+  cpShowScreen('cp-screen-gate');
+  document.getElementById('cp-access-code').value = '';
+  document.getElementById('cp-code-err').style.display = 'none';
+}
+
+function cpShowScreen(id) {
+  document.querySelectorAll('.cp-screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+
+async function cpSubmitPayment() {
+  const invoice = document.getElementById('cp-invoice-num').value.trim();
+  const amount  = document.getElementById('cp-amount').value.trim();
+  const payer   = document.getElementById('cp-payer-name').value.trim();
+  if (!invoice || !amount || !payer) { alert('Please fill in Invoice #, Amount, and your Name.'); return; }
+
+  const btn = document.getElementById('cp-pay-btn');
+  btn.disabled = true;
+  document.getElementById('cp-pay-loader').style.display = 'block';
+  document.getElementById('cp-pay-error').style.display = 'none';
+
+  try {
+    emailjs.init(EMAILJS_KEY);
+    await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
+      bol_number: invoice,
+      driver_name: payer + ' (Client: ' + cpClientName + ')',
+      driver_cdl: '',
+      driver_phone: '—',
+      client_name: cpClientName,
+      photo_summary: 'PAYMENT NOTIFICATION — Amount: ' + amount + ' — Date: ' + (document.getElementById('cp-pay-date').value || '—'),
+      submission_time: new Date().toLocaleString('en-US'),
+      name: 'MPL Client Portal — Payment',
+      email: 'noreply@magnoliapeachlogistics.com',
+      signature_image: '(no attachment)',
+    });
+
+    document.getElementById('cp-pay-loader').style.display = 'none';
+    document.getElementById('cp-pay-btn').style.display = 'none';
+    document.getElementById('cp-pay-success').style.display = 'block';
+
+  } catch(err) {
+    document.getElementById('cp-pay-loader').style.display = 'none';
+    const errDiv = document.getElementById('cp-pay-error');
+    errDiv.textContent = '⚠ Error sending: ' + (err && err.text ? err.text : err && err.message ? err.message : JSON.stringify(err));
+    errDiv.style.display = 'block';
+    btn.disabled = false;
+  }
+}
+
+function cpResetPayment() {
+  document.getElementById('cp-invoice-num').value = '';
+  document.getElementById('cp-amount').value = '';
+  document.getElementById('cp-payer-name').value = '';
+  document.getElementById('cp-pay-notes').value = '';
+  document.getElementById('cp-pay-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('cp-pay-success').style.display = 'none';
+  document.getElementById('cp-pay-btn').style.display = 'block';
+  document.getElementById('cp-pay-btn').disabled = false;
+}
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
@@ -1257,5 +1936,6 @@ function lookupBOL() {
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3.11.0/dist/email.min.js" defer></script>
+
 
 </body></html>
