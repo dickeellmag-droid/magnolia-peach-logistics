@@ -1473,7 +1473,10 @@ function dpGoStep(n) {
   // Set date defaults for step 2 and 3
   if (n === 2) {
     const now = new Date();
-    document.getElementById('dp-pickup-date').value = now.toISOString().split('T')[0];
+    const yr = now.getFullYear();
+    const mo = String(now.getMonth()+1).padStart(2,'0');
+    const dy = String(now.getDate()).padStart(2,'0');
+    document.getElementById('dp-pickup-date').value = yr+'-'+mo+'-'+dy;
     document.getElementById('dp-pickup-time').value = now.toTimeString().slice(0,5);
   }
   if (n === 3) {
