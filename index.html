@@ -1733,7 +1733,7 @@ async function dpSubmitPreTrip() {
       driver_cdl: '',
       driver_phone: document.getElementById('dp-phone').value || '—',
       client_name: 'MPL Dispatch',
-      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'—') + ' | ✓ OK: ' + okItems + ' | ✗ Issues: ' + issueItems + ' | Not verified: ' + skippedItems + ' | Issue details: ' + issueDetails + ' | Notes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
+      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'—') + '\n\n✓ OK:\n' + okItems.split(', ').join('\n') + '\n\n✗ Issues:\n' + issueItems.split(', ').join('\n') + '\n\nNot verified:\n' + skippedItems.split(', ').join('\n') + '\n\nIssue details: ' + issueDetails + '\n\nNotes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
       name: 'MPL Driver Portal — Pre-Trip',
       email: 'noreply@magnoliapeachlogistics.com',
