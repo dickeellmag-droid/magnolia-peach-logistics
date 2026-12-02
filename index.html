@@ -707,6 +707,11 @@ footer::after {
 }
 .dp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .dp-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 480px) {
+  .dp-row { grid-template-columns: 1fr; }
+  .dp-row3 { grid-template-columns: 1fr; }
+  .dp-field input[type="date"], .dp-field input[type="time"] { width: 100%; min-width: 0; }
+}
 
 /* Checklist */
 .dp-checklist { list-style: none; }
@@ -1398,6 +1403,7 @@ const CLIENTS = {
 let dpDriverName = '';
 let dpDriverCode = '';
 let dpLoadNumber = '';
+let dpCurrentStep = 1;
 let dpPickupPhotos  = [];
 let dpDeliveryPhotos = [];
 
@@ -1413,7 +1419,7 @@ function dpGenLoadNumber() {
 function dpToggleChk(btn) {
   const label = btn.nextElementSibling || btn.parentElement.querySelector('.dp-chk-label');
   if (!btn.classList.contains('ok') && !btn.classList.contains('issue')) {
-    // empty → OK (✓)
+    // blank → OK (✓)
     btn.classList.add('ok'); btn.textContent = '✓';
     if (label) label.classList.remove('issue-text');
   } else if (btn.classList.contains('ok')) {
@@ -1421,10 +1427,25 @@ function dpToggleChk(btn) {
     btn.classList.remove('ok'); btn.classList.add('issue'); btn.textContent = '✗';
     if (label) label.classList.add('issue-text');
   } else {
-    // Issue → empty (reset)
-    btn.classList.remove('issue'); btn.textContent = '';
+    // Issue → OK (✓)  — no blank allowed
+    btn.classList.remove('issue'); btn.classList.add('ok'); btn.textContent = '✓';
     if (label) label.classList.remove('issue-text');
   }
+}
+
+function dpSaveSession() {
+  try {
+    localStorage.setItem('mpl_dp_session', JSON.stringify({
+      code: dpDriverCode,
+      name: dpDriverName,
+      bol: dpLoadNumber,
+      step: dpCurrentStep,
+    }));
+  } catch(e) {}
+}
+
+function dpClearSession() {
+  try { localStorage.removeItem('mpl_dp_session'); } catch(e) {}
 }
 
 function dpLogin() {
@@ -1437,7 +1458,20 @@ function dpLogin() {
   document.getElementById('dp-code-err').style.display = 'none';
   dpDriverCode = code;
   dpDriverName = driver.name;
+
+  // Check for existing session for this driver
+  try {
+    const saved = JSON.parse(localStorage.getItem('mpl_dp_session') || 'null');
+    if (saved && saved.code === code && saved.bol && saved.step > 1) {
+      dpLoadNumber = saved.bol;
+      dpGoStep(saved.step);
+      return;
+    }
+  } catch(e) {}
+
   dpLoadNumber = dpGenLoadNumber();
+  dpCurrentStep = 1;
+  dpSaveSession();
   dpGoStep(1);
 }
 
@@ -1448,7 +1482,8 @@ function dpLogout() {
 }
 
 function dpReset() {
-  dpDriverName = ''; dpDriverCode = ''; dpLoadNumber = '';
+  dpDriverName = ''; dpDriverCode = ''; dpLoadNumber = ''; dpCurrentStep = 1;
+  dpClearSession();
   dpPickupPhotos = []; dpDeliveryPhotos = [];
   document.getElementById('dp-pickup-thumbs').innerHTML = '';
   document.getElementById('dp-delivery-thumbs').innerHTML = '';
@@ -1462,6 +1497,7 @@ function dpShowScreen(id) {
 }
 
 function dpGoStep(n) {
+  dpCurrentStep = n;
   dpShowScreen('dp-screen-step' + n);
   // Update load numbers
   ['1','2','3'].forEach(i => {
@@ -1628,14 +1664,32 @@ async function dpSubmitPreTrip() {
   const last  = document.getElementById('dp-last').value.trim();
   if (!first || !last) { alert('Please enter driver first and last name.'); return; }
 
-  // Check all 14 boxes
+  // Check all 15 boxes — every item must be ✓ or ✗, no blanks
   const unchecked = [];
-  for (let i = 1; i <= 14; i++) {
+  for (let i = 1; i <= 15; i++) {
     const cb = document.getElementById('chk' + i);
-    if (cb && !cb.checked) unchecked.push(cb.nextElementSibling ? cb.nextElementSibling.textContent : 'Item ' + i);
+    if (cb && !cb.classList.contains('ok') && !cb.classList.contains('issue')) {
+      unchecked.push(i);
+    }
   }
   if (unchecked.length > 0) {
-    if (!confirm('Not all checklist items are checked (' + unchecked.length + ' remaining). Submit anyway?')) return;
+    // Highlight unchecked items
+    for (let i = 1; i <= 15; i++) {
+      const cb = document.getElementById('chk' + i);
+      if (cb) cb.style.outline = (!cb.classList.contains('ok') && !cb.classList.contains('issue')) ? '2px solid #c62828' : '';
+    }
+    const errDiv = document.getElementById('dp-s1-error');
+    errDiv.textContent = '⚠ All checklist items must be marked ✓ or ✗ before submitting. ' + unchecked.length + ' item(s) remaining (highlighted in red).';
+    errDiv.style.display = 'block';
+    // Scroll to first unchecked
+    const firstUnchecked = document.getElementById('chk' + unchecked[0]);
+    if (firstUnchecked) firstUnchecked.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  // Clear highlights if all done
+  for (let i = 1; i <= 15; i++) {
+    const cb = document.getElementById('chk' + i);
+    if (cb) cb.style.outline = '';
   }
 
   const btn = document.getElementById('dp-s1-btn');
@@ -1688,6 +1742,7 @@ async function dpSubmitPreTrip() {
 
     document.getElementById('dp-s1-loader').style.display = 'none';
     btn.disabled = false;
+    dpCurrentStep = 2; dpSaveSession();
     dpGoStep(2);
 
   } catch(err) {
@@ -1727,6 +1782,7 @@ async function dpSubmitPickup() {
 
     document.getElementById('dp-s2-loader').style.display = 'none';
     btn.disabled = false;
+    dpCurrentStep = 3; dpSaveSession();
     dpGoStep(3);
 
   } catch(err) {
@@ -1768,6 +1824,7 @@ async function dpSubmitDelivery() {
     document.getElementById('dp-s3-actions').style.display = 'none';
     document.getElementById('dp-s3-loadnum').textContent = dpLoadNumber;
     document.getElementById('dp-s3-success').style.display = 'block';
+    dpClearSession(); // Load complete — clear saved session
 
   } catch(err) {
     document.getElementById('dp-s3-loader').style.display = 'none';
