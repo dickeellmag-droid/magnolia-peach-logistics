@@ -1824,17 +1824,19 @@ async function cpSubmitPayment() {
 
   try {
     emailjs.init(EMAILJS_KEY);
+    const payDate = document.getElementById('cp-pay-date').value || '—';
+    const payNotes = document.getElementById('cp-pay-notes').value || 'None';
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number: invoice,
-      driver_name: payer + ' (Client: ' + cpClientName + ')',
+      bol_number: 'Invoice last 4: ' + invoice,
+      driver_name: payer,
       driver_cdl: '',
-      driver_phone: '—',
+      driver_phone: cpClientName,
       client_name: cpClientName,
-      photo_summary: 'PAYMENT NOTIFICATION — Amount: ' + amount + ' — Date: ' + (document.getElementById('cp-pay-date').value || '—'),
+      photo_summary: 'Client: ' + cpClientName + '\nPayer: ' + payer + '\nAmount: $' + amount + '\nPayment Date: ' + payDate + '\nInvoice (last 4): ' + invoice + '\nNotes: ' + payNotes,
       submission_time: new Date().toLocaleString('en-US'),
-      name: 'MPL Client Portal — Payment',
+      name: 'MPL — Payment Notification',
       email: 'noreply@magnoliapeachlogistics.com',
-      signature_image: '(no attachment)',
+      signature_image: '',
     });
 
     document.getElementById('cp-pay-loader').style.display = 'none';
