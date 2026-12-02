@@ -2011,7 +2011,7 @@ async function dpSubmitDelivery() {
   try {
     const driverFirst = document.getElementById('dp-first').value;
     const driverLast  = document.getElementById('dp-last').value;
-    const driverPhone = document.getElementById('dp-phone').value || '—';
+    const driverPhone = document.getElementById('dp-phone').value || '-';
 
     // Try to restore pickup data from pre-trip session payload stored at step 2
     let pickupData = null;
@@ -2248,7 +2248,12 @@ function dispImportLoad() {
   let clean = dataMatch ? dataMatch[1] : raw.replace(/^DATA:\s*/i, '').trim();
   let raw2;
   try {
-    raw2 = JSON.parse(atob(clean));
+    // Try new encoding first (encodeURIComponent-safe), fall back to plain atob
+    try {
+      raw2 = JSON.parse(decodeURIComponent(escape(atob(clean))));
+    } catch(e2) {
+      raw2 = JSON.parse(atob(clean));
+    }
   } catch(e) {
     errDiv.textContent = '⚠ Invalid code. Copy only the DATA: line from the email (the long string of letters/numbers after "DATA: ").';
     errDiv.style.display = 'block';
@@ -2675,7 +2680,16 @@ function cpDownloadInvoicePDF(i, clientCode) {
 
 // ── Encode load data into email (called on delivery submit) ──
 function dispEncodeLoad(loadData) {
-  try { return btoa(JSON.stringify(loadData)); } catch(e) { return ''; }
+  try {
+    // Use encodeURIComponent to safely handle non-Latin1 characters (em-dash, etc.)
+    return btoa(unescape(encodeURIComponent(JSON.stringify(loadData))));
+  } catch(e) { return ''; }
+}
+// ── Decode load data (mirror of encode) ──
+function dispDecodeLoad(str) {
+  try {
+    return JSON.parse(decodeURIComponent(escape(atob(str))));
+  } catch(e) { return null; }
 }
 </script>
 
