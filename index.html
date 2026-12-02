@@ -596,8 +596,9 @@ footer::after {
 .dp-gate-card {
   background: #fff;
   border: 1.5px solid var(--border);
+  border-top: 4px solid var(--gold);
   border-radius: 16px;
-  padding: 2.5rem;
+  padding: 2.8rem 2.5rem;
   max-width: 420px; width: 100%;
   text-align: center;
 }
@@ -614,12 +615,13 @@ footer::after {
 }
 .dp-gate-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.9rem; font-weight: 600;
-  color: var(--ink); margin-bottom: 0.3rem;
+  font-size: 2rem; font-weight: 600;
+  color: var(--ink); margin: 0.6rem 0 1.6rem;
 }
 .dp-gate-sub {
-  font-size: 0.82rem; color: var(--rose);
-  font-weight: 500; margin-bottom: 1.8rem;
+  font-size: 0.75rem; color: var(--gold);
+  font-weight: 700; letter-spacing: 0.15em;
+  margin-bottom: 0;
 }
 
 /* Step nav */
@@ -710,16 +712,32 @@ footer::after {
 .dp-checklist { list-style: none; }
 .dp-checklist li {
   display: flex; align-items: center; gap: 0.75rem;
-  padding: 0.5rem 0.6rem;
+  padding: 0.45rem 0.6rem;
   border-radius: 6px;
-  font-size: 0.88rem; cursor: pointer;
+  font-size: 0.88rem;
   transition: background 0.1s;
 }
 .dp-checklist li:hover { background: #f7f9fb; }
-.dp-checklist li input[type=checkbox] {
-  width: 18px; height: 18px; accent-color: var(--rose);
-  flex-shrink: 0; cursor: pointer;
+.dp-chk-btn {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: #fff;
+  font-size: 1rem; font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  color: transparent;
 }
+.dp-chk-btn.ok {
+  background: var(--rose); border-color: var(--rose); color: #fff;
+}
+.dp-chk-btn.issue {
+  background: #c62828; border-color: #c62828; color: #fff;
+}
+.dp-chk-label { flex: 1; cursor: pointer; }
+.dp-chk-label.issue-text { color: #c62828; text-decoration: line-through; }
 .dp-checklist-group { margin-bottom: 1rem; }
 .dp-checklist-group-title {
   font-size: 0.7rem; font-weight: 700;
@@ -784,14 +802,14 @@ footer::after {
   <div class="dp-screen active" id="dp-screen-gate">
     <div class="dp-gate">
       <div class="dp-gate-card">
-        <p class="dp-gate-sub" style="margin-bottom:0.5rem;">SECURE ACCESS</p>
+        <p class="dp-gate-sub">SECURE ACCESS</p>
         <h2 class="dp-gate-title">Driver Portal</h2>
-        <div class="dp-field">
-          <label for="dp-access-code">Access Code</label>
+        <div class="dp-field" style="text-align:left;">
+          <label for="dp-access-code" style="display:block;margin-bottom:0.4rem;">Access Code</label>
           <input type="password" id="dp-access-code" placeholder="Enter your code" autocomplete="off">
         </div>
         <p id="dp-code-err" style="color:#c62828;font-size:0.8rem;display:none;margin-bottom:0.75rem;">Invalid code. Please check with dispatch.</p>
-        <button class="btn btn-rose" style="width:100%;" onclick="dpLogin()">Enter Portal</button>
+        <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;" onclick="dpLogin()">Enter Portal</button>
       </div>
     </div>
   </div>
@@ -837,39 +855,39 @@ footer::after {
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">🔆 Lights</div>
         <ul class="dp-checklist">
-          <li><input type="checkbox" id="chk1"><label for="chk1">Headlights (high & low beam)</label></li>
-          <li><input type="checkbox" id="chk2"><label for="chk2">Brake lights, turn signals, hazards</label></li>
+          <li><button class="dp-chk-btn" id="chk1" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk1'))">Headlights (high &amp; low beam)</span></li>
+          <li><button class="dp-chk-btn" id="chk2" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk2'))">Brake lights, turn signals, hazards</span></li>
         </ul>
       </div>
 
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">🚛 Truck</div>
         <ul class="dp-checklist">
-          <li><input type="checkbox" id="chk3"><label for="chk3">Tires — pressure & condition (no flats/bulges)</label></li>
-          <li><input type="checkbox" id="chk4"><label for="chk4">Brakes — feel & function</label></li>
-          <li><input type="checkbox" id="chk5"><label for="chk5">Fluid levels — oil, coolant, DEF</label></li>
-          <li><input type="checkbox" id="chk6"><label for="chk6">Mirrors — clean & properly adjusted</label></li>
-          <li><input type="checkbox" id="chk7"><label for="chk7">Windshield — no obstructions or cracks</label></li>
+          <li><button class="dp-chk-btn" id="chk3" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk3'))">Tires — pressure &amp; condition (no flats/bulges)</span></li>
+          <li><button class="dp-chk-btn" id="chk4" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk4'))">Brakes — feel &amp; function</span></li>
+          <li><button class="dp-chk-btn" id="chk5" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk5'))">Fluid levels — oil, coolant, DEF</span></li>
+          <li><button class="dp-chk-btn" id="chk6" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk6'))">Mirrors — clean &amp; properly adjusted</span></li>
+          <li><button class="dp-chk-btn" id="chk7" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk7'))">Windshield — no obstructions or cracks</span></li>
         </ul>
       </div>
 
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">📦 Cargo</div>
         <ul class="dp-checklist">
-          <li><input type="checkbox" id="chk8"><label for="chk8">Load secured — straps, chains, or blocking in place</label></li>
-          <li><input type="checkbox" id="chk9"><label for="chk9">Cargo doors closed and sealed</label></li>
-          <li><input type="checkbox" id="chk10"><label for="chk10">Load weight within legal limits</label></li>
-          <li><input type="checkbox" id="chk11"><label for="chk11">No visible cargo damage before departure</label></li>
+          <li><button class="dp-chk-btn" id="chk8" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk8'))">Load secured — straps, chains, or blocking in place</span></li>
+          <li><button class="dp-chk-btn" id="chk9" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk9'))">Cargo doors closed and sealed</span></li>
+          <li><button class="dp-chk-btn" id="chk10" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk10'))">Load weight within legal limits</span></li>
+          <li><button class="dp-chk-btn" id="chk11" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk11'))">No visible cargo damage before departure</span></li>
         </ul>
       </div>
 
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">🦺 Safety</div>
         <ul class="dp-checklist">
-          <li><input type="checkbox" id="chk12"><label for="chk12">Fire extinguisher present and charged</label></li>
-          <li><input type="checkbox" id="chk13"><label for="chk13">Emergency triangles / flares in cab</label></li>
-          <li><input type="checkbox" id="chk14"><label for="chk14">First aid / emergency kit in cab</label></li>
-          <li><input type="checkbox" id="chk15"><label for="chk15">Required documents on hand (license, registration, insurance)</label></li>
+          <li><button class="dp-chk-btn" id="chk12" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk12'))">Fire extinguisher present and charged</span></li>
+          <li><button class="dp-chk-btn" id="chk13" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk13'))">Emergency triangles / flares in cab</span></li>
+          <li><button class="dp-chk-btn" id="chk14" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk14'))">First aid / emergency kit in cab</span></li>
+          <li><button class="dp-chk-btn" id="chk15" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk15'))">Required documents on hand (license, registration, insurance)</span></li>
         </ul>
       </div>
     </div>
@@ -1061,8 +1079,9 @@ footer::after {
 .cp-gate-card {
   background: #fff;
   border: 1.5px solid var(--border);
+  border-top: 4px solid var(--gold);
   border-radius: 16px;
-  padding: 2.5rem;
+  padding: 2.8rem 2.5rem;
   max-width: 420px; width: 100%;
   text-align: center;
 }
@@ -1079,12 +1098,13 @@ footer::after {
 }
 .cp-gate-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.9rem; font-weight: 600;
-  color: var(--ink); margin-bottom: 0.3rem;
+  font-size: 2rem; font-weight: 600;
+  color: var(--ink); margin: 0.6rem 0 1.6rem;
 }
 .cp-gate-sub {
-  font-size: 0.82rem; color: var(--rose);
-  font-weight: 500; margin-bottom: 1.8rem;
+  font-size: 0.75rem; color: var(--gold);
+  font-weight: 700; letter-spacing: 0.15em;
+  margin-bottom: 0;
 }
 .cp-screen { display: none; }
 .cp-screen.active { display: block; }
@@ -1175,15 +1195,15 @@ footer::after {
   <div class="cp-screen active" id="cp-screen-gate">
     <div class="cp-gate">
       <div class="cp-gate-card">
-        <p class="cp-gate-sub" style="margin-bottom:0.5rem;">SECURE ACCESS</p>
+        <p class="cp-gate-sub">SECURE ACCESS</p>
         <h2 class="cp-gate-title">Client Portal</h2>
-        <div class="cp-field">
-          <label for="cp-access-code">Client Access Code</label>
+        <div class="cp-field" style="text-align:left;">
+          <label for="cp-access-code" style="display:block;margin-bottom:0.4rem;">Client Access Code</label>
           <input type="password" id="cp-access-code" placeholder="Enter your code" autocomplete="off">
         </div>
         <p id="cp-code-err" style="color:#c62828;font-size:0.8rem;display:none;margin-bottom:0.75rem;">Invalid code. Please contact dispatch.</p>
-        <button class="btn btn-rose" style="width:100%;" onclick="cpLogin()">Access Portal</button>
-        <p style="font-size:0.75rem;color:#888;margin-top:1rem;">Need your access code? Contact us at<br><strong style="color:var(--rose)">loaded@magnoliapeachlogistics.com</strong></p>
+        <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;" onclick="cpLogin()">Access Portal</button>
+        <p style="font-size:0.75rem;color:#888;margin-top:1.2rem;">Need your access code? Contact us at<br><strong style="color:var(--rose)">loaded@magnoliapeachlogistics.com</strong></p>
       </div>
     </div>
   </div>
@@ -1396,6 +1416,23 @@ function dpGenLoadNumber() {
   return 'MPL-' + y + m + d + '-' + r;
 }
 
+function dpToggleChk(btn) {
+  const label = btn.nextElementSibling || btn.parentElement.querySelector('.dp-chk-label');
+  if (!btn.classList.contains('ok') && !btn.classList.contains('issue')) {
+    // empty → OK (✓)
+    btn.classList.add('ok'); btn.textContent = '✓';
+    if (label) label.classList.remove('issue-text');
+  } else if (btn.classList.contains('ok')) {
+    // OK → Issue (✗)
+    btn.classList.remove('ok'); btn.classList.add('issue'); btn.textContent = '✗';
+    if (label) label.classList.add('issue-text');
+  } else {
+    // Issue → empty (reset)
+    btn.classList.remove('issue'); btn.textContent = '';
+    if (label) label.classList.remove('issue-text');
+  }
+}
+
 function dpLogin() {
   const code = document.getElementById('dp-access-code').value.trim().toUpperCase();
   const driver = DRIVERS[code];
@@ -1542,12 +1579,17 @@ async function dpMakePDF(title, sections) {
 
     if (sec.checklist) {
       doc.setFontSize(8.5);
-      for (const [item, checked] of sec.checklist) {
+      for (const [item, state] of sec.checklist) {
         if (y > H - 15) { doc.addPage(); y = 15; }
-        doc.setTextColor(checked ? 0 : 180, checked ? 100 : 0, 0);
-        doc.text(checked ? '☑' : '☐', margin + 2, y);
+        if (state === true) {
+          doc.setTextColor(0, 112, 45); doc.text('✓ OK', margin + 2, y);
+        } else if (state === 'ISSUE') {
+          doc.setTextColor(198, 40, 40); doc.text('✗ ISSUE', margin + 2, y);
+        } else {
+          doc.setTextColor(150,150,150); doc.text('—', margin + 2, y);
+        }
         doc.setTextColor(30,30,30);
-        doc.text(item, margin + 10, y);
+        doc.text(item, margin + 18, y);
         y += 5.5;
       }
       y += 3;
@@ -1624,8 +1666,9 @@ async function dpSubmitPreTrip() {
       'Required documents on hand',
     ];
     const checklist = checklistItems.map((item, i) => {
-      const cb = document.getElementById('chk' + (i+1));
-      return [item, cb ? cb.checked : false];
+      const btn = document.getElementById('chk' + (i+1));
+      const state = btn ? (btn.classList.contains('ok') ? true : btn.classList.contains('issue') ? 'ISSUE' : false) : false;
+      return [item, state];
     });
 
     const pdfDataUri = await dpMakePDF('PRE-TRIP INSPECTION REPORT', [
@@ -1655,8 +1698,9 @@ async function dpSubmitPreTrip() {
     preLink.download = 'MPL-PreTrip-' + dpLoadNumber + '.pdf';
     preLink.click();
 
-    const checkedItems = checklist.filter(([,v])=>v).map(([k])=>k).join(', ') || 'None';
-    const uncheckedItems = checklist.filter(([,v])=>!v).map(([k])=>k).join(', ') || 'None';
+    const okItems = checklist.filter(([,v])=>v===true).map(([k])=>k).join(', ') || 'None';
+    const issueItems = checklist.filter(([,v])=>v==='ISSUE').map(([k])=>k).join(', ') || 'None';
+    const skippedItems = checklist.filter(([,v])=>v===false).map(([k])=>k).join(', ') || 'None';
     const issueDetails = document.getElementById('dp-pretrip-issues').value || 'None';
     emailjs.init(EMAILJS_KEY);
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
@@ -1665,7 +1709,7 @@ async function dpSubmitPreTrip() {
       driver_cdl: '',
       driver_phone: document.getElementById('dp-phone').value || '—',
       client_name: 'MPL Dispatch',
-      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'—') + ' | Checked OK: ' + checkedItems + ' | Not checked: ' + uncheckedItems + ' | Issues noted: ' + issueDetails + ' | Additional notes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
+      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'—') + ' | ✓ OK: ' + okItems + ' | ✗ Issues: ' + issueItems + ' | Not verified: ' + skippedItems + ' | Issue details: ' + issueDetails + ' | Notes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
       name: 'MPL Driver Portal — Pre-Trip',
       email: 'noreply@magnoliapeachlogistics.com',
