@@ -711,7 +711,8 @@ footer::after {
 @media (max-width: 480px) {
   .dp-row { grid-template-columns: 1fr; }
   .dp-row3 { grid-template-columns: 1fr; }
-  .dp-field input[type="date"], .dp-field input[type="time"] { width: 100%; min-width: 0; }
+  .dp-field input[type="date"], .dp-field input[type="time"] { width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box; }
+  .dp-field input { width: 100% !important; box-sizing: border-box; }
 }
 
 /* Checklist */
@@ -724,9 +725,10 @@ footer::after {
   transition: background 0.1s;
 }
 .dp-checklist li:hover { background: #f7f9fb; }
+.dp-chk-pair { display: flex; gap: 6px; flex-shrink: 0; }
 .dp-chk-btn {
   flex-shrink: 0;
-  width: 32px; height: 32px;
+  width: 36px; height: 36px;
   border-radius: 8px;
   border: 2px solid var(--border);
   background: #fff;
@@ -734,7 +736,7 @@ footer::after {
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   transition: all 0.15s;
-  color: transparent;
+  color: #bbb;
 }
 .dp-chk-btn.ok {
   background: var(--rose); border-color: var(--rose); color: #fff;
@@ -742,7 +744,7 @@ footer::after {
 .dp-chk-btn.issue {
   background: #c62828; border-color: #c62828; color: #fff;
 }
-.dp-chk-label { flex: 1; cursor: pointer; }
+.dp-chk-label { flex: 1; }
 .dp-chk-label.issue-text { color: #c62828; text-decoration: line-through; }
 .dp-checklist-group { margin-bottom: 1rem; }
 .dp-checklist-group-title {
@@ -861,39 +863,39 @@ footer::after {
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">🔆 Lights</div>
         <ul class="dp-checklist">
-          <li><button class="dp-chk-btn" id="chk1" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk1'))">Headlights (high &amp; low beam)</span></li>
-          <li><button class="dp-chk-btn" id="chk2" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk2'))">Brake lights, turn signals, hazards</span></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk1-ok" onclick="dpSetChk('chk1','ok')">✓</button><button class="dp-chk-btn issue" id="chk1-no" onclick="dpSetChk('chk1','no')">✗</button></div><span class="dp-chk-label" id="chk1-lbl">Headlights (high &amp; low beam)</span><input type="hidden" id="chk1" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk2-ok" onclick="dpSetChk('chk2','ok')">✓</button><button class="dp-chk-btn issue" id="chk2-no" onclick="dpSetChk('chk2','no')">✗</button></div><span class="dp-chk-label" id="chk2-lbl">Brake lights, turn signals, hazards</span><input type="hidden" id="chk2" value=""></li>
         </ul>
       </div>
 
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">🚛 Truck</div>
         <ul class="dp-checklist">
-          <li><button class="dp-chk-btn" id="chk3" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk3'))">Tires — pressure &amp; condition (no flats/bulges)</span></li>
-          <li><button class="dp-chk-btn" id="chk4" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk4'))">Brakes — feel &amp; function</span></li>
-          <li><button class="dp-chk-btn" id="chk5" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk5'))">Fluid levels — oil, coolant, DEF</span></li>
-          <li><button class="dp-chk-btn" id="chk6" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk6'))">Mirrors — clean &amp; properly adjusted</span></li>
-          <li><button class="dp-chk-btn" id="chk7" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk7'))">Windshield — no obstructions or cracks</span></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk3-ok" onclick="dpSetChk('chk3','ok')">✓</button><button class="dp-chk-btn issue" id="chk3-no" onclick="dpSetChk('chk3','no')">✗</button></div><span class="dp-chk-label" id="chk3-lbl">Tires — pressure &amp; condition (no flats/bulges)</span><input type="hidden" id="chk3" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk4-ok" onclick="dpSetChk('chk4','ok')">✓</button><button class="dp-chk-btn issue" id="chk4-no" onclick="dpSetChk('chk4','no')">✗</button></div><span class="dp-chk-label" id="chk4-lbl">Brakes — feel &amp; function</span><input type="hidden" id="chk4" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk5-ok" onclick="dpSetChk('chk5','ok')">✓</button><button class="dp-chk-btn issue" id="chk5-no" onclick="dpSetChk('chk5','no')">✗</button></div><span class="dp-chk-label" id="chk5-lbl">Fluid levels — oil, coolant, DEF</span><input type="hidden" id="chk5" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk6-ok" onclick="dpSetChk('chk6','ok')">✓</button><button class="dp-chk-btn issue" id="chk6-no" onclick="dpSetChk('chk6','no')">✗</button></div><span class="dp-chk-label" id="chk6-lbl">Mirrors — clean &amp; properly adjusted</span><input type="hidden" id="chk6" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk7-ok" onclick="dpSetChk('chk7','ok')">✓</button><button class="dp-chk-btn issue" id="chk7-no" onclick="dpSetChk('chk7','no')">✗</button></div><span class="dp-chk-label" id="chk7-lbl">Windshield — no obstructions or cracks</span><input type="hidden" id="chk7" value=""></li>
         </ul>
       </div>
 
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">📦 Cargo</div>
         <ul class="dp-checklist">
-          <li><button class="dp-chk-btn" id="chk8" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk8'))">Load secured — straps, chains, or blocking in place</span></li>
-          <li><button class="dp-chk-btn" id="chk9" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk9'))">Cargo doors closed and sealed</span></li>
-          <li><button class="dp-chk-btn" id="chk10" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk10'))">Load weight within legal limits</span></li>
-          <li><button class="dp-chk-btn" id="chk11" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk11'))">No visible cargo damage before departure</span></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk8-ok" onclick="dpSetChk('chk8','ok')">✓</button><button class="dp-chk-btn issue" id="chk8-no" onclick="dpSetChk('chk8','no')">✗</button></div><span class="dp-chk-label" id="chk8-lbl">Load secured — straps, chains, or blocking in place</span><input type="hidden" id="chk8" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk9-ok" onclick="dpSetChk('chk9','ok')">✓</button><button class="dp-chk-btn issue" id="chk9-no" onclick="dpSetChk('chk9','no')">✗</button></div><span class="dp-chk-label" id="chk9-lbl">Cargo doors closed and sealed</span><input type="hidden" id="chk9" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk10-ok" onclick="dpSetChk('chk10','ok')">✓</button><button class="dp-chk-btn issue" id="chk10-no" onclick="dpSetChk('chk10','no')">✗</button></div><span class="dp-chk-label" id="chk10-lbl">Load weight within legal limits</span><input type="hidden" id="chk10" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk11-ok" onclick="dpSetChk('chk11','ok')">✓</button><button class="dp-chk-btn issue" id="chk11-no" onclick="dpSetChk('chk11','no')">✗</button></div><span class="dp-chk-label" id="chk11-lbl">No visible cargo damage before departure</span><input type="hidden" id="chk11" value=""></li>
         </ul>
       </div>
 
       <div class="dp-checklist-group">
         <div class="dp-checklist-group-title">🦺 Safety</div>
         <ul class="dp-checklist">
-          <li><button class="dp-chk-btn" id="chk12" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk12'))">Fire extinguisher present and charged</span></li>
-          <li><button class="dp-chk-btn" id="chk13" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk13'))">Emergency triangles / flares in cab</span></li>
-          <li><button class="dp-chk-btn" id="chk14" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk14'))">First aid / emergency kit in cab</span></li>
-          <li><button class="dp-chk-btn" id="chk15" onclick="dpToggleChk(this)"></button><span class="dp-chk-label" onclick="dpToggleChk(document.getElementById('chk15'))">Required documents on hand (license, registration, insurance)</span></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk12-ok" onclick="dpSetChk('chk12','ok')">✓</button><button class="dp-chk-btn issue" id="chk12-no" onclick="dpSetChk('chk12','no')">✗</button></div><span class="dp-chk-label" id="chk12-lbl">Fire extinguisher present and charged</span><input type="hidden" id="chk12" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk13-ok" onclick="dpSetChk('chk13','ok')">✓</button><button class="dp-chk-btn issue" id="chk13-no" onclick="dpSetChk('chk13','no')">✗</button></div><span class="dp-chk-label" id="chk13-lbl">Emergency triangles / flares in cab</span><input type="hidden" id="chk13" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk14-ok" onclick="dpSetChk('chk14','ok')">✓</button><button class="dp-chk-btn issue" id="chk14-no" onclick="dpSetChk('chk14','no')">✗</button></div><span class="dp-chk-label" id="chk14-lbl">First aid / emergency kit in cab</span><input type="hidden" id="chk14" value=""></li>
+          <li><div class="dp-chk-pair"><button class="dp-chk-btn ok" id="chk15-ok" onclick="dpSetChk('chk15','ok')">✓</button><button class="dp-chk-btn issue" id="chk15-no" onclick="dpSetChk('chk15','no')">✗</button></div><span class="dp-chk-label" id="chk15-lbl">Required documents on hand (license, registration, insurance)</span><input type="hidden" id="chk15" value=""></li>
         </ul>
       </div>
     </div>
@@ -1582,21 +1584,30 @@ function dpGenLoadNumber() {
   return 'MPL-' + y + m + d + '-' + r;
 }
 
-function dpToggleChk(btn) {
-  const label = btn.nextElementSibling || btn.parentElement.querySelector('.dp-chk-label');
-  if (!btn.classList.contains('ok') && !btn.classList.contains('issue')) {
-    // blank → OK (✓)
-    btn.classList.add('ok'); btn.textContent = '✓';
-    if (label) label.classList.remove('issue-text');
-  } else if (btn.classList.contains('ok')) {
-    // OK → Issue (✗)
-    btn.classList.remove('ok'); btn.classList.add('issue'); btn.textContent = '✗';
-    if (label) label.classList.add('issue-text');
+function dpSetChk(id, choice) {
+  const hidden = document.getElementById(id);
+  const okBtn  = document.getElementById(id + '-ok');
+  const noBtn  = document.getElementById(id + '-no');
+  const lbl    = document.getElementById(id + '-lbl');
+  if (!hidden) return;
+  hidden.value = choice;
+  // Reset both buttons to dim, then highlight chosen one
+  okBtn.style.opacity = '0.3';
+  noBtn.style.opacity = '0.3';
+  okBtn.style.transform = 'scale(1)';
+  noBtn.style.transform = 'scale(1)';
+  if (choice === 'ok') {
+    okBtn.style.opacity = '1';
+    okBtn.style.transform = 'scale(1.1)';
+    if (lbl) lbl.classList.remove('issue-text');
   } else {
-    // Issue → OK (✓)  — no blank allowed
-    btn.classList.remove('issue'); btn.classList.add('ok'); btn.textContent = '✓';
-    if (label) label.classList.remove('issue-text');
+    noBtn.style.opacity = '1';
+    noBtn.style.transform = 'scale(1.1)';
+    if (lbl) lbl.classList.add('issue-text');
   }
+  // Clear red outline if was highlighted
+  okBtn.style.outline = '';
+  noBtn.style.outline = '';
 }
 
 function dpSaveSession() {
@@ -1833,29 +1844,32 @@ async function dpSubmitPreTrip() {
   // Check all 15 boxes — every item must be ✓ or ✗, no blanks
   const unchecked = [];
   for (let i = 1; i <= 15; i++) {
-    const cb = document.getElementById('chk' + i);
-    if (cb && !cb.classList.contains('ok') && !cb.classList.contains('issue')) {
-      unchecked.push(i);
-    }
+    const hidden = document.getElementById('chk' + i);
+    if (hidden && !hidden.value) unchecked.push(i);
   }
   if (unchecked.length > 0) {
-    // Highlight unchecked items
     for (let i = 1; i <= 15; i++) {
-      const cb = document.getElementById('chk' + i);
-      if (cb) cb.style.outline = (!cb.classList.contains('ok') && !cb.classList.contains('issue')) ? '2px solid #c62828' : '';
+      const hidden = document.getElementById('chk' + i);
+      const okBtn = document.getElementById('chk' + i + '-ok');
+      const noBtn = document.getElementById('chk' + i + '-no');
+      if (!hidden.value) {
+        if (okBtn) okBtn.style.outline = '2px solid #c62828';
+        if (noBtn) noBtn.style.outline = '2px solid #c62828';
+      }
     }
     const errDiv = document.getElementById('dp-s1-error');
     errDiv.textContent = '⚠ All checklist items must be marked ✓ or ✗ before submitting. ' + unchecked.length + ' item(s) remaining (highlighted in red).';
     errDiv.style.display = 'block';
-    // Scroll to first unchecked
-    const firstUnchecked = document.getElementById('chk' + unchecked[0]);
-    if (firstUnchecked) firstUnchecked.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const firstOk = document.getElementById('chk' + unchecked[0] + '-ok');
+    if (firstOk) firstOk.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  // Clear highlights if all done
+  // Clear highlights
   for (let i = 1; i <= 15; i++) {
-    const cb = document.getElementById('chk' + i);
-    if (cb) cb.style.outline = '';
+    const okBtn = document.getElementById('chk' + i + '-ok');
+    const noBtn = document.getElementById('chk' + i + '-no');
+    if (okBtn) okBtn.style.outline = '';
+    if (noBtn) noBtn.style.outline = '';
   }
 
   const btn = document.getElementById('dp-s1-btn');
@@ -1883,9 +1897,9 @@ async function dpSubmitPreTrip() {
       'Required documents on hand',
     ];
     const checklist = checklistItems.map((item, i) => {
-      const btn = document.getElementById('chk' + (i+1));
-      const state = btn ? (btn.classList.contains('ok') ? true : btn.classList.contains('issue') ? 'ISSUE' : false) : false;
-      return [item, state];
+      const hidden = document.getElementById('chk' + (i+1));
+      const val = hidden ? hidden.value : '';
+      return [item, val === 'ok' ? true : val === 'no' ? 'ISSUE' : false];
     });
 
     const okItems = checklist.filter(([,v])=>v===true).map(([k])=>k).join(', ') || 'None';
