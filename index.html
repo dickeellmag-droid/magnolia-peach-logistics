@@ -695,15 +695,17 @@ footer::after {
   color: var(--ink); margin-bottom: 0.35rem;
   letter-spacing: 0.02em;
 }
+.dp-field { min-width: 0; }
 .dp-field input[type="date"],
 .dp-field input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100% !important;
   min-width: 0 !important;
   max-width: 100% !important;
   box-sizing: border-box !important;
   display: block !important;
 }
-.dp-field { overflow: hidden; }
 .dp-field input, .dp-field select, .dp-field textarea {
   width: 100%; padding: 0.6rem 0.9rem;
   border: 1.5px solid var(--border);
@@ -859,8 +861,7 @@ footer::after {
         <div class="dp-field"><label>First Name *</label><input type="text" id="dp-first" placeholder="First name"></div>
         <div class="dp-field"><label>Last Name *</label><input type="text" id="dp-last" placeholder="Last name"></div>
       </div>
-      <div class="dp-row">
-        <div class="dp-field"><label>Phone</label><input type="tel" id="dp-phone" placeholder="(404) 000-0000"></div>
+      <div class="dp-row" style="grid-template-columns:1fr;">
         <div class="dp-field"><label>Truck #</label><input type="text" id="dp-truck" placeholder="e.g. T-07"></div>
       </div>
     </div>
@@ -1789,9 +1790,11 @@ async function dpMakePDF(title, sections) {
       doc.setFontSize(9); doc.setFont('helvetica','normal');
       for (const [label, value] of sec.rows) {
         if (y > H - 20) { doc.addPage(); y = 15; }
-        doc.setTextColor(100,100,100); doc.text(label + ':', margin + 2, y);
-        doc.setTextColor(20,20,20); doc.text(String(value || '—'), margin + 55, y);
-        y += 6;
+        doc.setTextColor(130,130,130); doc.setFontSize(7.5); doc.text(label.toUpperCase(), margin + 2, y);
+        doc.setFontSize(9.5); doc.setFont('helvetica','bold');
+        doc.setTextColor(20,20,20); doc.text(String(value || '-'), margin + 2, y + 5);
+        doc.setFont('helvetica','normal'); doc.setFontSize(9);
+        y += 11;
       }
       y += 3;
     }
@@ -1805,7 +1808,7 @@ async function dpMakePDF(title, sections) {
         } else if (state === 'ISSUE') {
           doc.setTextColor(198, 40, 40); doc.text('✗ ISSUE', margin + 2, y);
         } else {
-          doc.setTextColor(150,150,150); doc.text('—', margin + 2, y);
+          doc.setTextColor(150,150,150); doc.text('-', margin + 2, y);
         }
         doc.setTextColor(30,30,30);
         doc.text(item, margin + 18, y);
@@ -1838,7 +1841,7 @@ async function dpMakePDF(title, sections) {
   doc.setFillColor(0,77,31);
   doc.rect(0, H - 10, W, 10, 'F');
   doc.setTextColor(255,255,255); doc.setFontSize(7); doc.setFont('helvetica','normal');
-  doc.text('MAGNOLIA PEACH LOGISTICS LLC  ·  Confidential — Internal Use Only', margin, H - 4);
+  doc.text('MAGNOLIA PEACH LOGISTICS LLC  ·  Confidential - Internal Use Only', margin, H - 4);
   doc.text('© 2026 Magnolia Peach Logistics LLC', W - margin - 55, H - 4);
 
   return doc.output('datauristring');
@@ -1920,7 +1923,7 @@ async function dpSubmitPreTrip() {
       bol_number: dpLoadNumber,
       driver_name: first + ' ' + last,
       driver_cdl: '',
-      driver_phone: document.getElementById('dp-phone').value || '—',
+      driver_phone: '',
       client_name: 'MPL Dispatch',
       photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'—') + '\n\n✓ OK:\n' + okItems.split(', ').join('\n') + '\n\n✗ Issues:\n' + issueItems.split(', ').join('\n') + '\n\nNot verified:\n' + skippedItems.split(', ').join('\n') + '\n\nIssue details: ' + issueDetails + '\n\nNotes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
@@ -1962,7 +1965,7 @@ async function dpSubmitPickup() {
       bol_number: dpLoadNumber,
       driver_name: document.getElementById('dp-first').value + ' ' + document.getElementById('dp-last').value,
       driver_cdl: '',
-      driver_phone: document.getElementById('dp-phone').value || '—',
+      driver_phone: '',
       client_name: shipper,
       photo_summary: 'Shipper: ' + shipper + ' | City: ' + city + ' | Date: ' + document.getElementById('dp-pickup-date').value + ' | Time: ' + document.getElementById('dp-pickup-time').value + ' | Photos: ' + dpPickupPhotos.length + ' | Notes: ' + (document.getElementById('dp-pickup-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
@@ -2011,7 +2014,7 @@ async function dpSubmitDelivery() {
   try {
     const driverFirst = document.getElementById('dp-first').value;
     const driverLast  = document.getElementById('dp-last').value;
-    const driverPhone = document.getElementById('dp-phone').value || '-';
+    const driverPhone = '';
 
     // Try to restore pickup data from pre-trip session payload stored at step 2
     let pickupData = null;
@@ -2428,7 +2431,7 @@ function dispGeneratePDF() {
     doc.text(load.bol, margin+3, y+12);
     doc.setFontSize(8); doc.setFont('helvetica','normal');
     doc.setTextColor(80,80,80);
-    doc.text('Driver: ' + (load.driver||'—'), W-margin-60, y+5.5);
+    doc.text('Driver: ' + (load.driver||'-'), W-margin-60, y+5.5);
     doc.text('Generated: ' + new Date().toLocaleDateString('en-US'), W-margin-60, y+11);
     return y + 22;
   }
@@ -2443,14 +2446,18 @@ function dispGeneratePDF() {
   }
 
   function dataRow(y, key, val) {
-    doc.setFontSize(8.5); doc.setFont('helvetica','normal');
-    doc.setTextColor(100,100,100);
-    doc.text(key + ':', margin+2, y);
-    doc.setTextColor(30,30,30); doc.setFont('helvetica','bold');
-    doc.text(String(val||'—'), margin+55, y);
-    doc.setDrawColor(230,230,230);
-    doc.line(margin, y+2, W-margin, y+2);
-    return y + 8;
+    // Label (small, grey)
+    doc.setFontSize(7.5); doc.setFont('helvetica','normal');
+    doc.setTextColor(130,130,130);
+    doc.text(key.toUpperCase(), margin+2, y);
+    // Value (larger, dark bold)
+    doc.setFontSize(9.5); doc.setFont('helvetica','bold');
+    doc.setTextColor(20,20,20);
+    doc.text(String(val||'-'), margin+2, y+5.5);
+    // Separator line
+    doc.setDrawColor(220,220,220);
+    doc.line(margin, y+8, W-margin, y+8);
+    return y + 13;
   }
 
   // ── PAGE 1: BOL ──
@@ -2482,7 +2489,7 @@ function dispGeneratePDF() {
   // Footer BOL page
   doc.setFontSize(7.5); doc.setFont('helvetica','normal');
   doc.setTextColor(140,140,140);
-  doc.text('MAGNOLIA PEACH LOGISTICS LLC  ·  Confidential — Internal Use Only', margin, H-6);
+  doc.text('MAGNOLIA PEACH LOGISTICS LLC  ·  Confidential - Internal Use Only', margin, H-6);
   doc.text('© ' + new Date().getFullYear() + ' Magnolia Peach Logistics LLC', W-margin-60, H-6);
 
   // ── PAGE 2: INVOICE ──
@@ -2495,13 +2502,13 @@ function dispGeneratePDF() {
   y = dataRow(y, 'Invoice Number', invoiceNum);
   y = dataRow(y, 'Invoice Date', new Date().toLocaleDateString('en-US'));
   y = dataRow(y, 'Payment Terms', terms);
-  y = dataRow(y, 'Bill To', clientName || '—');
+  y = dataRow(y, 'Bill To', clientName || '-');
   y += 4;
 
   y = sectionBar(y, 'SERVICES RENDERED');
   y = dataRow(y, 'Service', 'Freight Transportation');
   if (load.pickup && load.delivery) {
-    y = dataRow(y, 'Route', (load.pickup.city||'—') + ' → ' + (load.delivery.city||'—'));
+    y = dataRow(y, 'Route', (load.pickup.city||'-') + ' - ' + (load.delivery.city||'-'));
   }
   y = dataRow(y, 'Load Reference', load.bol);
   y += 4;
@@ -2513,7 +2520,7 @@ function dispGeneratePDF() {
   doc.setFontSize(10); doc.setFont('helvetica','bold');
   doc.text('TOTAL AMOUNT DUE', margin+5, y+8);
   doc.setFontSize(16);
-  doc.text(amount ? '$' + parseFloat(amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '$—', W-margin-45, y+13);
+  doc.text(amount ? '$' + parseFloat(amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '$-', W-margin-45, y+13);
   y += 26;
 
   if (notes) {
@@ -2586,8 +2593,8 @@ function cpLoadInvoices(clientCode) {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
         <div>
           <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--rose);">${inv.invoiceNum}</div>
-          <div style="font-size:0.78rem;color:#666;margin-top:2px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '—'} &nbsp;·&nbsp; ${inv.terms||''}</div>
-          <div style="font-size:0.78rem;color:#888;">${inv.pickup ? inv.pickup.city : '—'} → ${inv.delivery ? inv.delivery.city : '—'}</div>
+          <div style="font-size:0.78rem;color:#666;margin-top:2px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '-'} &nbsp;·&nbsp; ${inv.terms||''}</div>
+          <div style="font-size:0.78rem;color:#888;">${inv.pickup ? inv.pickup.city : '-'} - ${inv.delivery ? inv.delivery.city : '-'}</div>
         </div>
         <button class="btn btn-rose" style="font-size:0.8rem;padding:0.4rem 1rem;" onclick="cpDownloadInvoicePDF(${i}, '${clientCode}')">⬇ Download PDF</button>
       </div>
@@ -2638,24 +2645,24 @@ function cpDownloadInvoicePDF(i, clientCode) {
     doc.text(label, margin+3, y2+5); return y2+10;
   }
   function dRow(y2, key, val) {
-    doc.setFontSize(8.5); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
-    doc.text(key+':', margin+2, y2);
-    doc.setTextColor(30,30,30); doc.setFont('helvetica','bold');
-    doc.text(String(val||'—'), margin+55, y2);
-    doc.setDrawColor(230,230,230); doc.line(margin,y2+2,W-margin,y2+2);
-    return y2+8;
+    doc.setFontSize(7.5); doc.setFont('helvetica','normal'); doc.setTextColor(130,130,130);
+    doc.text(key.toUpperCase(), margin+2, y2);
+    doc.setFontSize(9.5); doc.setFont('helvetica','bold'); doc.setTextColor(20,20,20);
+    doc.text(String(val||'-'), margin+2, y2+5.5);
+    doc.setDrawColor(220,220,220); doc.line(margin,y2+8,W-margin,y2+8);
+    return y2+13;
   }
 
   y = sBar(y, 'BILL TO');
-  y = dRow(y, 'Client', inv.client||'—');
-  y = dRow(y, 'Payment Terms', inv.terms||'—');
+  y = dRow(y, 'Client', inv.client||'-');
+  y = dRow(y, 'Payment Terms', inv.terms||'-');
   y += 4;
 
   y = sBar(y, 'SERVICES RENDERED');
   y = dRow(y, 'Service', 'Freight Transportation');
-  if (inv.pickup && inv.delivery) y = dRow(y, 'Route', (inv.pickup.city||'—')+' → '+(inv.delivery.city||'—'));
-  y = dRow(y, 'Pickup Date', inv.pickup ? inv.pickup.date : '—');
-  y = dRow(y, 'Delivery Date', inv.delivery ? inv.delivery.date : '—');
+  if (inv.pickup && inv.delivery) y = dRow(y, 'Route', (inv.pickup.city||'-')+' - '+(inv.delivery.city||'-'));
+  y = dRow(y, 'Pickup Date', inv.pickup ? inv.pickup.date : '-');
+  y = dRow(y, 'Delivery Date', inv.delivery ? inv.delivery.date : '-');
   y += 4;
 
   // Amount
@@ -2664,7 +2671,7 @@ function cpDownloadInvoicePDF(i, clientCode) {
   doc.setTextColor(253,208,13); doc.setFontSize(10); doc.setFont('helvetica','bold');
   doc.text('TOTAL AMOUNT DUE', margin+5, y+8);
   doc.setFontSize(16);
-  doc.text(inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '$—', W-margin-45, y+13);
+  doc.text(inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '$-', W-margin-45, y+13);
   y += 30;
 
   doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
