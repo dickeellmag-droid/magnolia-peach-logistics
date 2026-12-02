@@ -695,6 +695,15 @@ footer::after {
   color: var(--ink); margin-bottom: 0.35rem;
   letter-spacing: 0.02em;
 }
+.dp-field input[type="date"],
+.dp-field input[type="time"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  display: block !important;
+}
+.dp-field { overflow: hidden; }
 .dp-field input, .dp-field select, .dp-field textarea {
   width: 100%; padding: 0.6rem 0.9rem;
   border: 1.5px solid var(--border);
