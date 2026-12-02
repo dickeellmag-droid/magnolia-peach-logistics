@@ -2010,22 +2010,21 @@ async function dpSubmitDelivery() {
 
     // Build full load object for dispatch import
     const loadPayload = {
-      bol: dpLoadNumber,
-      driver: driverFirst + ' ' + driverLast,
-      phone: driverPhone,
-      truck: sessionStorage.getItem('mpl_truck_' + dpLoadNumber) || '—',
-      importedAt: new Date().toISOString(),
-      pretrip: null,
-      pickup: pickupData,
-      delivery: {
-        consignee,
-        city,
-        date: document.getElementById('dp-delivery-date').value || '—',
-        time: document.getElementById('dp-delivery-time').value || '—',
-        pieces: document.getElementById('dp-del-pieces').value || '—',
-        receiver: document.getElementById('dp-receiver').value || '—',
-        status: document.getElementById('dp-del-status').value,
-        notes: document.getElementById('dp-delivery-notes').value || 'None',
+      b: dpLoadNumber,
+      dr: driverFirst + ' ' + driverLast,
+      ph: driverPhone,
+      tr: sessionStorage.getItem('mpl_truck_' + dpLoadNumber) || '',
+      t: new Date().toISOString(),
+      pu: pickupData ? {sh:pickupData.shipper,ci:pickupData.city,dt:pickupData.date,tm:pickupData.time,no:pickupData.notes} : null,
+      dl: {
+        co: consignee,
+        ci: city,
+        dt: document.getElementById('dp-delivery-date').value || '',
+        tm: document.getElementById('dp-delivery-time').value || '',
+        pc: document.getElementById('dp-del-pieces').value || '',
+        rc: document.getElementById('dp-receiver').value || '',
+        st: document.getElementById('dp-del-status').value,
+        no: document.getElementById('dp-delivery-notes').value || '',
       },
     };
     const encodedLoad = dispEncodeLoad(loadPayload);
@@ -2037,7 +2036,7 @@ async function dpSubmitDelivery() {
       driver_cdl: '',
       driver_phone: driverPhone,
       client_name: consignee,
-      photo_summary: 'Consignee: ' + consignee + '\nCity: ' + city + '\nDate: ' + (document.getElementById('dp-delivery-date').value||'—') + '\nTime: ' + (document.getElementById('dp-delivery-time').value||'—') + '\nPieces: ' + (document.getElementById('dp-del-pieces').value||'—') + '\nReceiver: ' + (document.getElementById('dp-receiver').value||'—') + '\nStatus: ' + document.getElementById('dp-del-status').value + '\nNotes: ' + (document.getElementById('dp-delivery-notes').value||'None') + '\n\n──────────────────\nDATA: ' + encodedLoad + '\n(Copy the DATA line above and paste it in the Dispatch Portal to import this load)',
+      photo_summary: 'DATA: ' + encodedLoad + '\n\n──────────────────\nConsignee: ' + consignee + '\nCity: ' + city + '\nDate: ' + (document.getElementById('dp-delivery-date').value||'—') + '\nTime: ' + (document.getElementById('dp-delivery-time').value||'—') + '\nPieces: ' + (document.getElementById('dp-del-pieces').value||'—') + '\nReceiver: ' + (document.getElementById('dp-receiver').value||'—') + '\nStatus: ' + document.getElementById('dp-del-status').value + '\nNotes: ' + (document.getElementById('dp-delivery-notes').value||'None') + '\n\n(Copy the DATA line at the top and paste it in the Dispatch Portal)',
       submission_time: new Date().toLocaleString('en-US'),
       name: 'MPL Driver Portal — Delivery',
       email: 'noreply@magnoliapeachlogistics.com',
@@ -2235,15 +2234,27 @@ function dispImportLoad() {
   const sucDiv = document.getElementById('disp-import-success');
   errDiv.style.display = 'none'; sucDiv.style.display = 'none';
 
-  let clean = raw.replace(/^DATA:\s*/i, '').trim();
-  let load;
+  // Extract just the DATA: line if user pasted the whole email
+  const dataMatch = raw.match(/DATA:\s*([A-Za-z0-9+/=]+)/);
+  let clean = dataMatch ? dataMatch[1] : raw.replace(/^DATA:\s*/i, '').trim();
+  let raw2;
   try {
-    load = JSON.parse(atob(clean));
+    raw2 = JSON.parse(atob(clean));
   } catch(e) {
-    errDiv.textContent = '⚠ Invalid code. Make sure you copied the full DATA: line from the email.';
+    errDiv.textContent = '⚠ Invalid code. Copy only the DATA: line from the email (the long string of letters/numbers after "DATA: ").';
     errDiv.style.display = 'block';
     return;
   }
+  // Normalize short keys to long keys
+  const load = raw2.b ? {
+    bol: raw2.b,
+    driver: raw2.dr,
+    phone: raw2.ph,
+    truck: raw2.tr,
+    importedAt: raw2.t,
+    pickup: raw2.pu ? {shipper:raw2.pu.sh, city:raw2.pu.ci, date:raw2.pu.dt, time:raw2.pu.tm, notes:raw2.pu.no} : null,
+    delivery: raw2.dl ? {consignee:raw2.dl.co, city:raw2.dl.ci, date:raw2.dl.dt, time:raw2.dl.tm, pieces:raw2.dl.pc, receiver:raw2.dl.rc, status:raw2.dl.st, notes:raw2.dl.no} : null,
+  } : raw2;
 
   const loads = dispGetLoads();
   const existing = loads.findIndex(l => l.bol === load.bol);
