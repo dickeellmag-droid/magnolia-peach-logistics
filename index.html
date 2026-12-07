@@ -181,6 +181,9 @@ body::before {
 .btn-rose { background: var(--rose); color: #fff; }
 .btn-rose:hover { background: var(--rose-dark); }
 
+/* Load request freight-only fields hidden until carrier selected */
+.lr-freight-only { display: none; }
+
 /* Shared form field styles */
 .lr-field, .da-field {
   display: flex;
@@ -547,10 +550,9 @@ footer::after {
       <h2 class="section-title">Built to move your business</h2>
       <p class="section-sub">From your first load to your hundredth, we bring accountability and care to every haul.</p>
       <div class="cards-grid">
-        <div class="card"><h3>Freight Hauling</h3><p>Full truckload and LTL shipments handled with care across Georgia and beyond.</p></div>
-        <div class="card"><h3>Last Mile Delivery</h3><p>Fast, reliable delivery to the final destination, on schedule and in perfect condition.</p></div>
-
-        <div class="card"><h3>Dedicated Support</h3><p>Direct communication with our team from quote to delivery confirmation.</p></div>
+        <div class="card"><h3>Freight Transportation</h3><p>We are the carrier — point-to-point freight pickup and delivery across Georgia and the Southeast, handled with accountability every mile.</p></div>
+        <div class="card"><h3>Run Under Our Authority</h3><p>Own your truck? Operate under MPL's authority and move loads with us. We handle compliance — you focus on driving.</p></div>
+        <div class="card"><h3>Dispatch Services</h3><p>Need loads booked and coordinated? Our dispatch team finds the freight, handles communication, and keeps you moving.</p></div>
       </div>
     </div>
   </section>
@@ -571,13 +573,45 @@ footer::after {
       
       <p class="section-label">Services</p>
       <h2 class="section-title">What We Offer</h2>
-      <p class="section-sub">Comprehensive freight solutions designed to keep your operations moving forward.</p>
+      <p class="section-sub">Three ways to work with Magnolia Peach Logistics — whether you're shipping freight, own a truck, or need dispatch support.</p>
       <div class="cards-grid">
-        <div class="card"><h3>Full Truckload (FTL)</h3><p>Dedicated truck for your full load — fastest transit, no sharing, maximum security.</p></div>
-        <div class="card"><h3>Less-Than-Truckload (LTL)</h3><p>Share trailer space and reduce costs without compromising care or timelines.</p></div>
-        <div class="card"><h3>Local & Regional Runs</h3><p>Same-day and next-day deliveries across Atlanta and the Southeast corridor.</p></div>
-        <div class="card"><h3>Shipment Support</h3><p>Need a status update, delivery confirmation, or documentation? Contact our dispatch team directly — we respond promptly.</p></div>
-        <div class="card"><h3>Flexible Scheduling</h3><p>Early morning, evening, and weekend pickups available. We work around your operations.</p></div>
+
+        <div class="card" style="border-top:3px solid #00702D;">
+          <div style="font-size:1.5rem;margin-bottom:0.6rem;">🚛</div>
+          <h3>Freight Transportation</h3>
+          <p style="margin-bottom:0.75rem;">Need your freight moved? We pick it up and get it there — on time and in good condition. We serve businesses across Georgia and the Southeast.</p>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.4rem;">
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Local, regional & long-haul runs</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Palletized, crated & general cargo</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Flexible pickup windows including evenings & weekends</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> BOL & delivery confirmation provided</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top:3px solid #FDD00D;">
+          <div style="font-size:1.5rem;margin-bottom:0.6rem;">🤝</div>
+          <h3>Run Under Our Authority</h3>
+          <p style="margin-bottom:0.75rem;">Got your own truck and want to roll with us? Operate under MPL's authority — we take care of the compliance and paperwork so you can stay focused on the road.</p>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.4rem;">
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Lease on under our USDOT authority</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> We handle carrier compliance & paperwork</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Competitive per-load rates, paid on time</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Flexible — run your schedule</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top:3px solid #0A0F1E;">
+          <div style="font-size:1.5rem;margin-bottom:0.6rem;">📋</div>
+          <h3>Dispatch Services</h3>
+          <p style="margin-bottom:0.75rem;">Have your own authority but want someone handling the load search and booking? We find the freight, negotiate the rates, and keep you moving — you just drive.</p>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.4rem;">
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Load sourcing & booking on your behalf</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Rate negotiation & carrier packet handling</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> Check calls & broker communication</li>
+            <li style="font-size:0.88rem;color:#555;display:flex;gap:0.5rem;"><span style="color:#00702D;font-weight:700;">✓</span> You keep your authority — we just handle the desk</li>
+          </ul>
+        </div>
+
       </div>
       <div style="margin-top: 2.5rem;">
         <a href="#" class="btn btn-rose" onclick="showPage('book'); return false;">Request a Quote</a>
@@ -596,10 +630,10 @@ footer::after {
       <p class="section-sub">Have freight that needs moving? Reach out to our dispatch team and we'll get back to you within 24 hours. Include your pickup and delivery locations, cargo type, and preferred date.</p>
       <div class="cards-grid" style="margin-top:0.5rem;">
         <div class="card">
-          <h3>📦 Send a Load Request</h3>
-          <p>Have freight that needs moving? Fill out our quick form and we'll confirm availability and send you a rate.</p>
+          <h3>📦 Get In Touch</h3>
+          <p>Need freight moved, want to run under our authority, or looking for dispatch? Fill out the form and we'll get back to you within 24 hours.</p>
           <div style="margin-top:1.2rem;">
-            <button class="btn btn-rose" style="font-size:0.85rem;padding:0.65rem 1.4rem;" onclick="toggleForm('lr-form-wrap', this)">Send a Load Request</button>
+            <button class="btn btn-rose" style="font-size:0.85rem;padding:0.65rem 1.4rem;" onclick="toggleForm('lr-form-wrap', this)">Send a Request</button>
           </div>
         </div>
         <div class="card">
@@ -615,10 +649,19 @@ footer::after {
       <!-- LOAD REQUEST FORM (hidden by default) -->
       <div id="lr-form-wrap" style="display:none;margin-top:2rem;border:1.5px solid var(--border);border-radius:16px;padding:2rem;background:#fff;max-width:720px;margin-left:auto;margin-right:auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
-          <h3 style="margin:0;font-size:1.15rem;">Load Request</h3>
+          <h3 style="margin:0;font-size:1.15rem;">Contact Us</h3>
           <button onclick="toggleForm('lr-form-wrap', document.querySelector('[onclick*=lr-form-wrap]'))" style="background:none;border:none;cursor:pointer;font-size:1.3rem;color:#A0AECF;line-height:1;">&times;</button>
         </div>
         <form id="load-request-form" onsubmit="submitLoadRequest(event)" style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="lr-field" style="grid-column:1/-1;">
+            <label>What are you looking for? *</label>
+            <select id="lr-service" required onchange="lrServiceChange(this.value)" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;font-weight:600;">
+              <option value="">Select a service...</option>
+              <option value="carrier">I need my freight moved — looking for a carrier</option>
+              <option value="authority">I have a truck and want to run under your authority</option>
+              <option value="dispatch">I have my own authority and need dispatch services</option>
+            </select>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
             <div class="lr-field">
               <label>Your Name *</label>
@@ -636,21 +679,22 @@ footer::after {
               <label>Email *</label>
               <input type="email" id="lr-email" required placeholder="your@email.com">
             </div>
-            <div class="lr-field">
-              <label>Pickup Location *</label>
-              <input type="text" id="lr-pickup" required placeholder="City, State">
+            <!-- Freight-only fields -->
+            <div class="lr-field lr-freight-only">
+              <label id="lr-pickup-label">Pickup Location *</label>
+              <input type="text" id="lr-pickup" placeholder="City, State">
             </div>
-            <div class="lr-field">
+            <div class="lr-field lr-freight-only">
               <label>Delivery Location *</label>
-              <input type="text" id="lr-delivery" required placeholder="City, State">
+              <input type="text" id="lr-delivery" placeholder="City, State">
             </div>
-            <div class="lr-field">
+            <div class="lr-field lr-freight-only">
               <label>Pickup Date *</label>
-              <input type="date" id="lr-date" required style="-webkit-appearance:none;appearance:none;">
+              <input type="date" id="lr-date" style="-webkit-appearance:none;appearance:none;">
             </div>
-            <div class="lr-field">
+            <div class="lr-field lr-freight-only">
               <label>Load Type *</label>
-              <select id="lr-loadtype" required>
+              <select id="lr-loadtype">
                 <option value="">Select type...</option>
                 <option>Dry Van</option>
                 <option>Refrigerated</option>
@@ -660,12 +704,13 @@ footer::after {
                 <option>Other</option>
               </select>
             </div>
-            <div class="lr-field" style="grid-column:1/-1;">
+            <div class="lr-field lr-freight-only" style="grid-column:1/-1;">
               <label>Cargo Details *</label>
-              <input type="text" id="lr-cargo" required placeholder="Commodity, weight, dimensions if known">
+              <input type="text" id="lr-cargo" placeholder="Commodity, weight, dimensions if known">
             </div>
-            <div class="lr-field">
-              <label>Your Role at the Company *</label>
+            <!-- Role — label changes by service -->
+            <div class="lr-field" id="lr-role-wrap">
+              <label id="lr-role-label">Your Role at the Company *</label>
               <select id="lr-role" required>
                 <option value="">Select your role...</option>
                 <option>Owner / CEO</option>
@@ -676,8 +721,9 @@ footer::after {
                 <option>Other</option>
               </select>
             </div>
-            <div class="lr-field">
-              <label>Tell us about your company</label>
+            <!-- Notes — label/placeholder changes by service -->
+            <div class="lr-field" id="lr-notes-wrap">
+              <label id="lr-notes-label">Tell us about your company</label>
               <textarea id="lr-notes" rows="3" placeholder="What does your company do? What kind of freight do you typically move?"></textarea>
             </div>
           </div>
@@ -2389,8 +2435,53 @@ function toggleForm(wrapperId, btn) {
   const wrap = document.getElementById(wrapperId);
   const isHidden = wrap.style.display === 'none';
   wrap.style.display = isHidden ? 'block' : 'none';
-  if (btn) btn.textContent = isHidden ? 'Close ✕' : (wrapperId === 'lr-form-wrap' ? 'Send a Load Request' : 'Apply Now');
+  if (btn) btn.textContent = isHidden ? 'Close ✕' : (wrapperId === 'lr-form-wrap' ? 'Send a Request' : 'Apply Now');
   if (isHidden) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── LOAD REQUEST SERVICE TOGGLE ─────────────────────────────────────────────
+function lrServiceChange(val) {
+  const freightFields = document.querySelectorAll('.lr-freight-only');
+  const isCarrier = val === 'carrier';
+  const isAuthority = val === 'authority';
+  const isDispatch = val === 'dispatch';
+
+  // Show/hide freight-specific fields
+  freightFields.forEach(f => {
+    f.style.display = isCarrier ? 'flex' : 'none';
+    // Toggle required on inputs inside
+    f.querySelectorAll('input, select').forEach(el => {
+      el.required = isCarrier;
+    });
+  });
+
+  // Update role label & options
+  const roleLabel = document.getElementById('lr-role-label');
+  const roleSelect = document.getElementById('lr-role');
+  if (isAuthority) {
+    roleLabel.textContent = 'Which best describes you? *';
+    roleSelect.innerHTML = '<option value="">Select...</option><option>Owner-operator</option><option>Lease driver</option><option>Independent contractor</option><option>Other</option>';
+  } else if (isDispatch) {
+    roleLabel.textContent = 'Which best describes you? *';
+    roleSelect.innerHTML = '<option value="">Select...</option><option>Owner-operator (own authority)</option><option>Small fleet owner</option><option>Independent contractor</option><option>Other</option>';
+  } else {
+    roleLabel.textContent = 'Your Role at the Company *';
+    roleSelect.innerHTML = '<option value="">Select your role...</option><option>Owner / CEO</option><option>Operations Manager</option><option>Logistics Coordinator</option><option>Dispatcher</option><option>Employee</option><option>Other</option>';
+  }
+
+  // Update notes label & placeholder
+  const notesLabel = document.getElementById('lr-notes-label');
+  const notesArea = document.getElementById('lr-notes');
+  if (isAuthority) {
+    notesLabel.textContent = 'Tell us about yourself';
+    notesArea.placeholder = 'What kind of truck do you have? What\'s your availability? Anything else we should know.';
+  } else if (isDispatch) {
+    notesLabel.textContent = 'Tell us about your operation';
+    notesArea.placeholder = 'What\'s your MC number? What type of freight do you typically haul? Any lanes or regions you prefer?';
+  } else {
+    notesLabel.textContent = 'Tell us about your company';
+    notesArea.placeholder = 'What does your company do? What kind of freight do you typically move?';
+  }
 }
 
 // ── LOAD REQUEST FORM ───────────────────────────────────────────────────────
@@ -2402,30 +2493,34 @@ function submitLoadRequest(e) {
   btn.textContent = 'Sending...';
   status.style.display = 'none';
 
+  const service  = document.getElementById('lr-service').value;
   const name     = document.getElementById('lr-name').value.trim();
   const company  = document.getElementById('lr-company').value.trim();
   const phone    = document.getElementById('lr-phone').value.trim();
   const email    = document.getElementById('lr-email').value.trim();
-  const pickup   = document.getElementById('lr-pickup').value.trim();
-  const delivery = document.getElementById('lr-delivery').value.trim();
-  const date     = document.getElementById('lr-date').value;
-  const loadtype = document.getElementById('lr-loadtype').value;
-  const cargo    = document.getElementById('lr-cargo').value.trim();
   const role     = document.getElementById('lr-role').value;
   const notes    = document.getElementById('lr-notes').value.trim();
 
-  const body = 'LOAD REQUEST\n\n'
+  const serviceLabels = { carrier: 'Freight Transportation (needs a carrier)', authority: 'Run Under Our Authority', dispatch: 'Dispatch Services' };
+
+  let body = 'CONTACT REQUEST\n\n'
+    + 'Service Interest: ' + (serviceLabels[service] || service) + '\n\n'
     + 'Name: ' + name + '\n'
     + 'Role: ' + role + '\n'
     + 'Company: ' + (company || 'N/A') + '\n'
     + 'Phone: ' + phone + '\n'
-    + 'Email: ' + email + '\n\n'
-    + 'Pickup: ' + pickup + '\n'
-    + 'Delivery: ' + delivery + '\n'
-    + 'Pickup Date: ' + date + '\n'
-    + 'Load Type: ' + loadtype + '\n'
-    + 'Cargo: ' + cargo + '\n\n'
-    + 'About the company:\n' + (notes || 'None');
+    + 'Email: ' + email + '\n';
+
+  if (service === 'carrier') {
+    const pickup   = document.getElementById('lr-pickup').value.trim();
+    const delivery = document.getElementById('lr-delivery').value.trim();
+    const date     = document.getElementById('lr-date').value;
+    const loadtype = document.getElementById('lr-loadtype').value;
+    const cargo    = document.getElementById('lr-cargo').value.trim();
+    body += '\nPickup: ' + pickup + '\nDelivery: ' + delivery + '\nPickup Date: ' + date + '\nLoad Type: ' + loadtype + '\nCargo: ' + cargo;
+  }
+
+  body += '\n\nNotes:\n' + (notes || 'None');
 
   emailjs.send('service_qcks0nt', 'template_76xpuml', {
     name: 'MPL Website - Load Request',
@@ -2441,7 +2536,7 @@ function submitLoadRequest(e) {
     btn.disabled = false;
     btn.textContent = 'Send Load Request';
     const toggleBtn = document.querySelector('[onclick*="lr-form-wrap"]');
-    if (toggleBtn) toggleBtn.textContent = 'Send a Load Request';
+    if (toggleBtn) toggleBtn.textContent = 'Send a Request';
   }, function(err) {
     status.style.display = 'inline';
     status.style.color = '#c62828';
