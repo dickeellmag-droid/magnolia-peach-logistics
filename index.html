@@ -180,6 +180,48 @@ body::before {
 .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
 .btn-rose { background: var(--rose); color: #fff; }
 .btn-rose:hover { background: var(--rose-dark); }
+
+/* Shared form field styles */
+.lr-field, .da-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.lr-field label, .da-field label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #A0AECF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.lr-field input, .lr-field select, .lr-field textarea,
+.da-field input, .da-field select, .da-field textarea {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  color: #0A0F1E;
+  transition: border-color 0.15s;
+}
+.lr-field input:focus, .lr-field select:focus, .lr-field textarea:focus,
+.da-field input:focus, .da-field select:focus, .da-field textarea:focus {
+  border-color: #00702D;
+}
+.lr-field textarea, .da-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+@media (max-width: 540px) {
+  #lr-form-wrap > form > div,
+  #da-form-wrap > form > div {
+    grid-template-columns: 1fr !important;
+  }
+}
 .btn-outline { background: transparent; color: var(--rose); border: 2px solid var(--rose); }
 .btn-gold { background: var(--gold); color: #0A0F1E; font-weight: 700; }
 
@@ -553,76 +595,12 @@ footer::after {
       <h2 class="section-title">Let's Roll Together</h2>
       <p class="section-sub">Have freight that needs moving? Reach out to our dispatch team and we'll get back to you within 24 hours. Include your pickup and delivery locations, cargo type, and preferred date.</p>
       <div class="cards-grid" style="margin-top:0.5rem;">
-        <div class="card" style="grid-column:1/-1;">
-          <h3 style="margin-bottom:1.2rem;">📦 Send a Load Request</h3>
-          <form id="load-request-form" onsubmit="submitLoadRequest(event)" style="display:flex;flex-direction:column;gap:0.85rem;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Your Name *</label>
-                <input type="text" id="lr-name" required placeholder="Full name" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Company</label>
-                <input type="text" id="lr-company" placeholder="Company name (if any)" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Phone *</label>
-                <input type="tel" id="lr-phone" required placeholder="(404) 000-0000" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Email *</label>
-                <input type="email" id="lr-email" required placeholder="your@email.com" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Pickup Location *</label>
-                <input type="text" id="lr-pickup" required placeholder="City, State" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Delivery Location *</label>
-                <input type="text" id="lr-delivery" required placeholder="City, State" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Pickup Date *</label>
-                <input type="date" id="lr-date" required style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Load Type *</label>
-                <select id="lr-loadtype" required style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
-                  <option value="">Select type...</option>
-                  <option>Dry Van</option>
-                  <option>Refrigerated</option>
-                  <option>Flatbed</option>
-                  <option>Box Truck</option>
-                  <option>Sprinter/Cargo Van</option>
-                  <option>Other</option>
-                </select>
-              </div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.3rem;">
-              <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Cargo Details *</label>
-              <input type="text" id="lr-cargo" required placeholder="What are you shipping? (commodity, weight, dimensions if known)" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.3rem;">
-              <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Your Role at the Company *</label>
-              <select id="lr-role" required style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
-                <option value="">Select your role...</option>
-                <option>Owner / CEO</option>
-                <option>Operations Manager</option>
-                <option>Logistics Coordinator</option>
-                <option>Dispatcher</option>
-                <option>Employee</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:0.3rem;">
-              <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Tell us about your company</label>
-              <textarea id="lr-notes" rows="3" placeholder="What does your company do? What kind of freight do you typically move? Any other details that help us serve you better." style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;"></textarea>
-            </div>
-            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-              <button type="submit" class="btn btn-rose" style="font-size:0.9rem;padding:0.75rem 1.8rem;" id="lr-submit-btn">Send Load Request</button>
-              <span id="lr-status" style="font-size:0.85rem;display:none;"></span>
-            </div>
-          </form>
+        <div class="card">
+          <h3>📦 Send a Load Request</h3>
+          <p>Have freight that needs moving? Fill out our quick form and we'll confirm availability and send you a rate.</p>
+          <div style="margin-top:1.2rem;">
+            <button class="btn btn-rose" style="font-size:0.85rem;padding:0.65rem 1.4rem;" onclick="toggleForm('lr-form-wrap', this)">Send a Load Request</button>
+          </div>
         </div>
         <div class="card">
           <h3>⚡ Response Time</h3>
@@ -632,6 +610,82 @@ footer::after {
           <h3>📍 Service Area</h3>
           <p>We haul freight across the continental United States. Whether it's a regional run or coast to coast, MPL delivers — on time, every time.</p>
         </div>
+      </div>
+
+      <!-- LOAD REQUEST FORM (hidden by default) -->
+      <div id="lr-form-wrap" style="display:none;margin-top:2rem;border:1.5px solid var(--border);border-radius:16px;padding:2rem;background:#fff;max-width:720px;margin-left:auto;margin-right:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <h3 style="margin:0;font-size:1.15rem;">Load Request</h3>
+          <button onclick="toggleForm('lr-form-wrap', document.querySelector('[onclick*=lr-form-wrap]'))" style="background:none;border:none;cursor:pointer;font-size:1.3rem;color:#A0AECF;line-height:1;">&times;</button>
+        </div>
+        <form id="load-request-form" onsubmit="submitLoadRequest(event)" style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="lr-field">
+              <label>Your Name *</label>
+              <input type="text" id="lr-name" required placeholder="Full name">
+            </div>
+            <div class="lr-field">
+              <label>Company</label>
+              <input type="text" id="lr-company" placeholder="Company name (if any)">
+            </div>
+            <div class="lr-field">
+              <label>Phone *</label>
+              <input type="tel" id="lr-phone" required placeholder="(404) 000-0000">
+            </div>
+            <div class="lr-field">
+              <label>Email *</label>
+              <input type="email" id="lr-email" required placeholder="your@email.com">
+            </div>
+            <div class="lr-field">
+              <label>Pickup Location *</label>
+              <input type="text" id="lr-pickup" required placeholder="City, State">
+            </div>
+            <div class="lr-field">
+              <label>Delivery Location *</label>
+              <input type="text" id="lr-delivery" required placeholder="City, State">
+            </div>
+            <div class="lr-field">
+              <label>Pickup Date *</label>
+              <input type="date" id="lr-date" required style="-webkit-appearance:none;appearance:none;">
+            </div>
+            <div class="lr-field">
+              <label>Load Type *</label>
+              <select id="lr-loadtype" required>
+                <option value="">Select type...</option>
+                <option>Dry Van</option>
+                <option>Refrigerated</option>
+                <option>Flatbed</option>
+                <option>Box Truck</option>
+                <option>Sprinter/Cargo Van</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="lr-field" style="grid-column:1/-1;">
+              <label>Cargo Details *</label>
+              <input type="text" id="lr-cargo" required placeholder="Commodity, weight, dimensions if known">
+            </div>
+            <div class="lr-field">
+              <label>Your Role at the Company *</label>
+              <select id="lr-role" required>
+                <option value="">Select your role...</option>
+                <option>Owner / CEO</option>
+                <option>Operations Manager</option>
+                <option>Logistics Coordinator</option>
+                <option>Dispatcher</option>
+                <option>Employee</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="lr-field">
+              <label>Tell us about your company</label>
+              <textarea id="lr-notes" rows="3" placeholder="What does your company do? What kind of freight do you typically move?"></textarea>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:0.25rem;">
+            <button type="submit" class="btn btn-rose" id="lr-submit-btn">Send Load Request</button>
+            <span id="lr-status" style="font-size:0.85rem;display:none;"></span>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -1578,68 +1632,77 @@ footer::after {
               <span style="color:#00702D;font-weight:700;margin-top:1px;">✓</span> Georgia-based routes and beyond
             </li>
           </ul>
-          <p style="font-size:0.93rem;color:#0A0F1E;margin-bottom:1.5rem;line-height:1.7;">If you're a driver interested in working with us — whether you hold a CDL or a standard license — fill out the form below. We'll get back to you within 24 hours.</p>
-          <form id="driver-app-form" onsubmit="submitDriverApp(event)" style="display:flex;flex-direction:column;gap:0.85rem;text-align:left;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Full Name *</label>
-                <input type="text" id="da-name" required placeholder="Your full name" style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Phone *</label>
-                <input type="tel" id="da-phone" required placeholder="(404) 000-0000" style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Email *</label>
-                <input type="email" id="da-email" required placeholder="your@email.com" style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">License Type *</label>
-                <select id="da-license" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
-                  <option value="">Select...</option>
-                  <option>CDL-A</option>
-                  <option>CDL-B</option>
-                  <option>Standard Class C</option>
-                </select>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Years of Driving Experience *</label>
-                <select id="da-experience" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
-                  <option value="">Select...</option>
-                  <option>Less than 1 year</option>
-                  <option>1–2 years</option>
-                  <option>3–5 years</option>
-                  <option>5+ years</option>
-                </select>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:0.3rem;">
-                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Do you have reliable transportation? *</label>
-                <select id="da-vehicle" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
-                  <option value="">Select...</option>
-                  <option>Yes — I have my own vehicle</option>
-                  <option>Yes — I use public transit / other</option>
-                  <option>No</option>
-                </select>
-              </div>
+          <p style="font-size:0.93rem;color:#0A0F1E;margin-bottom:1.5rem;line-height:1.7;">If you're a driver interested in working with us — whether you hold a CDL or a standard license — click below to apply. We'll get back to you within 24 hours.</p>
+          <button id="da-toggle-btn" onclick="toggleForm('da-form-wrap', this)" style="display:inline-block;background:#00702D;color:#fff;padding:0.85rem 2rem;border-radius:30px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;letter-spacing:0.03em;">Apply Now</button>
+        </div>
+      </div>
+
+      <!-- DRIVER APP FORM (hidden by default) -->
+      <div id="da-form-wrap" style="display:none;margin-top:2rem;border:1.5px solid #00702D;border-radius:16px;padding:2rem;background:#fff;max-width:720px;margin-left:auto;margin-right:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <h3 style="margin:0;font-size:1.15rem;color:#0A0F1E;">Driver Application</h3>
+          <button onclick="toggleForm('da-form-wrap', document.getElementById('da-toggle-btn'))" style="background:none;border:none;cursor:pointer;font-size:1.3rem;color:#A0AECF;line-height:1;">&times;</button>
+        </div>
+        <form id="driver-app-form" onsubmit="submitDriverApp(event)" style="display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="da-field">
+              <label>Full Name *</label>
+              <input type="text" id="da-name" required placeholder="Your full name">
             </div>
-            <div style="display:flex;flex-direction:column;gap:0.3rem;">
-              <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Have you driven a box truck before? *</label>
-              <select id="da-boxtruck" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
+            <div class="da-field">
+              <label>Phone *</label>
+              <input type="tel" id="da-phone" required placeholder="(404) 000-0000">
+            </div>
+            <div class="da-field">
+              <label>Email *</label>
+              <input type="email" id="da-email" required placeholder="your@email.com">
+            </div>
+            <div class="da-field">
+              <label>License Type *</label>
+              <select id="da-license" required>
+                <option value="">Select...</option>
+                <option>CDL-A</option>
+                <option>CDL-B</option>
+                <option>Standard Class C</option>
+              </select>
+            </div>
+            <div class="da-field">
+              <label>Years of Driving Experience *</label>
+              <select id="da-experience" required>
+                <option value="">Select...</option>
+                <option>Less than 1 year</option>
+                <option>1–2 years</option>
+                <option>3–5 years</option>
+                <option>5+ years</option>
+              </select>
+            </div>
+            <div class="da-field">
+              <label>Have you driven a box truck before? *</label>
+              <select id="da-boxtruck" required>
                 <option value="">Select...</option>
                 <option>Yes</option>
                 <option>No</option>
               </select>
             </div>
-            <div style="display:flex;flex-direction:column;gap:0.3rem;">
-              <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Tell us about yourself</label>
-              <textarea id="da-notes" rows="3" placeholder="Brief introduction — availability, anything else you'd like us to know." style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;"></textarea>
+            <div class="da-field">
+              <label>Do you have reliable transportation? *</label>
+              <select id="da-vehicle" required>
+                <option value="">Select...</option>
+                <option>Yes — I have my own vehicle</option>
+                <option>Yes — I use public transit / other</option>
+                <option>No</option>
+              </select>
             </div>
-            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-              <button type="submit" id="da-submit-btn" style="display:inline-block;background:#00702D;color:#fff;padding:0.85rem 2rem;border-radius:30px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;letter-spacing:0.03em;">Submit Application</button>
-              <span id="da-status" style="font-size:0.85rem;display:none;"></span>
+            <div class="da-field">
+              <label>Tell us about yourself</label>
+              <textarea id="da-notes" rows="3" placeholder="Brief introduction — availability, anything else you'd like us to know."></textarea>
             </div>
-          </form>
-        </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:0.25rem;">
+            <button type="submit" id="da-submit-btn" style="background:#00702D;color:#fff;padding:0.75rem 2rem;border-radius:30px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;letter-spacing:0.03em;">Submit Application</button>
+            <span id="da-status" style="font-size:0.85rem;display:none;"></span>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -2321,6 +2384,15 @@ function cpResetPayment() {
   document.getElementById('cp-pay-btn').style.display = 'block';
   document.getElementById('cp-pay-btn').disabled = false;
 }
+// ── FORM REVEAL TOGGLE ──────────────────────────────────────────────────────
+function toggleForm(wrapperId, btn) {
+  const wrap = document.getElementById(wrapperId);
+  const isHidden = wrap.style.display === 'none';
+  wrap.style.display = isHidden ? 'block' : 'none';
+  if (btn) btn.textContent = isHidden ? 'Close ✕' : (wrapperId === 'lr-form-wrap' ? 'Send a Load Request' : 'Apply Now');
+  if (isHidden) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 // ── LOAD REQUEST FORM ───────────────────────────────────────────────────────
 function submitLoadRequest(e) {
   e.preventDefault();
@@ -2368,6 +2440,8 @@ function submitLoadRequest(e) {
     document.getElementById('load-request-form').reset();
     btn.disabled = false;
     btn.textContent = 'Send Load Request';
+    const toggleBtn = document.querySelector('[onclick*="lr-form-wrap"]');
+    if (toggleBtn) toggleBtn.textContent = 'Send a Load Request';
   }, function(err) {
     status.style.display = 'inline';
     status.style.color = '#c62828';
@@ -2418,6 +2492,7 @@ function submitDriverApp(e) {
     document.getElementById('driver-app-form').reset();
     btn.disabled = false;
     btn.textContent = 'Submit Application';
+    document.getElementById('da-toggle-btn').textContent = 'Apply Now';
   }, function(err) {
     status.style.display = 'inline';
     status.style.color = '#c62828';
