@@ -1246,123 +1246,70 @@ footer::after {
 <div class="page" id="page-clients">
 
 <style>
-/* ── CLIENT PORTAL STYLES ─────────────────────────────────────────────── */
-.cp-wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-.cp-gate {
-  display: flex; align-items: center; justify-content: center;
-  min-height: 70vh; padding: 2rem 0;
-}
-.cp-gate-card {
-  background: #fff;
-  border: 1.5px solid var(--border);
-  border-top: 4px solid var(--gold);
-  border-radius: 16px;
-  padding: 2.8rem 2.5rem;
-  max-width: 420px; width: 100%;
-  text-align: center;
-}
-.cp-gate-logo {
-  width: 60px; height: 60px;
-  background: var(--rose-dark);
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 1.2rem;
-}
-.cp-gate-logo span {
-  font-weight: 700; font-size: 0.95rem;
-  color: var(--gold); letter-spacing: 0.08em;
-}
-.cp-gate-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem; font-weight: 600;
-  color: var(--ink); margin: 0.6rem 0 1.6rem;
-}
-.cp-gate-sub {
-  font-size: 0.75rem; color: var(--gold);
-  font-weight: 700; letter-spacing: 0.15em;
-  margin-bottom: 0;
-}
+/* ── CLIENT PORTAL STYLES — dark UI matching Dispatch Portal ── */
+.cp-wrap { max-width: 820px; margin: 0 auto; padding: 2rem 1rem 4rem; }
 .cp-screen { display: none; }
 .cp-screen.active { display: block; }
-.cp-card {
-  background: #fff;
-  border: 1.5px solid var(--border);
-  border-top: 3px solid var(--rose);
-  border-radius: 10px;
-  padding: 1.5rem;
-  margin-bottom: 1.2rem;
+
+/* Gate */
+.cp-gate { display:flex;align-items:center;justify-content:center;min-height:80vh;padding:2rem 0; }
+.cp-gate-card {
+  background: #0A0F1E; border: 1.5px solid rgba(253,208,13,0.25);
+  border-top: 3px solid #FDD00D; border-radius: 16px;
+  padding: 2.8rem 2.5rem; max-width: 420px; width: 100%; text-align: center;
 }
-.cp-card-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem; font-weight: 600;
-  color: var(--ink); margin-bottom: 0.9rem;
+.cp-gate-logo {
+  width: 56px; height: 56px; background: #00702D; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;
 }
-.cp-field { margin-bottom: 1rem; }
-.cp-field label {
-  display: block; font-size: 0.78rem; font-weight: 600;
-  color: var(--ink); margin-bottom: 0.35rem;
+.cp-gate-logo span { font-weight: 800; font-size: 0.85rem; color: #FDD00D; letter-spacing: 0.1em; }
+.cp-gate-eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; color: rgba(253,208,13,0.7); text-transform: uppercase; margin-bottom: 0.5rem; }
+.cp-gate-title { font-family:'Cormorant Garamond',serif; font-size: 2rem; font-weight: 600; color: #fff; margin: 0 0 1.8rem; }
+.cp-gate-field { text-align: left; margin-bottom: 1rem; }
+.cp-gate-field label { display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.1em; color:rgba(255,255,255,0.5); text-transform:uppercase; margin-bottom:0.4rem; }
+.cp-gate-field input {
+  width:100%; padding:0.65rem 1rem; border-radius:8px;
+  border:1.5px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.07);
+  color:#fff; font-size:0.95rem; font-family:'Inter',sans-serif; outline:none;
+  transition: border-color 0.15s;
 }
-.cp-field input, .cp-field select, .cp-field textarea {
-  width: 100%; padding: 0.6rem 0.9rem;
-  border: 1.5px solid var(--border);
-  border-radius: 8px; font-size: 0.9rem;
-  font-family: 'Inter', sans-serif;
-  background: #fff; color: var(--ink);
-  outline: none; transition: border-color 0.15s;
-}
-.cp-field input:focus, .cp-field select:focus, .cp-field textarea:focus {
-  border-color: var(--rose);
-}
-.cp-welcome {
-  background: var(--rose-dark);
-  border-radius: 10px;
-  padding: 1.2rem 1.5rem;
-  margin-bottom: 1.5rem;
+.cp-gate-field input:focus { border-color: #FDD00D; }
+
+/* Header bar */
+.cp-header {
+  background: #0A0F1E; border-radius: 12px; padding: 1.1rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.08);
 }
-.cp-welcome-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem; font-weight: 600; color: var(--gold);
+.cp-header-eyebrow { font-size:0.68rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(253,208,13,0.65); margin-bottom:3px; }
+.cp-header-company { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:600; color:#FDD00D; }
+
+/* Cards */
+.cp-card {
+  background: #fff; border: 1.5px solid #E2E8F0;
+  border-top: 3px solid #00702D; border-radius: 10px;
+  padding: 1.5rem; margin-bottom: 1.2rem;
 }
-.cp-welcome-label {
-  font-size: 0.7rem; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(253,208,13,0.65); margin-bottom: 2px;
+.cp-card-title { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; color:#0A0F1E; margin-bottom:1rem; }
+.cp-field { margin-bottom: 1rem; }
+.cp-field label { display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#A0AECF; margin-bottom:0.35rem; }
+.cp-field input, .cp-field select, .cp-field textarea {
+  width:100%; padding:0.6rem 0.9rem; border:1.5px solid #CBD5E0;
+  border-radius:8px; font-size:0.9rem; font-family:'Inter',sans-serif;
+  background:#fff; color:#0A0F1E; outline:none; transition:border-color 0.15s;
 }
-/* Payment box */
-.cp-zelle-box {
-  background: #ffffff;
-  border: 1.5px solid var(--rose);
-  border-radius: 10px;
-  padding: 1.2rem 1.5rem;
-  margin-bottom: 1.2rem;
+.cp-field input:focus, .cp-field select:focus, .cp-field textarea:focus { border-color:#00702D; }
+.cp-pay-box {
+  background: #F8FAFC; border: 1.5px solid #E2E8F0;
+  border-left: 4px solid #00702D; border-radius: 8px;
+  padding: 1rem 1.2rem; margin-bottom: 1rem;
 }
-.cp-zelle-title {
-  font-size: 0.75rem; font-weight: 700;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--rose); margin-bottom: 0.6rem;
-}
-.cp-zelle-info {
-  font-size: 1rem; font-weight: 600; color: var(--ink);
-  margin-bottom: 0.25rem;
-}
-.cp-zelle-note { font-size: 0.8rem; color: #555; }
-.cp-success {
-  background: #ffffff; border: 1.5px solid var(--rose);
-  border-radius: 10px; padding: 1.5rem;
-  text-align: center; display: none;
-}
-.cp-success h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem; color: var(--rose); margin-bottom: 0.5rem;
-}
-.cp-error {
-  background: #fff0f0; border: 1.5px solid #c62828;
-  color: #c62828; border-radius: 8px;
-  padding: 0.75rem 1rem; font-size: 0.85rem;
-  margin-top: 0.75rem; display: none;
-}
-.cp-loader { text-align: center; padding: 0.75rem; display: none; color: var(--rose); font-size: 0.85rem; }
+.cp-pay-box-title { font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#00702D; margin-bottom:0.4rem; }
+.cp-pay-box-note { font-size:0.82rem; color:#555; line-height:1.5; }
+.cp-success { background:#F0FFF4; border:1.5px solid #00702D; border-radius:10px; padding:1.5rem; text-align:center; display:none; }
+.cp-success h3 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:#00702D; margin-bottom:0.5rem; }
+.cp-error { background:#FFF0F0; border:1.5px solid #C62828; color:#C62828; border-radius:8px; padding:0.75rem 1rem; font-size:0.85rem; margin-top:0.75rem; display:none; }
+.cp-loader { text-align:center; padding:0.75rem; display:none; color:#00702D; font-size:0.85rem; }
 </style>
 
 <div class="cp-wrap">
@@ -1371,100 +1318,98 @@ footer::after {
   <div class="cp-screen active" id="cp-screen-gate">
     <div class="cp-gate">
       <div class="cp-gate-card">
-        <p class="cp-gate-sub">SECURE ACCESS</p>
-        <h2 class="cp-gate-title">Client Portal</h2>
-        <div class="cp-field" style="text-align:left;">
-          <label for="cp-access-code" style="display:block;margin-bottom:0.4rem;">Client Access Code</label>
-          <input type="password" id="cp-access-code" placeholder="Enter your code" autocomplete="off">
+        <div class="cp-gate-logo"><span>MPL</span></div>
+        <div class="cp-gate-eyebrow">Magnolia Peach Logistics</div>
+        <div class="cp-gate-title">Client Portal</div>
+        <div class="cp-gate-field">
+          <label>Access Code</label>
+          <input type="password" id="cp-access-code" placeholder="Enter your code" autocomplete="off" onkeydown="if(event.key==='Enter')cpLogin()">
         </div>
-        <p id="cp-code-err" style="color:#c62828;font-size:0.8rem;display:none;margin-bottom:0.75rem;">Invalid code. Please contact dispatch.</p>
-        <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;" onclick="cpLogin()">Access Portal</button>
-        <p style="font-size:0.75rem;color:#888;margin-top:1.2rem;">Need your access code? Contact us at<br><strong style="color:var(--rose)">loaded@magnoliapeachlogistics.com</strong></p>
+        <p id="cp-code-err" style="color:#ff6b6b;font-size:0.8rem;display:none;margin-bottom:0.75rem;">Invalid code. Contact dispatch.</p>
+        <button class="btn btn-rose" style="width:100%;margin-top:0.25rem;background:#00702D;border-color:#00702D;" onclick="cpLogin()">Access Portal</button>
+        <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:1.2rem;">Need your code? Contact<br><span style="color:rgba(253,208,13,0.7)">loaded@magnoliapeachlogistics.com</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME SETUP -->
+  <div class="cp-screen" id="cp-screen-setup">
+    <div class="cp-gate">
+      <div class="cp-gate-card" style="text-align:left;">
+        <div class="cp-gate-logo" style="margin:0 auto 1rem;"><span>MPL</span></div>
+        <div class="cp-gate-eyebrow" style="text-align:center;">First Time Here?</div>
+        <div class="cp-gate-title" style="text-align:center;font-size:1.6rem;">Set Up Your Account</div>
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;text-align:center;">This takes 10 seconds. We just need your company name so your portal is set up right.</p>
+        <div class="cp-gate-field">
+          <label>Company Name *</label>
+          <input type="text" id="cp-setup-company" placeholder="e.g. Speedy Freight Co." autocomplete="organization">
+        </div>
+        <div class="cp-gate-field">
+          <label>Your Name (optional)</label>
+          <input type="text" id="cp-setup-contact" placeholder="Your name">
+        </div>
+        <p id="cp-setup-err" style="color:#ff6b6b;font-size:0.8rem;display:none;margin-bottom:0.5rem;">Please enter your company name.</p>
+        <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;background:#00702D;border-color:#00702D;" onclick="cpCompleteSetup()">Set Up My Portal</button>
       </div>
     </div>
   </div>
 
   <!-- DASHBOARD -->
   <div class="cp-screen" id="cp-screen-dash">
-    <div class="cp-welcome">
+    <div class="cp-header">
       <div>
-        <div class="cp-welcome-label">Client Portal</div>
-        <div class="cp-welcome-name" id="cp-client-name">—</div>
+        <div class="cp-header-eyebrow">Client Portal</div>
+        <div class="cp-header-company" id="cp-client-name">—</div>
       </div>
-      <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;padding:0.4rem 1rem;font-size:0.8rem;" onclick="cpLogout()">Log Out</button>
+      <button class="btn" style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.15);padding:0.4rem 1rem;font-size:0.8rem;" onclick="cpLogout()">Log Out</button>
     </div>
 
     <!-- INVOICES -->
     <div class="cp-card">
       <div class="cp-card-title">📄 Your Invoices</div>
-      <!-- Status tabs -->
-      <div style="display:flex;gap:0;margin-bottom:1rem;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;">
-        <button id="cp-tab-unpaid"   onclick="cpShowTab('unpaid')"   style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;cursor:pointer;background:#fff3f3;color:#c62828;letter-spacing:0.03em;">UNPAID</button>
-        <button id="cp-tab-process"  onclick="cpShowTab('process')"  style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;border-left:1.5px solid var(--border);cursor:pointer;background:#fffbea;color:#b45309;letter-spacing:0.03em;">IN PROCESS</button>
-        <button id="cp-tab-paid"     onclick="cpShowTab('paid')"     style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;border-left:1.5px solid var(--border);cursor:pointer;background:#f0faf4;color:#00702D;letter-spacing:0.03em;">PAID</button>
+      <div style="display:flex;gap:0;margin-bottom:1rem;border:1.5px solid #E2E8F0;border-radius:8px;overflow:hidden;">
+        <button id="cp-tab-unpaid"  onclick="cpShowTab('unpaid')"  style="flex:1;padding:0.55rem 0.5rem;font-size:0.75rem;font-weight:700;border:none;cursor:pointer;background:#FFF3F3;color:#C62828;letter-spacing:0.04em;">UNPAID</button>
+        <button id="cp-tab-process" onclick="cpShowTab('process')" style="flex:1;padding:0.55rem 0.5rem;font-size:0.75rem;font-weight:700;border:none;border-left:1.5px solid #E2E8F0;cursor:pointer;background:#FFFBEA;color:#B45309;letter-spacing:0.04em;">IN PROCESS</button>
+        <button id="cp-tab-paid"    onclick="cpShowTab('paid')"    style="flex:1;padding:0.55rem 0.5rem;font-size:0.75rem;font-weight:700;border:none;border-left:1.5px solid #E2E8F0;cursor:pointer;background:#F0FAF4;color:#00702D;letter-spacing:0.04em;">PAID</button>
       </div>
       <div id="cp-invoice-list">
-        <p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No invoices available yet. Contact dispatch for details.</p>
+        <p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No invoices yet. Contact dispatch for details.</p>
       </div>
     </div>
 
-    <!-- ZELLE PAYMENT INSTRUCTIONS -->
+    <!-- PAYMENT -->
     <div class="cp-card">
       <div class="cp-card-title">💳 Make a Payment</div>
-      <p style="font-size:0.85rem;color:#555;margin-bottom:1rem;">To receive payment instructions, please contact MPL dispatch directly. Once confirmed, use this form to submit your payment notification.</p>
-
-      <div class="cp-zelle-box">
-        <div class="cp-zelle-title">🏦 Option 1 — ACH / Direct Deposit</div>
-        <div class="cp-zelle-note">Banking details are provided directly by dispatch. Please reference your invoice in the memo when sending payment. ACH transfers process within 1–2 business days.</div>
-        <div style="margin-top:0.75rem;">
-          <a href="mailto:loaded@magnoliapeachlogistics.com?subject=ACH%20Payment%20Info%20Request" style="display:inline-block;background:var(--rose);color:#fff;padding:0.5rem 1.2rem;border-radius:20px;font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Dispatch ↗</a>
-        </div>
+      <p style="font-size:0.85rem;color:#555;margin-bottom:1rem;">Contact MPL dispatch for payment details. Once you've sent payment, use the form below to notify us.</p>
+      <div class="cp-pay-box">
+        <div class="cp-pay-box-title">🏦 ACH / Direct Deposit</div>
+        <div class="cp-pay-box-note">Banking details provided by dispatch. Reference your invoice number in the memo. Processes in 1–2 business days.</div>
+        <div style="margin-top:0.75rem;"><a href="mailto:loaded@magnoliapeachlogistics.com?subject=ACH%20Payment%20Info%20Request" style="display:inline-block;background:#00702D;color:#fff;padding:0.45rem 1.1rem;border-radius:20px;font-size:0.8rem;font-weight:600;text-decoration:none;">Contact Dispatch ↗</a></div>
       </div>
-
-      <div class="cp-zelle-box" style="margin-top:0.75rem;">
-        <div class="cp-zelle-title">📲 Option 2 — Zelle</div>
-        <div class="cp-zelle-note">Zelle is available through most major bank apps (Chase, Wells Fargo, Bank of America, etc.). Open your bank app, go to Zelle, and send to the email provided by dispatch. Include your invoice in the memo. Instant, no fees.</div>
-        <div style="margin-top:0.75rem;font-size:0.82rem;color:#666;">Don't have Zelle yet? Find it inside your bank's app — no separate download needed for most banks.</div>
+      <div class="cp-pay-box" style="border-left-color:#FDD00D;">
+        <div class="cp-pay-box-title" style="color:#B45309;">📲 Zelle</div>
+        <div class="cp-pay-box-note">Available in most bank apps. Send to the email dispatch provides. Include your invoice in the memo. Instant, no fees.</div>
       </div>
-
-      <div class="cp-field">
-        <label>Last 4 of Load / Invoice Number *</label>
-        <input type="text" id="cp-invoice-num" placeholder="e.g. 1234" maxlength="4" pattern="[0-9]{4}" inputmode="numeric">
-      </div>
-      <div class="cp-field">
-        <label>Payment Amount *</label>
-        <input type="text" id="cp-amount" placeholder="e.g. $1,250.00">
-      </div>
-      <div class="cp-field">
-        <label>Your Name / Company *</label>
-        <input type="text" id="cp-payer-name" placeholder="Your name or company">
-      </div>
-      <div class="cp-field">
-        <label>Payment Date</label>
-        <input type="date" id="cp-pay-date">
-      </div>
-      <div class="cp-field">
-        <label>Notes (optional)</label>
-        <textarea id="cp-pay-notes" rows="2" placeholder="Any additional info…" style="resize:vertical;"></textarea>
-      </div>
-
+      <div class="cp-field"><label>Invoice / Load Number (last 4) *</label><input type="text" id="cp-invoice-num" placeholder="e.g. 1234" maxlength="4" inputmode="numeric"></div>
+      <div class="cp-field"><label>Amount Paid *</label><input type="text" id="cp-amount" placeholder="e.g. $1,250.00"></div>
+      <div class="cp-field"><label>Your Name *</label><input type="text" id="cp-payer-name" placeholder="Your name"></div>
+      <div class="cp-field"><label>Payment Date</label><input type="date" id="cp-pay-date"></div>
+      <div class="cp-field"><label>Notes (optional)</label><textarea id="cp-pay-notes" rows="2" placeholder="Any additional info…" style="resize:vertical;"></textarea></div>
       <div id="cp-pay-loader" class="cp-loader">⏳ Sending confirmation…</div>
       <div id="cp-pay-error" class="cp-error"></div>
-
       <div id="cp-pay-success" class="cp-success">
         <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
         <h3>Confirmation Sent</h3>
         <p style="color:#555;font-size:0.85rem;">We've received your payment notification and will confirm receipt shortly.</p>
         <button class="btn btn-rose" style="margin-top:1rem;" onclick="cpResetPayment()">Submit Another</button>
       </div>
-
       <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;" id="cp-pay-btn" onclick="cpSubmitPayment()">Submit Payment Confirmation</button>
     </div>
 
-    <div class="cp-card" style="text-align:center;border-top-color:var(--border);">
-      <p style="font-size:0.85rem;color:#666;margin-bottom:0.5rem;">Questions about your invoice or load?</p>
-      <p style="font-weight:600;color:var(--rose);">loaded@magnoliapeachlogistics.com</p>
-      <p style="font-size:0.8rem;color:#888;margin-top:0.25rem;">Atlanta, Georgia</p>
+    <div class="cp-card" style="text-align:center;border-top-color:#E2E8F0;">
+      <p style="font-size:0.85rem;color:#666;margin-bottom:0.4rem;">Questions about your invoice or load?</p>
+      <p style="font-weight:600;color:#00702D;">loaded@magnoliapeachlogistics.com</p>
+      <p style="font-size:0.78rem;color:#aaa;margin-top:0.25rem;">Atlanta, Georgia</p>
     </div>
   </div>
 
@@ -1551,14 +1496,27 @@ footer::after {
       </div>
     </div>
 
+    <!-- MANAGE CLIENTS -->
+    <div class="disp-card">
+      <div class="disp-card-title">👥 Manage Clients</div>
+      <p style="font-size:0.83rem;color:#555;margin-bottom:1rem;">Generate a code to give a new client access to their portal. They'll set up their company name on first login.</p>
+      <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;">
+        <button class="btn btn-rose" style="font-size:0.88rem;" onclick="dispGenerateClientCode()">Generate Client Code</button>
+        <div id="disp-gen-code-out" style="font-family:monospace;font-size:1.1rem;font-weight:700;color:#00702D;letter-spacing:0.08em;display:none;"></div>
+        <button id="disp-gen-code-copy" style="display:none;background:#f0faf4;border:1px solid #00702D;color:#00702D;border-radius:20px;padding:0.3rem 0.8rem;font-size:0.78rem;font-weight:600;cursor:pointer;" onclick="dispCopyCode()">Copy</button>
+      </div>
+      <div id="disp-client-list" style="display:flex;flex-direction:column;gap:0.5rem;">
+        <p style="font-size:0.82rem;color:#aaa;">No clients yet.</p>
+      </div>
+    </div>
+
     <!-- CLEAR TEST DATA -->
     <div class="disp-card" style="border:1.5px dashed #ddd;">
       <div class="disp-card-title" style="color:#888;">🧹 Clear Test Data</div>
-      <p style="font-size:0.82rem;color:#888;margin-bottom:0.75rem;">Remove test invoices from a client portal. This cannot be undone.</p>
+      <p style="font-size:0.82rem;color:#888;margin-bottom:0.75rem;">Remove test data. Cannot be undone.</p>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearInvoices('CLT11')">Clear Client 1 Invoices</button>
-        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearInvoices('CLT22')">Clear Client 2 Invoices</button>
-        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearLoads()">Clear All Test Loads</button>
+        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearLoads()">Clear All Loads</button>
+        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearAllClients()">Clear All Clients</button>
       </div>
       <div id="disp-clear-msg" style="display:none;margin-top:0.5rem;font-size:0.82rem;color:#00702D;"></div>
     </div>
@@ -1623,11 +1581,9 @@ footer::after {
         <div class="disp-card-title" style="font-size:1rem;margin-bottom:0.5rem;">📤 Publish to Client Portal</div>
         <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Make this invoice visible to the client in their portal.</p>
         <div class="disp-field">
-          <label>Client Code</label>
+          <label>Client</label>
           <select id="disp-publish-client">
             <option value="">— Select client —</option>
-            <option value="CLT11">Client 1 (CLT11)</option>
-            <option value="CLT22">Client 2 (CLT22)</option>
           </select>
         </div>
         <button class="btn" style="background:var(--rose);color:#fff;width:100%;border-radius:30px;" onclick="dispPublishInvoice()">Publish Invoice to Client</button>
@@ -1639,11 +1595,9 @@ footer::after {
         <div class="disp-card-title" style="font-size:1rem;margin-bottom:0.5rem;">✅ Mark Invoice as Paid</div>
         <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Once you've received and confirmed the payment, mark it here. The invoice will move to the client's Paid tab.</p>
         <div class="disp-field">
-          <label>Client Code</label>
+          <label>Client</label>
           <select id="disp-markpaid-client">
             <option value="">— Select client —</option>
-            <option value="CLT11">Client 1 (CLT11)</option>
-            <option value="CLT22">Client 2 (CLT22)</option>
           </select>
         </div>
         <button class="btn" style="background:#00702D;color:#fff;width:100%;border-radius:30px;" onclick="dispMarkPaid()">Mark as Paid</button>
@@ -1843,10 +1797,25 @@ const DRIVERS = {
   'MPL55': { name: 'Driver 5' },
 };
 
-const CLIENTS = {
-  'CLT11': { name: 'Client 1' },
-  'CLT22': { name: 'Client 2' },
-};
+// Dynamic clients — stored in localStorage under 'mpl_clients'
+// Each entry: { code, companyName, contactName, createdAt }
+function cpGetAllClients() {
+  try { return JSON.parse(localStorage.getItem('mpl_clients') || '[]'); } catch(e) { return []; }
+}
+function cpSaveAllClients(list) {
+  try { localStorage.setItem('mpl_clients', JSON.stringify(list)); } catch(e) {}
+}
+function cpGetClient(code) {
+  return cpGetAllClients().find(c => c.code === code.toUpperCase()) || null;
+}
+function cpSaveClient(clientObj) {
+  const list = cpGetAllClients();
+  const idx = list.findIndex(c => c.code === clientObj.code);
+  if (idx >= 0) list[idx] = clientObj; else list.push(clientObj);
+  cpSaveAllClients(list);
+}
+// Legacy shim — keep any existing CLT11/CLT22 invoices working
+const CLIENTS = {};
 
 // Session state
 let dpDriverName = '';
@@ -2347,34 +2316,61 @@ async function dpSubmitDelivery() {
 let cpClientName = '';
 let cpClientCode = '';
 
+function cpShowScreen(id) {
+  document.querySelectorAll('.cp-screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+
 function cpLogin() {
   const code = document.getElementById('cp-access-code').value.trim().toUpperCase();
-  const client = CLIENTS[code];
+  const errEl = document.getElementById('cp-code-err');
+  if (!code) { errEl.style.display = 'block'; return; }
+  const client = cpGetClient(code);
   if (!client) {
-    document.getElementById('cp-code-err').style.display = 'block';
+    errEl.style.display = 'block';
     return;
   }
-  document.getElementById('cp-code-err').style.display = 'none';
-  cpClientName = client.name;
+  errEl.style.display = 'none';
   cpClientCode = code;
-  document.getElementById('cp-client-name').textContent = client.name;
-  // Set today as default payment date
+  // First time — no company name yet
+  if (!client.companyName) {
+    cpShowScreen('cp-screen-setup');
+    return;
+  }
+  cpClientName = client.companyName;
+  cpEnterDash();
+}
+
+function cpCompleteSetup() {
+  const company = document.getElementById('cp-setup-company').value.trim();
+  const contact = document.getElementById('cp-setup-contact').value.trim();
+  const errEl = document.getElementById('cp-setup-err');
+  if (!company) { errEl.style.display = 'block'; return; }
+  errEl.style.display = 'none';
+  const client = cpGetClient(cpClientCode);
+  client.companyName = company;
+  if (contact) client.contactName = contact;
+  cpSaveClient(client);
+  cpClientName = company;
+  // Also refresh dispatch client list if open
+  try { dispRenderClientList(); } catch(e) {}
+  cpEnterDash();
+}
+
+function cpEnterDash() {
+  document.getElementById('cp-client-name').textContent = cpClientName;
   document.getElementById('cp-pay-date').value = new Date().toISOString().split('T')[0];
-  cpLoadInvoices(code);
+  cpLoadInvoices(cpClientCode);
   cpShowScreen('cp-screen-dash');
 }
 
 function cpLogout() {
   cpClientName = '';
+  cpClientCode = '';
   cpShowScreen('cp-screen-gate');
   document.getElementById('cp-access-code').value = '';
   document.getElementById('cp-code-err').style.display = 'none';
-}
-
-function cpShowScreen(id) {
-  document.querySelectorAll('.cp-screen').forEach(s => s.classList.remove('active'));
-  const el = document.getElementById(id);
-  if (el) el.classList.add('active');
 }
 
 async function cpSubmitPayment() {
@@ -2648,6 +2644,91 @@ function lookupBOL() {
 }
 
 // ══════════════════════════════════════════════════════════
+// ── Dispatch: generate & manage client codes ──
+function dispGenerateClientCode() {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const digits = '0123456789';
+  let code = '';
+  for (let i = 0; i < 3; i++) code += letters[Math.floor(Math.random() * letters.length)];
+  for (let i = 0; i < 2; i++) code += digits[Math.floor(Math.random() * digits.length)];
+  // Make sure not already taken
+  const existing = cpGetAllClients().map(c => c.code);
+  if (existing.includes(code)) { dispGenerateClientCode(); return; }
+  // Save as new client (no company name yet — client fills that on first login)
+  cpSaveClient({ code, companyName: '', contactName: '', createdAt: new Date().toISOString() });
+  const out = document.getElementById('disp-gen-code-out');
+  const copyBtn = document.getElementById('disp-gen-code-copy');
+  out.textContent = code;
+  out.style.display = 'inline-block';
+  copyBtn.style.display = 'inline-block';
+  copyBtn.dataset.code = code;
+  dispRenderClientList();
+  dispPopulateClientDropdowns();
+}
+
+function dispCopyCode() {
+  const btn = document.getElementById('disp-gen-code-copy');
+  const code = btn.dataset.code;
+  try {
+    navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000); });
+  } catch(e) {
+    btn.textContent = 'Copy'; // fallback: they can copy manually
+  }
+}
+
+function dispRenderClientList() {
+  const clients = cpGetAllClients();
+  const container = document.getElementById('disp-client-list');
+  if (!container) return;
+  if (!clients.length) {
+    container.innerHTML = '<p style="font-size:0.82rem;color:#aaa;">No clients yet.</p>';
+    return;
+  }
+  container.innerHTML = clients.map(c => {
+    const name = c.companyName || '<span style="color:#aaa;font-style:italic;">Pending setup</span>';
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.6rem 0.9rem;background:#f9f9f9;border-radius:8px;border:1px solid #eee;">
+      <div>
+        <div style="font-size:0.88rem;font-weight:600;color:#0A0F1E;">${name}</div>
+        <div style="font-size:0.72rem;color:#A0AECF;font-family:monospace;letter-spacing:0.08em;">${c.code}${c.contactName ? ' · ' + c.contactName : ''}</div>
+      </div>
+      <button onclick="dispDeleteClient('${c.code}')" style="background:none;border:none;cursor:pointer;font-size:0.75rem;color:#ccc;" title="Remove client">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function dispDeleteClient(code) {
+  if (!confirm('Remove client ' + code + '? Their invoices will stay in storage but they won\'t be able to log in.')) return;
+  const list = cpGetAllClients().filter(c => c.code !== code);
+  cpSaveAllClients(list);
+  dispRenderClientList();
+  dispPopulateClientDropdowns();
+}
+
+function dispPopulateClientDropdowns() {
+  const clients = cpGetAllClients();
+  const makeOptions = () => {
+    if (!clients.length) return '<option value="">— No clients yet —</option>';
+    return '<option value="">— Select client —</option>' + clients.map(c =>
+      `<option value="${c.code}">${c.companyName || 'Pending setup'} (${c.code})</option>`
+    ).join('');
+  };
+  const pub = document.getElementById('disp-publish-client');
+  const paid = document.getElementById('disp-markpaid-client');
+  if (pub) pub.innerHTML = makeOptions();
+  if (paid) paid.innerHTML = makeOptions();
+}
+
+function dispClearAllClients() {
+  if (!confirm('Delete ALL client codes and their data? Cannot be undone.')) return;
+  try { localStorage.removeItem('mpl_clients'); } catch(e) {}
+  dispRenderClientList();
+  dispPopulateClientDropdowns();
+  const msg = document.getElementById('disp-clear-msg');
+  msg.textContent = '✅ All client data cleared.';
+  msg.style.display = 'block';
+  setTimeout(() => { msg.style.display = 'none'; }, 4000);
+}
+
 // DISPATCH PORTAL
 // ══════════════════════════════════════════════════════════
 const DISPATCH_CODE = 'MPLDS12';
@@ -2677,6 +2758,8 @@ function dispShowScreen(id) {
 function dispShowDash() {
   dispShowScreen('disp-screen-dash');
   dispRenderLoadList();
+  dispRenderClientList();
+  dispPopulateClientDropdowns();
 }
 
 // ── LocalStorage helpers ──
@@ -2738,7 +2821,7 @@ function dispImportLoad() {
 
 // ── Helper: find invoice status for a BOL across all clients ──
 function dispGetInvoiceStatus(bol) {
-  const clientCodes = ['CLT11', 'CLT22'];
+  const clientCodes = cpGetAllClients().map(c => c.code);
   for (const code of clientCodes) {
     try {
       const invoices = JSON.parse(localStorage.getItem('mpl_invoices_' + code) || '[]');
@@ -3048,7 +3131,8 @@ function dispPublishInvoice() {
   try { localStorage.setItem('mpl_invoices_' + clientCode, JSON.stringify(published)); } catch(e) {}
 
   const sucDiv = document.getElementById('disp-publish-success');
-  sucDiv.textContent = '✅ Invoice published to ' + (CLIENTS[clientCode]?.name || clientCode) + '\'s portal.';
+  const cliObj = cpGetClient(clientCode);
+  sucDiv.textContent = '✅ Invoice published to ' + (cliObj?.companyName || clientCode) + '\'s portal.';
   sucDiv.style.display = 'block';
 }
 
@@ -3072,7 +3156,8 @@ function dispMarkPaid() {
   try { localStorage.setItem('mpl_invoices_' + clientCode, JSON.stringify(published)); } catch(e) {}
 
   const sucDiv = document.getElementById('disp-markpaid-success');
-  sucDiv.textContent = '✅ Invoice marked as Paid for ' + (CLIENTS[clientCode]?.name || clientCode) + '.';
+  const cliObj2 = cpGetClient(clientCode);
+  sucDiv.textContent = '✅ Invoice marked as Paid for ' + (cliObj2?.companyName || clientCode) + '.';
   sucDiv.style.display = 'block';
   // Update badge on the load list in the background
   try { dispRenderLoadList(); } catch(e) {}
