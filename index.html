@@ -553,16 +553,80 @@ footer::after {
       <h2 class="section-title">Let's Roll Together</h2>
       <p class="section-sub">Have freight that needs moving? Reach out to our dispatch team and we'll get back to you within 24 hours. Include your pickup and delivery locations, cargo type, and preferred date.</p>
       <div class="cards-grid" style="margin-top:0.5rem;">
-        <div class="card">
-          <h3>📦 Send a Load Request</h3>
-          <p>Email us directly with your load details — origin, destination, cargo type, and date. We'll confirm availability and send you a rate.</p>
-          <div style="margin-top:1.2rem;">
-            <a href="mailto:loaded@magnoliapeachlogistics.com?subject=Load Request — Magnolia Peach Logistics&body=Name:%0ACompany:%0APhone:%0APickup Location:%0ADelivery Location:%0APickup Date:%0ALoad Type:%0ACargo Details:" class="btn btn-rose" style="font-size:0.85rem; padding:0.65rem 1.4rem;">Email Dispatch</a>
-          </div>
+        <div class="card" style="grid-column:1/-1;">
+          <h3 style="margin-bottom:1.2rem;">📦 Send a Load Request</h3>
+          <form id="load-request-form" onsubmit="submitLoadRequest(event)" style="display:flex;flex-direction:column;gap:0.85rem;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Your Name *</label>
+                <input type="text" id="lr-name" required placeholder="Full name" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Company</label>
+                <input type="text" id="lr-company" placeholder="Company name (if any)" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Phone *</label>
+                <input type="tel" id="lr-phone" required placeholder="(404) 000-0000" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Email *</label>
+                <input type="email" id="lr-email" required placeholder="your@email.com" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Pickup Location *</label>
+                <input type="text" id="lr-pickup" required placeholder="City, State" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Delivery Location *</label>
+                <input type="text" id="lr-delivery" required placeholder="City, State" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Pickup Date *</label>
+                <input type="date" id="lr-date" required style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;-webkit-appearance:none;appearance:none;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Load Type *</label>
+                <select id="lr-loadtype" required style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
+                  <option value="">Select type...</option>
+                  <option>Dry Van</option>
+                  <option>Refrigerated</option>
+                  <option>Flatbed</option>
+                  <option>Box Truck</option>
+                  <option>Sprinter/Cargo Van</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Cargo Details *</label>
+              <input type="text" id="lr-cargo" required placeholder="What are you shipping? (commodity, weight, dimensions if known)" style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Your Role at the Company *</label>
+              <select id="lr-role" required style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
+                <option value="">Select your role...</option>
+                <option>Owner / CEO</option>
+                <option>Operations Manager</option>
+                <option>Logistics Coordinator</option>
+                <option>Dispatcher</option>
+                <option>Employee</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <label style="font-size:0.78rem;font-weight:600;color:#A0AECF;text-transform:uppercase;letter-spacing:0.05em;">Tell us about your company</label>
+              <textarea id="lr-notes" rows="3" placeholder="What does your company do? What kind of freight do you typically move? Any other details that help us serve you better." style="border:1.5px solid var(--border);border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;"></textarea>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-rose" style="font-size:0.9rem;padding:0.75rem 1.8rem;" id="lr-submit-btn">Send Load Request</button>
+              <span id="lr-status" style="font-size:0.85rem;display:none;"></span>
+            </div>
+          </form>
         </div>
         <div class="card">
           <h3>⚡ Response Time</h3>
-          <p>We respond to all load requests within <strong>24 hours</strong>. For urgent loads, mention it in your subject line and we'll prioritize your request.</p>
+          <p>We respond to all load requests within <strong>24 hours</strong>. For urgent loads, note it in the form and we'll prioritize your request.</p>
         </div>
         <div class="card">
           <h3>📍 Service Area</h3>
@@ -1514,9 +1578,67 @@ footer::after {
               <span style="color:#00702D;font-weight:700;margin-top:1px;">✓</span> Georgia-based routes and beyond
             </li>
           </ul>
-          <p style="font-size:0.93rem;color:#0A0F1E;margin-bottom:1.5rem;line-height:1.7;">If you're a driver interested in working with us — whether you hold a CDL or a standard license — reach out. Send your name, license type, and a brief introduction. We'll get back to you within 24 hours.</p>
-          <a href="mailto:loaded@magnoliapeachlogistics.com?subject=Driver%20Application%20-%20Magnolia%20Peach%20Logistics" style="display:inline-block;background:#00702D;color:#fff;padding:0.85rem 2rem;border-radius:30px;font-weight:700;font-size:0.9rem;text-decoration:none;letter-spacing:0.03em;">Apply by Email</a>
-          <p style="font-size:0.8rem;color:#A0AECF;margin-top:1rem;">loaded@magnoliapeachlogistics.com</p>
+          <p style="font-size:0.93rem;color:#0A0F1E;margin-bottom:1.5rem;line-height:1.7;">If you're a driver interested in working with us — whether you hold a CDL or a standard license — fill out the form below. We'll get back to you within 24 hours.</p>
+          <form id="driver-app-form" onsubmit="submitDriverApp(event)" style="display:flex;flex-direction:column;gap:0.85rem;text-align:left;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;">
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Full Name *</label>
+                <input type="text" id="da-name" required placeholder="Your full name" style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Phone *</label>
+                <input type="tel" id="da-phone" required placeholder="(404) 000-0000" style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Email *</label>
+                <input type="email" id="da-email" required placeholder="your@email.com" style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;">
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">License Type *</label>
+                <select id="da-license" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
+                  <option value="">Select...</option>
+                  <option>CDL-A</option>
+                  <option>CDL-B</option>
+                  <option>Standard Class C</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Years of Driving Experience *</label>
+                <select id="da-experience" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
+                  <option value="">Select...</option>
+                  <option>Less than 1 year</option>
+                  <option>1–2 years</option>
+                  <option>3–5 years</option>
+                  <option>5+ years</option>
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:0.3rem;">
+                <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Do you have reliable transportation? *</label>
+                <select id="da-vehicle" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
+                  <option value="">Select...</option>
+                  <option>Yes — I have my own vehicle</option>
+                  <option>Yes — I use public transit / other</option>
+                  <option>No</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Have you driven a box truck before? *</label>
+              <select id="da-boxtruck" required style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;background:#fff;">
+                <option value="">Select...</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.3rem;">
+              <label style="font-size:0.78rem;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;">Tell us about yourself</label>
+              <textarea id="da-notes" rows="3" placeholder="Brief introduction — availability, anything else you'd like us to know." style="border:1.5px solid #ccc;border-radius:8px;padding:0.6rem 0.85rem;font-size:0.9rem;outline:none;width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;"></textarea>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <button type="submit" id="da-submit-btn" style="display:inline-block;background:#00702D;color:#fff;padding:0.85rem 2rem;border-radius:30px;font-weight:700;font-size:0.9rem;border:none;cursor:pointer;letter-spacing:0.03em;">Submit Application</button>
+              <span id="da-status" style="font-size:0.85rem;display:none;"></span>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -1955,11 +2077,11 @@ async function dpSubmitPreTrip() {
     emailjs.init(EMAILJS_KEY);
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
       bol_number: dpLoadNumber,
-      driver_name: first + ' ' + last,
+      driver_name: '',
       driver_cdl: '',
       driver_phone: '',
       client_name: '',
-      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'None') + '\n\n OK ITEMS:\n' + okItems.split(', ').join('\n') + '\n\n ISSUES:\n' + issueItems.split(', ').join('\n') + '\n\nIssue details: ' + issueDetails + '\n\nNotes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
+      photo_summary: 'Driver: ' + first + ' ' + last + '\nTruck #: ' + (document.getElementById('dp-truck').value||'None') + '\n\n OK ITEMS:\n' + okItems.split(', ').join('\n') + '\n\n ISSUES:\n' + issueItems.split(', ').join('\n') + '\n\nIssue details: ' + issueDetails + '\n\nNotes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
       name: 'MPL Driver Portal - Pre-Trip',
       email: 'noreply@magnoliapeachlogistics.com',
@@ -1997,11 +2119,11 @@ async function dpSubmitPickup() {
     emailjs.init(EMAILJS_KEY);
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
       bol_number: dpLoadNumber,
-      driver_name: document.getElementById('dp-first').value + ' ' + document.getElementById('dp-last').value,
+      driver_name: '',
       driver_cdl: '',
       driver_phone: '',
       client_name: '',
-      photo_summary: 'Shipper: ' + shipper + '\nCity: ' + city + '\nDate: ' + document.getElementById('dp-pickup-date').value + '\nTime: ' + document.getElementById('dp-pickup-time').value + '\nNotes: ' + (document.getElementById('dp-pickup-notes').value||'None'),
+      photo_summary: 'Driver: ' + document.getElementById('dp-first').value + ' ' + document.getElementById('dp-last').value + '\nShipper: ' + shipper + '\nCity: ' + city + '\nDate: ' + document.getElementById('dp-pickup-date').value + '\nTime: ' + document.getElementById('dp-pickup-time').value + '\nNotes: ' + (document.getElementById('dp-pickup-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
       name: 'MPL Driver Portal - Pickup',
       email: 'noreply@magnoliapeachlogistics.com',
@@ -2078,11 +2200,11 @@ async function dpSubmitDelivery() {
     emailjs.init(EMAILJS_KEY);
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
       bol_number: dpLoadNumber,
-      driver_name: driverFirst + ' ' + driverLast,
+      driver_name: '',
       driver_cdl: '',
       driver_phone: '',
       client_name: '',
-      photo_summary: 'Consignee: ' + consignee + '\nCity: ' + city + '\nDate: ' + (document.getElementById('dp-delivery-date').value||'None') + '\nTime: ' + (document.getElementById('dp-delivery-time').value||'None') + '\nPieces: ' + (document.getElementById('dp-del-pieces').value||'None') + '\nReceiver: ' + (document.getElementById('dp-receiver').value||'None') + '\nStatus: ' + document.getElementById('dp-del-status').value + '\nNotes: ' + (document.getElementById('dp-delivery-notes').value||'None') + '\n\n──────────────────\nDATA (copy and paste into Dispatch Portal):\n' + encodedLoad,
+      photo_summary: 'Driver: ' + driverFirst + ' ' + driverLast + '\nConsignee: ' + consignee + '\nCity: ' + city + '\nDate: ' + (document.getElementById('dp-delivery-date').value||'None') + '\nTime: ' + (document.getElementById('dp-delivery-time').value||'None') + '\nPieces: ' + (document.getElementById('dp-del-pieces').value||'None') + '\nReceiver: ' + (document.getElementById('dp-receiver').value||'None') + '\nStatus: ' + document.getElementById('dp-del-status').value + '\nNotes: ' + (document.getElementById('dp-delivery-notes').value||'None') + '\n\n──────────────────\nDATA (copy and paste into Dispatch Portal):\n' + encodedLoad,
       submission_time: new Date().toLocaleString('en-US'),
       name: 'MPL Driver Portal - Delivery',
       email: 'noreply@magnoliapeachlogistics.com',
@@ -2159,8 +2281,8 @@ async function cpSubmitPayment() {
       bol_number: 'Invoice last 4: ' + invoice,
       driver_name: payer,
       driver_cdl: '',
-      driver_phone: cpClientName,
-      client_name: cpClientName,
+      driver_phone: '',
+      client_name: '',
       photo_summary: 'Client: ' + cpClientName + '\nPayer: ' + payer + '\nAmount: $' + amount + '\nPayment Date: ' + payDate + '\nInvoice (last 4): ' + invoice + '\nNotes: ' + payNotes,
       submission_time: new Date().toLocaleString('en-US'),
       name: 'MPL — Payment Notification',
@@ -2199,6 +2321,112 @@ function cpResetPayment() {
   document.getElementById('cp-pay-btn').style.display = 'block';
   document.getElementById('cp-pay-btn').disabled = false;
 }
+// ── LOAD REQUEST FORM ───────────────────────────────────────────────────────
+function submitLoadRequest(e) {
+  e.preventDefault();
+  const btn = document.getElementById('lr-submit-btn');
+  const status = document.getElementById('lr-status');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.style.display = 'none';
+
+  const name     = document.getElementById('lr-name').value.trim();
+  const company  = document.getElementById('lr-company').value.trim();
+  const phone    = document.getElementById('lr-phone').value.trim();
+  const email    = document.getElementById('lr-email').value.trim();
+  const pickup   = document.getElementById('lr-pickup').value.trim();
+  const delivery = document.getElementById('lr-delivery').value.trim();
+  const date     = document.getElementById('lr-date').value;
+  const loadtype = document.getElementById('lr-loadtype').value;
+  const cargo    = document.getElementById('lr-cargo').value.trim();
+  const role     = document.getElementById('lr-role').value;
+  const notes    = document.getElementById('lr-notes').value.trim();
+
+  const body = 'LOAD REQUEST\n\n'
+    + 'Name: ' + name + '\n'
+    + 'Role: ' + role + '\n'
+    + 'Company: ' + (company || 'N/A') + '\n'
+    + 'Phone: ' + phone + '\n'
+    + 'Email: ' + email + '\n\n'
+    + 'Pickup: ' + pickup + '\n'
+    + 'Delivery: ' + delivery + '\n'
+    + 'Pickup Date: ' + date + '\n'
+    + 'Load Type: ' + loadtype + '\n'
+    + 'Cargo: ' + cargo + '\n\n'
+    + 'About the company:\n' + (notes || 'None');
+
+  emailjs.send('service_qcks0nt', 'template_76xpuml', {
+    name: 'MPL Website - Load Request',
+    email: email,
+    client_name: '',
+    driver_phone: '',
+    photo_summary: body
+  }, 'fPv0uJyUx_yAf4_zl').then(function() {
+    status.style.display = 'inline';
+    status.style.color = '#00702D';
+    status.textContent = '✓ Request sent! We\'ll be in touch within 24 hours.';
+    document.getElementById('load-request-form').reset();
+    btn.disabled = false;
+    btn.textContent = 'Send Load Request';
+  }, function(err) {
+    status.style.display = 'inline';
+    status.style.color = '#c62828';
+    status.textContent = 'Something went wrong. Please try again.';
+    btn.disabled = false;
+    btn.textContent = 'Send Load Request';
+  });
+}
+
+// ── DRIVER APPLICATION FORM ─────────────────────────────────────────────────
+function submitDriverApp(e) {
+  e.preventDefault();
+  const btn = document.getElementById('da-submit-btn');
+  const status = document.getElementById('da-status');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  status.style.display = 'none';
+
+  const name       = document.getElementById('da-name').value.trim();
+  const phone      = document.getElementById('da-phone').value.trim();
+  const email      = document.getElementById('da-email').value.trim();
+  const license    = document.getElementById('da-license').value;
+  const experience = document.getElementById('da-experience').value;
+  const vehicle    = document.getElementById('da-vehicle').value;
+  const boxtruck   = document.getElementById('da-boxtruck').value;
+  const notes      = document.getElementById('da-notes').value.trim();
+
+  const body = 'DRIVER APPLICATION\n\n'
+    + 'Name: ' + name + '\n'
+    + 'Phone: ' + phone + '\n'
+    + 'Email: ' + email + '\n'
+    + 'License Type: ' + license + '\n'
+    + 'Experience: ' + experience + '\n'
+    + 'Has driven a box truck: ' + boxtruck + '\n'
+    + 'Reliable transportation: ' + vehicle + '\n\n'
+    + 'About themselves:\n' + (notes || 'None');
+
+  emailjs.send('service_qcks0nt', 'template_76xpuml', {
+    name: 'MPL Website - Driver Application',
+    email: email,
+    client_name: '',
+    driver_phone: '',
+    photo_summary: body
+  }, 'fPv0uJyUx_yAf4_zl').then(function() {
+    status.style.display = 'inline';
+    status.style.color = '#00702D';
+    status.textContent = '✓ Application received! We\'ll reach out within 24 hours.';
+    document.getElementById('driver-app-form').reset();
+    btn.disabled = false;
+    btn.textContent = 'Submit Application';
+  }, function(err) {
+    status.style.display = 'inline';
+    status.style.color = '#c62828';
+    status.textContent = 'Something went wrong. Please try again.';
+    btn.disabled = false;
+    btn.textContent = 'Submit Application';
+  });
+}
+
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
