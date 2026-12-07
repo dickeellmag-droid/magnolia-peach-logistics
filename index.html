@@ -627,7 +627,7 @@ footer::after {
       
       <p class="section-label">Get In Touch</p>
       <h2 class="section-title">Let's Roll Together</h2>
-      <p class="section-sub">Have freight that needs moving? Reach out to our dispatch team and we'll get back to you within 24 hours. Include your pickup and delivery locations, cargo type, and preferred date.</p>
+      <p class="section-sub">Whether you need freight moved, want to run under our authority, or are looking for dispatch support — fill out the form and we'll get back to you within 24 hours.</p>
       <div class="cards-grid" style="margin-top:0.5rem;">
         <div class="card">
           <h3>📦 Get In Touch</h3>
@@ -1761,6 +1761,12 @@ footer::after {
       <p class="section-label">Our Story</p>
       <h2 class="section-title">About Magnolia Peach Logistics</h2>
       <p style="margin-bottom:1rem;">Magnolia Peach Logistics LLC is an Atlanta-based Motor Carrier built around one idea: every load has a destination, and we make sure it gets there.</p>
+      <p style="font-size:0.9rem;font-weight:600;color:var(--ink);margin-bottom:0.5rem;">What we offer:</p>
+      <ul style="list-style:none;padding:0;margin-bottom:1rem;display:flex;flex-direction:column;gap:0.4rem;">
+        <li style="font-size:0.88rem;color:#444;padding-left:1.1rem;position:relative;"><span style="position:absolute;left:0;color:#00702D;">▸</span> Freight pickup &amp; delivery across Georgia and the Southeast</li>
+        <li style="font-size:0.88rem;color:#444;padding-left:1.1rem;position:relative;"><span style="position:absolute;left:0;color:#00702D;">▸</span> Run under our authority — operate with your truck under MPL's USDOT</li>
+        <li style="font-size:0.88rem;color:#444;padding-left:1.1rem;position:relative;"><span style="position:absolute;left:0;color:#00702D;">▸</span> Dispatch services — we book the loads, you drive</li>
+      </ul>
       <p style="margin-bottom:1rem;">Our compass is reliability. Every decision points the same direction: forward, on time, and done right.</p>
       <p>The name says it all — rooted in the South, moving with purpose.</p>
     </div>
@@ -2730,6 +2736,19 @@ function dispImportLoad() {
   dispRenderLoadList();
 }
 
+// ── Helper: find invoice status for a BOL across all clients ──
+function dispGetInvoiceStatus(bol) {
+  const clientCodes = ['CLT11', 'CLT22'];
+  for (const code of clientCodes) {
+    try {
+      const invoices = JSON.parse(localStorage.getItem('mpl_invoices_' + code) || '[]');
+      const match = invoices.find(inv => inv.bol === bol);
+      if (match) return match.status || 'unpaid';
+    } catch(e) {}
+  }
+  return null; // not published yet
+}
+
 // ── Render load list ──
 function dispRenderLoadList() {
   const loads = dispGetLoads();
@@ -2741,10 +2760,22 @@ function dispRenderLoadList() {
   container.innerHTML = loads.map((l, i) => {
     const hasDelivery = !!(l.delivery && l.delivery.consignee);
     const hasPickup = !!(l.pickup && l.pickup.shipper);
-    const badge = hasDelivery ? '<span class="disp-load-badge disp-badge-complete">Complete</span>' : '<span class="disp-load-badge disp-badge-partial">Partial</span>';
+    const loadBadge = hasDelivery ? '<span class="disp-load-badge disp-badge-complete">Complete</span>' : '<span class="disp-load-badge disp-badge-partial">Partial</span>';
+    const invStatus = dispGetInvoiceStatus(l.bol);
+    let invBadge = '';
+    if (invStatus === 'paid') {
+      invBadge = '<span style="font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:20px;background:#D1FAE5;color:#065F46;font-weight:600;">✓ Paid</span>';
+    } else if (invStatus === 'process') {
+      invBadge = '<span style="font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:20px;background:#FEF3C7;color:#92400E;font-weight:600;">⏳ Processing</span>';
+    } else if (invStatus === 'unpaid') {
+      invBadge = '<span style="font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:20px;background:#FEE2E2;color:#991B1B;font-weight:600;">Unpaid</span>';
+    } else {
+      invBadge = '<span style="font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:20px;background:#F3F4F6;color:#6B7280;font-weight:600;">No Invoice</span>';
+    }
     return `<div class="disp-load-item" onclick="dispOpenLoad(${i})">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-        <div class="disp-load-bol">${l.bol}</div>${badge}
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+        <div class="disp-load-bol">${l.bol}</div>
+        <div style="display:flex;gap:0.4rem;align-items:center;">${loadBadge}${invBadge}</div>
       </div>
       <div class="disp-load-meta">Driver: ${l.driver || '—'} &nbsp;·&nbsp; ${hasPickup ? l.pickup.city : '?'} → ${hasDelivery ? l.delivery.city : 'pending'} &nbsp;·&nbsp; ${l.importedAt ? new Date(l.importedAt).toLocaleDateString('en-US') : ''}</div>
     </div>`;
@@ -3043,6 +3074,8 @@ function dispMarkPaid() {
   const sucDiv = document.getElementById('disp-markpaid-success');
   sucDiv.textContent = '✅ Invoice marked as Paid for ' + (CLIENTS[clientCode]?.name || clientCode) + '.';
   sucDiv.style.display = 'block';
+  // Update badge on the load list in the background
+  try { dispRenderLoadList(); } catch(e) {}
 }
 
 // ── Clear test invoices / loads ──
