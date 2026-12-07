@@ -1233,6 +1233,12 @@ footer::after {
     <!-- INVOICES -->
     <div class="cp-card">
       <div class="cp-card-title">📄 Your Invoices</div>
+      <!-- Status tabs -->
+      <div style="display:flex;gap:0;margin-bottom:1rem;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;">
+        <button id="cp-tab-unpaid"   onclick="cpShowTab('unpaid')"   style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;cursor:pointer;background:#fff3f3;color:#c62828;letter-spacing:0.03em;">UNPAID</button>
+        <button id="cp-tab-process"  onclick="cpShowTab('process')"  style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;border-left:1.5px solid var(--border);cursor:pointer;background:#fffbea;color:#b45309;letter-spacing:0.03em;">IN PROCESS</button>
+        <button id="cp-tab-paid"     onclick="cpShowTab('paid')"     style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;border-left:1.5px solid var(--border);cursor:pointer;background:#f0faf4;color:#00702D;letter-spacing:0.03em;">PAID</button>
+      </div>
       <div id="cp-invoice-list">
         <p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No invoices available yet. Contact dispatch for details.</p>
       </div>
@@ -1381,6 +1387,18 @@ footer::after {
       </div>
     </div>
 
+    <!-- CLEAR TEST DATA -->
+    <div class="disp-card" style="border:1.5px dashed #ddd;">
+      <div class="disp-card-title" style="color:#888;">🧹 Clear Test Data</div>
+      <p style="font-size:0.82rem;color:#888;margin-bottom:0.75rem;">Remove test invoices from a client portal. This cannot be undone.</p>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearInvoices('CLT11')">Clear Client 1 Invoices</button>
+        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearInvoices('CLT22')">Clear Client 2 Invoices</button>
+        <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearLoads()">Clear All Test Loads</button>
+      </div>
+      <div id="disp-clear-msg" style="display:none;margin-top:0.5rem;font-size:0.82rem;color:#00702D;"></div>
+    </div>
+
     <!-- LOAD LIST -->
     <div class="disp-card">
       <div class="disp-card-title">📋 All Loads</div>
@@ -1450,6 +1468,22 @@ footer::after {
         </div>
         <button class="btn" style="background:var(--rose);color:#fff;width:100%;border-radius:30px;" onclick="dispPublishInvoice()">Publish Invoice to Client</button>
         <div id="disp-publish-success" class="disp-success" style="margin-top:0.5rem;"></div>
+      </div>
+
+      <!-- Mark as Paid -->
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #eee;">
+        <div class="disp-card-title" style="font-size:1rem;margin-bottom:0.5rem;">✅ Mark Invoice as Paid</div>
+        <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Once you've received and confirmed the payment, mark it here. The invoice will move to the client's Paid tab.</p>
+        <div class="disp-field">
+          <label>Client Code</label>
+          <select id="disp-markpaid-client">
+            <option value="">— Select client —</option>
+            <option value="CLT11">Client 1 (CLT11)</option>
+            <option value="CLT22">Client 2 (CLT22)</option>
+          </select>
+        </div>
+        <button class="btn" style="background:#00702D;color:#fff;width:100%;border-radius:30px;" onclick="dispMarkPaid()">Mark as Paid</button>
+        <div id="disp-markpaid-success" class="disp-success" style="margin-top:0.5rem;"></div>
       </div>
     </div>
   </div>
@@ -1924,10 +1958,10 @@ async function dpSubmitPreTrip() {
       driver_name: first + ' ' + last,
       driver_cdl: '',
       driver_phone: '',
-      client_name: 'MPL Dispatch',
-      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'—') + '\n\n✓ OK:\n' + okItems.split(', ').join('\n') + '\n\n✗ Issues:\n' + issueItems.split(', ').join('\n') + '\n\nNot verified:\n' + skippedItems.split(', ').join('\n') + '\n\nIssue details: ' + issueDetails + '\n\nNotes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
+      client_name: '',
+      photo_summary: 'Truck #: ' + (document.getElementById('dp-truck').value||'None') + '\n\n OK ITEMS:\n' + okItems.split(', ').join('\n') + '\n\n ISSUES:\n' + issueItems.split(', ').join('\n') + '\n\nIssue details: ' + issueDetails + '\n\nNotes: ' + (document.getElementById('dp-pretrip-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
-      name: 'MPL Driver Portal — Pre-Trip',
+      name: 'MPL Driver Portal - Pre-Trip',
       email: 'noreply@magnoliapeachlogistics.com',
       signature_image: '',
     });
@@ -1966,10 +2000,10 @@ async function dpSubmitPickup() {
       driver_name: document.getElementById('dp-first').value + ' ' + document.getElementById('dp-last').value,
       driver_cdl: '',
       driver_phone: '',
-      client_name: shipper,
-      photo_summary: 'Shipper: ' + shipper + ' | City: ' + city + ' | Date: ' + document.getElementById('dp-pickup-date').value + ' | Time: ' + document.getElementById('dp-pickup-time').value + ' | Photos: ' + dpPickupPhotos.length + ' | Notes: ' + (document.getElementById('dp-pickup-notes').value||'None'),
+      client_name: '',
+      photo_summary: 'Shipper: ' + shipper + '\nCity: ' + city + '\nDate: ' + document.getElementById('dp-pickup-date').value + '\nTime: ' + document.getElementById('dp-pickup-time').value + '\nNotes: ' + (document.getElementById('dp-pickup-notes').value||'None'),
       submission_time: new Date().toLocaleString('en-US'),
-      name: 'MPL Driver Portal — Pickup',
+      name: 'MPL Driver Portal - Pickup',
       email: 'noreply@magnoliapeachlogistics.com',
       signature_image: '',
     });
@@ -2046,11 +2080,11 @@ async function dpSubmitDelivery() {
       bol_number: dpLoadNumber,
       driver_name: driverFirst + ' ' + driverLast,
       driver_cdl: '',
-      driver_phone: driverPhone,
-      client_name: consignee,
-      photo_summary: 'DATA: ' + encodedLoad + '\n\n──────────────────\nConsignee: ' + consignee + '\nCity: ' + city + '\nDate: ' + (document.getElementById('dp-delivery-date').value||'—') + '\nTime: ' + (document.getElementById('dp-delivery-time').value||'—') + '\nPieces: ' + (document.getElementById('dp-del-pieces').value||'—') + '\nReceiver: ' + (document.getElementById('dp-receiver').value||'—') + '\nStatus: ' + document.getElementById('dp-del-status').value + '\nNotes: ' + (document.getElementById('dp-delivery-notes').value||'None') + '\n\n(Copy the DATA line at the top and paste it in the Dispatch Portal)',
+      driver_phone: '',
+      client_name: '',
+      photo_summary: 'Consignee: ' + consignee + '\nCity: ' + city + '\nDate: ' + (document.getElementById('dp-delivery-date').value||'None') + '\nTime: ' + (document.getElementById('dp-delivery-time').value||'None') + '\nPieces: ' + (document.getElementById('dp-del-pieces').value||'None') + '\nReceiver: ' + (document.getElementById('dp-receiver').value||'None') + '\nStatus: ' + document.getElementById('dp-del-status').value + '\nNotes: ' + (document.getElementById('dp-delivery-notes').value||'None') + '\n\n──────────────────\nDATA (copy and paste into Dispatch Portal):\n' + encodedLoad,
       submission_time: new Date().toLocaleString('en-US'),
-      name: 'MPL Driver Portal — Delivery',
+      name: 'MPL Driver Portal - Delivery',
       email: 'noreply@magnoliapeachlogistics.com',
       signature_image: '',
     });
@@ -2074,6 +2108,7 @@ async function dpSubmitDelivery() {
 // CLIENT PORTAL
 // ══════════════════════════════════════════════════════════
 let cpClientName = '';
+let cpClientCode = '';
 
 function cpLogin() {
   const code = document.getElementById('cp-access-code').value.trim().toUpperCase();
@@ -2084,6 +2119,7 @@ function cpLogin() {
   }
   document.getElementById('cp-code-err').style.display = 'none';
   cpClientName = client.name;
+  cpClientCode = code;
   document.getElementById('cp-client-name').textContent = client.name;
   // Set today as default payment date
   document.getElementById('cp-pay-date').value = new Date().toISOString().split('T')[0];
@@ -2132,9 +2168,17 @@ async function cpSubmitPayment() {
       signature_image: '',
     });
 
+    // Mark matching invoice as "in process"
+    try {
+      let published = JSON.parse(localStorage.getItem('mpl_invoices_' + cpClientCode) || '[]');
+      const match = published.find(inv => inv.invoiceNum && inv.invoiceNum.slice(-4) === invoice);
+      if (match) { match.status = 'process'; localStorage.setItem('mpl_invoices_' + cpClientCode, JSON.stringify(published)); }
+    } catch(e) {}
+
     document.getElementById('cp-pay-loader').style.display = 'none';
     document.getElementById('cp-pay-btn').style.display = 'none';
     document.getElementById('cp-pay-success').style.display = 'block';
+    cpRenderInvoices();
 
   } catch(err) {
     document.getElementById('cp-pay-loader').style.display = 'none';
@@ -2579,27 +2623,113 @@ function dispPublishInvoice() {
   sucDiv.style.display = 'block';
 }
 
-// ── Load invoice list in client portal ──
-function cpLoadInvoices(clientCode) {
+// ── Mark invoice as Paid (from dispatch) ──
+function dispMarkPaid() {
+  const clientCode = document.getElementById('disp-markpaid-client').value;
+  if (!clientCode) { alert('Please select a client.'); return; }
+
+  const loads = dispGetLoads();
+  const load = loads[dispCurrentLoadIndex];
+  if (!load) return;
+
   let published = [];
   try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + clientCode) || '[]'); } catch(e) {}
+
+  const match = published.find(inv => inv.bol === load.bol);
+  if (!match) { alert('No published invoice found for this load under that client. Make sure you published it first.'); return; }
+
+  match.status = 'paid';
+  match.paidAt = new Date().toISOString();
+  try { localStorage.setItem('mpl_invoices_' + clientCode, JSON.stringify(published)); } catch(e) {}
+
+  const sucDiv = document.getElementById('disp-markpaid-success');
+  sucDiv.textContent = '✅ Invoice marked as Paid for ' + (CLIENTS[clientCode]?.name || clientCode) + '.';
+  sucDiv.style.display = 'block';
+}
+
+// ── Clear test invoices / loads ──
+function dispClearInvoices(clientCode) {
+  if (!confirm('Delete ALL invoices for ' + clientCode + '? This cannot be undone.')) return;
+  try { localStorage.removeItem('mpl_invoices_' + clientCode); } catch(e) {}
+  const msg = document.getElementById('disp-clear-msg');
+  msg.textContent = '✅ Invoices cleared for ' + clientCode + '.';
+  msg.style.display = 'block';
+  setTimeout(() => { msg.style.display = 'none'; }, 4000);
+}
+function dispClearLoads() {
+  if (!confirm('Delete ALL imported loads? This cannot be undone.')) return;
+  try { localStorage.removeItem('mpl_disp_loads'); } catch(e) {}
+  const msg = document.getElementById('disp-clear-msg');
+  msg.textContent = '✅ All loads cleared.';
+  msg.style.display = 'block';
+  dispRenderLoadList();
+  setTimeout(() => { msg.style.display = 'none'; }, 4000);
+}
+
+// ── Invoice tabs ──
+let cpActiveTab = 'unpaid';
+function cpShowTab(tab) {
+  cpActiveTab = tab;
+  const tabs = {unpaid:'cp-tab-unpaid', process:'cp-tab-process', paid:'cp-tab-paid'};
+  const colors = {unpaid:['#fff3f3','#c62828'], process:['#fffbea','#b45309'], paid:['#f0faf4','#00702D']};
+  Object.keys(tabs).forEach(t => {
+    const btn = document.getElementById(tabs[t]);
+    if (t === tab) {
+      btn.style.boxShadow = 'inset 0 -3px 0 ' + colors[t][1];
+      btn.style.fontWeight = '800';
+    } else {
+      btn.style.boxShadow = 'none';
+      btn.style.fontWeight = '700';
+    }
+  });
+  cpRenderInvoices();
+}
+
+// ── Load invoice list in client portal ──
+function cpLoadInvoices(clientCode) {
+  cpActiveTab = 'unpaid';
+  cpShowTab('unpaid');
+}
+
+function cpRenderInvoices() {
+  let published = [];
+  try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + cpClientCode) || '[]'); } catch(e) {}
   const container = document.getElementById('cp-invoice-list');
+
+  const filtered = published.filter(inv => (inv.status || 'unpaid') === cpActiveTab);
+
   if (!published.length) {
     container.innerHTML = '<p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No invoices available yet. Contact dispatch for details.</p>';
     return;
   }
-  container.innerHTML = published.map((inv, i) => `
-    <div style="border:1.5px solid var(--border);border-left:4px solid var(--rose);border-radius:8px;padding:1rem 1.2rem;margin-bottom:0.75rem;">
+  if (!filtered.length) {
+    const labels = {unpaid:'unpaid invoices', process:'invoices in process', paid:'paid invoices'};
+    container.innerHTML = `<p style="color:#aaa;font-size:0.85rem;text-align:center;padding:1.2rem 0;">No ${labels[cpActiveTab]} at this time.</p>`;
+    return;
+  }
+
+  const statusColors = {unpaid:'#c62828', process:'#b45309', paid:'#00702D'};
+  const statusLabels = {unpaid:'UNPAID', process:'IN PROCESS', paid:'PAID'};
+
+  container.innerHTML = filtered.map((inv, i) => {
+    const realIdx = published.indexOf(inv);
+    const st = inv.status || 'unpaid';
+    const borderColor = statusColors[st];
+    return `
+    <div style="border:1.5px solid var(--border);border-left:4px solid ${borderColor};border-radius:8px;padding:1rem 1.2rem;margin-bottom:0.75rem;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
         <div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--rose);">${inv.invoiceNum}</div>
-          <div style="font-size:0.78rem;color:#666;margin-top:2px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '-'} &nbsp;·&nbsp; ${inv.terms||''}</div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--rose);">${inv.invoiceNum}</span>
+            <span style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;color:${borderColor};background:${borderColor}18;padding:2px 7px;border-radius:20px;">${statusLabels[st]}</span>
+          </div>
+          <div style="font-size:0.78rem;color:#666;margin-top:3px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '-'} &nbsp;·&nbsp; ${inv.terms||''}</div>
           <div style="font-size:0.78rem;color:#888;">${inv.pickup ? inv.pickup.city : '-'} - ${inv.delivery ? inv.delivery.city : '-'}</div>
         </div>
-        <button class="btn btn-rose" style="font-size:0.8rem;padding:0.4rem 1rem;" onclick="cpDownloadInvoicePDF(${i}, '${clientCode}')">⬇ Download PDF</button>
+        <button class="btn btn-rose" style="font-size:0.8rem;padding:0.4rem 1rem;" onclick="cpDownloadInvoicePDF(${realIdx}, '${cpClientCode}')">⬇ Download PDF</button>
       </div>
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
 }
 
 function cpDownloadInvoicePDF(i, clientCode) {
