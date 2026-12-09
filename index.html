@@ -1532,15 +1532,13 @@ footer::after {
     <div id="disp-tab-roster" style="display:none;">
       <div class="disp-card" style="margin-top:1rem;">
         <div class="disp-card-title">👥 Active Clients</div>
-        <p style="font-size:0.82rem;color:#555;margin-bottom:1rem;">All client codes — these are permanent until you remove them.</p>
-        <div id="disp-roster-clients" style="display:flex;flex-direction:column;gap:0.5rem;">
+                <div id="disp-roster-clients" style="display:flex;flex-direction:column;gap:0.5rem;">
           <p style="font-size:0.82rem;color:#aaa;">No clients yet.</p>
         </div>
       </div>
       <div class="disp-card" style="margin-top:1.5rem;">
         <div class="disp-card-title">🚛 Active Drivers</div>
-        <p style="font-size:0.82rem;color:#555;margin-bottom:1rem;">All driver codes — permanent until you remove them from Admin.</p>
-        <div id="disp-roster-drivers" style="display:flex;flex-direction:column;gap:0.5rem;">
+                <div id="disp-roster-drivers" style="display:flex;flex-direction:column;gap:0.5rem;">
           <p style="font-size:0.82rem;color:#aaa;">No drivers yet.</p>
         </div>
       </div>
@@ -3711,7 +3709,7 @@ function cpDownloadReceiptPDF(i, clientCode) {
   // RECEIPT label
   doc.setFillColor(253,208,13);
   doc.rect(0,30,W,10,'F');
-  doc.setTextColor(10,15,30);
+  doc.setTextColor(0,112,45);
   doc.setFontSize(11); doc.setFont('helvetica','bold');
   doc.text('PAYMENT RECEIPT', margin, 37.5);
   const paidDate = inv.paidAt ? new Date(inv.paidAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
@@ -3720,32 +3718,32 @@ function cpDownloadReceiptPDF(i, clientCode) {
 
   // Bill to
   let y = 55;
-  doc.setTextColor(100,100,100); doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.setTextColor(0,112,45); doc.setFontSize(8); doc.setFont('helvetica','bold');
   doc.text('BILLED TO', margin, y);
-  doc.setTextColor(10,15,30); doc.setFontSize(10); doc.setFont('helvetica','normal');
+  doc.setTextColor(30,30,30); doc.setFontSize(10); doc.setFont('helvetica','normal');
   doc.text(client?.companyName || inv.client || 'Client', margin, y+6);
   if (client?.contactName) doc.text(client.contactName, margin, y+12);
 
   // Invoice ref
-  doc.setTextColor(100,100,100); doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.setTextColor(0,112,45); doc.setFontSize(8); doc.setFont('helvetica','bold');
   doc.text('INVOICE REF', W-margin-55, y);
-  doc.setTextColor(10,15,30); doc.setFontSize(10); doc.setFont('helvetica','normal');
-  doc.text(inv.invoiceNum || '—', W-margin-55, y+6);
-  doc.text('BOL: ' + (inv.bol || '—'), W-margin-55, y+12);
+  doc.setTextColor(30,30,30); doc.setFontSize(10); doc.setFont('helvetica','normal');
+  doc.text(inv.invoiceNum || '-', W-margin-55, y+6);
+  doc.text('BOL: ' + (inv.bol || '-'), W-margin-55, y+12);
 
   // Divider
   y += 24;
-  doc.setDrawColor(220,220,220); doc.setLineWidth(0.3);
+  doc.setDrawColor(0,112,45); doc.setLineWidth(0.3);
   doc.line(margin, y, W-margin, y);
 
   // Load info
   y += 10;
-  doc.setTextColor(100,100,100); doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.setTextColor(0,112,45); doc.setFontSize(8); doc.setFont('helvetica','bold');
   doc.text('SERVICE', margin, y);
-  doc.setTextColor(10,15,30); doc.setFontSize(10); doc.setFont('helvetica','normal');
-  const route = (inv.pickup?.city || '—') + ' -> ' + (inv.delivery?.city || '—');
+  doc.setTextColor(30,30,30); doc.setFontSize(10); doc.setFont('helvetica','normal');
+  const route = (inv.pickup?.city || '-') + ' to ' + (inv.delivery?.city || '-');
   doc.text('Freight Transportation  |  ' + route, margin, y+7);
-  if (inv.driver) { doc.setFontSize(9); doc.setTextColor(120,120,120); doc.text('Driver: ' + inv.driver, margin, y+14); }
+  if (inv.driver) { doc.setFontSize(9); doc.setTextColor(60,60,60); doc.text('Driver: ' + inv.driver, margin, y+14); }
 
   // Amount paid box
   y += 32;
@@ -3753,10 +3751,10 @@ function cpDownloadReceiptPDF(i, clientCode) {
   doc.roundedRect(margin, y, W-margin*2, 22, 3, 3, 'F');
   doc.setDrawColor(0,112,45); doc.setLineWidth(0.5);
   doc.roundedRect(margin, y, W-margin*2, 22, 3, 3, 'S');
-  doc.setTextColor(100,100,100); doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.setTextColor(0,112,45); doc.setFontSize(8); doc.setFont('helvetica','bold');
   doc.text('AMOUNT PAID', margin+6, y+8);
   doc.setTextColor(0,112,45); doc.setFontSize(18); doc.setFont('helvetica','bold');
-  const amt = inv.amount ? '$' + parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '—';
+  const amt = inv.amount ? '$' + parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '-';
   doc.text(amt, margin+6, y+18);
   doc.setTextColor(0,112,45); doc.setFontSize(9); doc.setFont('helvetica','bold');
   doc.text('PAID IN FULL', W-margin-35, y+13);
@@ -3764,16 +3762,17 @@ function cpDownloadReceiptPDF(i, clientCode) {
   // Terms
   if (inv.terms) {
     y += 30;
-    doc.setTextColor(150,150,150); doc.setFontSize(8); doc.setFont('helvetica','normal');
+    doc.setTextColor(60,60,60); doc.setFontSize(8); doc.setFont('helvetica','normal');
     doc.text('Payment Terms: ' + inv.terms, margin, y);
   }
 
   // Footer
-  doc.setFillColor(10,15,30);
-  doc.rect(0, H-18, W, 18, 'F');
-  doc.setTextColor(160,174,207); doc.setFontSize(8); doc.setFont('helvetica','normal');
-  doc.text('Thank you for your business.  |  Magnolia Peach Logistics LLC', margin, H-10);
-  doc.text('© '+new Date().getFullYear()+' Magnolia Peach Logistics LLC', W-margin-55, H-5);
+  doc.setFillColor(253,208,13); doc.rect(0, H-15, W, 3, 'F');
+  doc.setFillColor(0,112,45); doc.rect(0, H-12, W, 12, 'F');
+  doc.setTextColor(253,208,13); doc.setFontSize(8); doc.setFont('helvetica','bold');
+  doc.text('MAGNOLIA PEACH LOGISTICS LLC', margin, H-5);
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','normal');
+  doc.text('Thank you for your business', W-margin, H-5, { align: 'right' });
 
   doc.save('Receipt-' + inv.invoiceNum + '.pdf');
 }
