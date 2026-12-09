@@ -2254,7 +2254,7 @@ async function dpSubmitPreTrip() {
     const issueDetails = document.getElementById('dp-pretrip-issues').value || 'None';
     emailjs.init(EMAILJS_KEY);
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number: dpLoadNumber,
+      bol_number: 'Pre-Trip - ' + first + ' ' + last + ' - ' + dpLoadNumber,
       driver_name: '',
       driver_cdl: '',
       driver_phone: '',
@@ -2296,7 +2296,7 @@ async function dpSubmitPickup() {
   try {
     emailjs.init(EMAILJS_KEY);
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number: dpLoadNumber,
+      bol_number: 'Pickup - ' + document.getElementById('dp-first').value + ' ' + document.getElementById('dp-last').value + ' - ' + dpLoadNumber,
       driver_name: '',
       driver_cdl: '',
       driver_phone: '',
@@ -2377,7 +2377,7 @@ async function dpSubmitDelivery() {
 
     emailjs.init(EMAILJS_KEY);
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number: dpLoadNumber,
+      bol_number: 'Delivery - ' + driverFirst + ' ' + driverLast + ' - ' + dpLoadNumber,
       driver_name: '',
       driver_cdl: '',
       driver_phone: '',
@@ -2483,7 +2483,7 @@ async function cpSubmitPayment() {
     const payDate = document.getElementById('cp-pay-date').value || '—';
     const payNotes = document.getElementById('cp-pay-notes').value || 'None';
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number: 'Invoice last 4: ' + invoice,
+      bol_number: 'Payment - ' + cpClientName + ' - $' + amount,
       driver_name: payer,
       driver_cdl: '',
       driver_phone: '',
@@ -2619,6 +2619,7 @@ function submitLoadRequest(e) {
   body += '\n\nNotes:\n' + (notes || 'None');
 
   emailjs.send('service_qcks0nt', 'template_76xpuml', {
+    bol_number: 'Load Request - ' + (company || name) + (service === 'carrier' ? ' (' + document.getElementById('lr-pickup').value.trim() + ' to ' + document.getElementById('lr-delivery').value.trim() + ')' : ' (' + (serviceLabels[service] || service) + ')'),
     name: 'MPL Website - Load Request',
     email: email,
     client_name: '',
@@ -2671,6 +2672,7 @@ function submitDriverApp(e) {
     + 'About themselves:\n' + (notes || 'None');
 
   emailjs.send('service_qcks0nt', 'template_76xpuml', {
+    bol_number: 'Driver Application - ' + name,
     name: 'MPL Website - Driver Application',
     email: email,
     client_name: '',
