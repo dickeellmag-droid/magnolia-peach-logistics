@@ -1497,6 +1497,7 @@ footer::after {
       <!-- DASH TABS — inside header so white/gold text is on dark green -->
       <div style="display:flex;gap:0;border-bottom:2px solid rgba(255,255,255,0.15);">
         <button id="disp-tab-btn-loads" onclick="dispSwitchTab('loads')" style="padding:0.6rem 1.4rem;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:none;background:none;color:#FDD00D;cursor:pointer;border-bottom:2px solid #FDD00D;margin-bottom:-2px;">Loads</button>
+        <button id="disp-tab-btn-roster" onclick="dispSwitchTab('roster')" style="padding:0.6rem 1.4rem;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:none;background:none;color:rgba(255,255,255,0.75);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;">Roster</button>
         <button id="disp-tab-btn-admin" onclick="dispSwitchTab('admin')" style="padding:0.6rem 1.4rem;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:none;background:none;color:rgba(255,255,255,0.75);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;">Admin</button>
       </div>
     </div>
@@ -1523,6 +1524,24 @@ footer::after {
         <div class="disp-card-title">📋 All Loads</div>
         <div id="disp-load-list" class="disp-load-list">
           <p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No loads imported yet. Import a load from an email above.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ROSTER -->
+    <div id="disp-tab-roster" style="display:none;">
+      <div class="disp-card" style="margin-top:1rem;">
+        <div class="disp-card-title">👥 Active Clients</div>
+        <p style="font-size:0.82rem;color:#555;margin-bottom:1rem;">All client codes — these are permanent until you remove them.</p>
+        <div id="disp-roster-clients" style="display:flex;flex-direction:column;gap:0.5rem;">
+          <p style="font-size:0.82rem;color:#aaa;">No clients yet.</p>
+        </div>
+      </div>
+      <div class="disp-card" style="margin-top:1.5rem;">
+        <div class="disp-card-title">🚛 Active Drivers</div>
+        <p style="font-size:0.82rem;color:#555;margin-bottom:1rem;">All driver codes — permanent until you remove them from Admin.</p>
+        <div id="disp-roster-drivers" style="display:flex;flex-direction:column;gap:0.5rem;">
+          <p style="font-size:0.82rem;color:#aaa;">No drivers yet.</p>
         </div>
       </div>
     </div>
@@ -2722,10 +2741,13 @@ function lookupBOL() {
 // ── Dispatch dash tabs ──
 function dispSwitchTab(tab) {
   document.getElementById('disp-tab-loads').style.display = tab === 'loads' ? 'block' : 'none';
+  document.getElementById('disp-tab-roster').style.display = tab === 'roster' ? 'block' : 'none';
   document.getElementById('disp-tab-admin').style.display = tab === 'admin' ? 'block' : 'none';
   const activeStyle = 'padding:0.6rem 1.4rem;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:none;background:none;cursor:pointer;margin-bottom:-2px;';
   document.getElementById('disp-tab-btn-loads').style.cssText = activeStyle + (tab==='loads' ? 'color:#FDD00D;border-bottom:2px solid #FDD00D;' : 'color:rgba(255,255,255,0.75);border-bottom:2px solid transparent;');
+  document.getElementById('disp-tab-btn-roster').style.cssText = activeStyle + (tab==='roster' ? 'color:#FDD00D;border-bottom:2px solid #FDD00D;' : 'color:rgba(255,255,255,0.75);border-bottom:2px solid transparent;');
   document.getElementById('disp-tab-btn-admin').style.cssText = activeStyle + (tab==='admin' ? 'color:#FDD00D;border-bottom:2px solid #FDD00D;' : 'color:rgba(255,255,255,0.75);border-bottom:2px solid transparent;');
+  if (tab === 'roster') { dispRenderRoster(); }
 }
 
 // ── Dispatch: generate & manage client codes ──
@@ -2903,11 +2925,49 @@ function dispShowScreen(id) {
   if (el) el.classList.add('active');
 }
 
+function dispRenderRoster() {
+  // Clients roster
+  const clients = cpGetAllClients ? cpGetAllClients() : (function(){ try { return JSON.parse(localStorage.getItem('mpl_clients')||'[]'); } catch(e){ return []; } })();
+  const cEl = document.getElementById('disp-roster-clients');
+  if (cEl) {
+    if (!clients.length) {
+      cEl.innerHTML = '<p style="font-size:0.82rem;color:#aaa;">No clients yet.</p>';
+    } else {
+      cEl.innerHTML = clients.map(c => `
+        <div style="display:flex;align-items:center;justify-content:space-between;background:#f8faf8;border:1px solid #d4ead9;border-left:4px solid #00702D;border-radius:8px;padding:0.65rem 0.9rem;">
+          <div>
+            <div style="font-size:0.9rem;font-weight:700;color:#0A0F1E;">${c.companyName || '<span style="color:#aaa;font-style:italic;">Pending setup</span>'}</div>
+            <div style="font-size:0.72rem;color:#555;margin-top:0.1rem;">${c.contactName || ''}</div>
+          </div>
+          <div style="font-family:monospace;font-size:1rem;font-weight:700;color:#00702D;letter-spacing:0.1em;background:#fff;border:1.5px solid #00702D;border-radius:6px;padding:0.2rem 0.6rem;">${c.code}</div>
+        </div>`).join('');
+    }
+  }
+  // Drivers roster
+  const drivers = dpGetAllDrivers ? dpGetAllDrivers() : (function(){ try { return JSON.parse(localStorage.getItem('mpl_drivers')||'[]'); } catch(e){ return []; } })();
+  const dEl = document.getElementById('disp-roster-drivers');
+  if (dEl) {
+    if (!drivers.length) {
+      dEl.innerHTML = '<p style="font-size:0.82rem;color:#aaa;">No drivers yet.</p>';
+    } else {
+      dEl.innerHTML = drivers.map(d => `
+        <div style="display:flex;align-items:center;justify-content:space-between;background:#fffef5;border:1px solid #f0e08a;border-left:4px solid #FDD00D;border-radius:8px;padding:0.65rem 0.9rem;">
+          <div>
+            <div style="font-size:0.9rem;font-weight:700;color:#0A0F1E;">${d.driverName || '<span style="color:#aaa;font-style:italic;">Pending setup</span>'}</div>
+            <div style="font-size:0.7rem;color:#888;margin-top:0.1rem;">Since ${new Date(d.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>
+          </div>
+          <div style="font-family:monospace;font-size:1rem;font-weight:700;color:#7a6500;letter-spacing:0.1em;background:#fff;border:1.5px solid #FDD00D;border-radius:6px;padding:0.2rem 0.6rem;">${d.code}</div>
+        </div>`).join('');
+    }
+  }
+}
+
 function dispShowDash() {
   dispShowScreen('disp-screen-dash');
   dispRenderLoadList();
   dispRenderClientList();
   dispRenderDriverList();
+  dispRenderRoster();
   dispPopulateClientDropdowns();
 }
 
@@ -3202,66 +3262,72 @@ function dispGeneratePDF() {
   const mg2 = 18;
   const invoiceNum = 'INV-' + load.bol.replace('MPL-','');
 
-  // Dark sidebar accent
-  doc.setFillColor(10,15,30); doc.rect(0, 0, 6, H, 'F');
-  doc.setFillColor(0,112,45); doc.rect(0, 0, 6, 60, 'F');
+  // Colors: Green #00702D, Gold #FDD00D, White bg
 
-  // Company name
-  doc.setTextColor(10,15,30);
+  // Gold top strip
+  doc.setFillColor(253,208,13);
+  doc.rect(0, 0, W, 4, 'F');
+
+  // Green header band
+  doc.setFillColor(0,112,45);
+  doc.rect(0, 4, W, 30, 'F');
+
+  // Company name white on green
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(16); doc.setFont('helvetica','bold');
+  doc.text('MAGNOLIA PEACH LOGISTICS', mg2, 15);
+  doc.setFontSize(7); doc.setFont('helvetica','normal');
+  doc.setTextColor(253,208,13);
+  doc.text('Motor Carrier  |  USDOT# 8904308  |  Atlanta, Georgia  |  loaded@magnoliapeachlogistics.com', mg2, 22);
+
+  // INVOICE label right side
+  doc.setTextColor(255,255,255);
   doc.setFontSize(18); doc.setFont('helvetica','bold');
-  doc.text('Magnolia Peach Logistics', mg2, 20);
-  doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
-  doc.text('Motor Carrier  ·  USDOT# 8904308  ·  Atlanta, Georgia', mg2, 27);
-  doc.text('loaded@magnoliapeachlogistics.com', mg2, 32);
+  doc.text('INVOICE', W - mg2, 19, { align: 'right' });
 
-  // INVOICE label right
-  doc.setTextColor(0,112,45);
-  doc.setFontSize(28); doc.setFont('helvetica','bold');
-  doc.text('INVOICE', W - mg2, 22, { align: 'right' });
-
-  // Green rule
-  doc.setDrawColor(0,112,45); doc.setLineWidth(0.5);
-  doc.line(mg2, 38, W - mg2, 38);
+  // Gold bottom strip
+  doc.setFillColor(253,208,13);
+  doc.rect(0, 34, W, 3, 'F');
 
   // Invoice meta
   let y2 = 46;
-  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,100,100);
   doc.text('INVOICE NUMBER', mg2, y2);
-  doc.setFontSize(11); doc.setFont('helvetica','bold'); doc.setTextColor(10,15,30);
+  doc.setFontSize(11); doc.setFont('helvetica','bold'); doc.setTextColor(30,30,30);
   doc.text(invoiceNum, mg2, y2 + 6);
-  doc.setFontSize(7.5); doc.setFont('helvetica','normal'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(130,130,130);
   doc.text('Ref: ' + load.bol, mg2, y2 + 11.5);
 
-  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,100,100);
   doc.text('DATE', W - mg2 - 60, y2);
-  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(10,15,30);
+  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
   doc.text(new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}), W - mg2 - 60, y2 + 6);
-  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,100,100);
   doc.text('PAYMENT TERMS', W - mg2 - 60, y2 + 12);
-  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(10,15,30);
-  doc.text(terms || 'Net 30', W - mg2 - 60, y2 + 18);
+  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
+  doc.text(terms || 'Due on Receipt', W - mg2 - 60, y2 + 18);
   y2 += 26;
 
-  doc.setDrawColor(230,230,230); doc.setLineWidth(0.3);
+  doc.setDrawColor(220,220,220); doc.setLineWidth(0.3);
   doc.line(mg2, y2, W - mg2, y2);
   y2 += 10;
 
   // Bill to
   doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
   doc.text('BILL TO', mg2, y2);
-  doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(10,15,30);
+  doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(30,30,30);
   doc.text(clientName || '-', mg2, y2 + 7);
   y2 += 18;
 
   // Services table header
-  doc.setFillColor(10,15,30); doc.rect(mg2, y2, W - mg2 * 2, 8, 'F');
+  doc.setFillColor(0,112,45); doc.rect(mg2, y2, W - mg2 * 2, 8, 'F');
   doc.setTextColor(255,255,255); doc.setFontSize(7.5); doc.setFont('helvetica','bold');
   doc.text('DESCRIPTION', mg2 + 3, y2 + 5.5);
   doc.text('DETAILS', W - mg2 - 55, y2 + 5.5);
 
   function svcRow2(yr, label, val, shade) {
-    if (shade) { doc.setFillColor(248,249,250); doc.rect(mg2, yr, W - mg2 * 2, 9, 'F'); }
-    doc.setFontSize(8.5); doc.setFont('helvetica','normal'); doc.setTextColor(10,15,30);
+    if (shade) { doc.setFillColor(242,250,245); doc.rect(mg2, yr, W - mg2 * 2, 9, 'F'); }
+    doc.setFontSize(8.5); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
     doc.text(label, mg2 + 3, yr + 6);
     doc.setTextColor(60,60,60);
     if (val) doc.text(String(val), W - mg2 - 55, yr + 6);
@@ -3272,26 +3338,22 @@ function dispGeneratePDF() {
 
   y2 += 8;
   y2 = svcRow2(y2, 'Freight Transportation Service', '', false);
-  if (load.pickup && load.delivery) y2 = svcRow2(y2, 'Route', (load.pickup.city||'-') + ' → ' + (load.delivery.city||'-'), true);
+  if (load.pickup && load.delivery) y2 = svcRow2(y2, 'Route', (load.pickup.city||'-') + ' to ' + (load.delivery.city||'-'), true);
   if (load.pickup) y2 = svcRow2(y2, 'Pickup Date', load.pickup.date, false);
   if (load.delivery) y2 = svcRow2(y2, 'Delivery Date', load.delivery.date, true);
   y2 = svcRow2(y2, 'Load Reference', load.bol, false);
-  y2 += 8;
-
-  // Amount
-  doc.setDrawColor(0,112,45); doc.setLineWidth(0.4);
-  doc.line(mg2, y2, W - mg2, y2);
-  y2 += 6;
-  doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
-  doc.text('Amount Due', W - mg2 - 55, y2 + 4);
-  doc.setFontSize(20); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
-  const amtStr2 = amount ? '$' + parseFloat(amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '$—';
-  doc.text(amtStr2, W - mg2, y2 + 4, { align: 'right' });
-  y2 += 14;
-
-  doc.setDrawColor(0,112,45); doc.setLineWidth(0.4);
-  doc.line(mg2, y2, W - mg2, y2);
   y2 += 10;
+
+  // Amount Due
+  doc.setFillColor(242,250,245); doc.rect(mg2, y2, W - mg2 * 2, 16, 'F');
+  doc.setDrawColor(0,112,45); doc.setLineWidth(0.5);
+  doc.rect(mg2, y2, W - mg2 * 2, 16, 'S');
+  doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(80,80,80);
+  doc.text('AMOUNT DUE', mg2 + 4, y2 + 10);
+  doc.setFontSize(16); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
+  const amtStr2 = amount ? '$' + parseFloat(amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '$0.00';
+  doc.text(amtStr2, W - mg2 - 4, y2 + 10, { align: 'right' });
+  y2 += 24;
 
   if (notes) {
     doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(130,130,130);
@@ -3306,12 +3368,12 @@ function dispGeneratePDF() {
   doc.text('Please reference ' + invoiceNum + ' in the payment memo.', mg2, y2);
   doc.text('Questions? loaded@magnoliapeachlogistics.com', mg2, y2 + 6);
 
-  // Footer
-  doc.setFillColor(10,15,30); doc.rect(0, H - 14, W, 14, 'F');
-  doc.setTextColor(255,255,255); doc.setFontSize(7.5); doc.setFont('helvetica','bold');
-  doc.text('MAGNOLIA PEACH LOGISTICS LLC', mg2, H - 7);
-  doc.setFont('helvetica','normal'); doc.setTextColor(160,160,160);
-  doc.text('© ' + new Date().getFullYear() + ' · loaded@magnoliapeachlogistics.com · Atlanta, Georgia', mg2, H - 3);
+  // Footer: green band + gold company name
+  doc.setFillColor(0,112,45); doc.rect(0, H - 12, W, 12, 'F');
+  doc.setTextColor(253,208,13); doc.setFontSize(7.5); doc.setFont('helvetica','bold');
+  doc.text('MAGNOLIA PEACH LOGISTICS LLC', mg2, H - 5);
+  doc.setFont('helvetica','normal'); doc.setTextColor(255,255,255);
+  doc.text('loaded@magnoliapeachlogistics.com  |  Atlanta, Georgia', W - mg2, H - 5, { align: 'right' });
 
   doc.save('MPL-' + load.bol + '-BOL-Invoice.pdf');
 }
@@ -3515,72 +3577,72 @@ function cpDownloadInvoicePDF(i, clientCode) {
   const doc = new jsPDF({ unit: 'mm', format: 'letter' });
   const W = 215.9, H = 279.4, mg = 18;
 
-  // ── Dark sidebar accent ──
-  doc.setFillColor(10,15,30);
-  doc.rect(0, 0, 6, H, 'F');
+  // ── Colors: Green #00702D, Gold #FDD00D, White bg ──
+
+  // Gold top strip
+  doc.setFillColor(253,208,13);
+  doc.rect(0, 0, W, 4, 'F');
+
+  // Green header band
   doc.setFillColor(0,112,45);
-  doc.rect(0, 0, 6, 60, 'F');
+  doc.rect(0, 4, W, 30, 'F');
 
-  // ── Header area ──
-  // Company name
-  doc.setTextColor(10,15,30);
+  // Company name white on green
+  doc.setTextColor(255,255,255);
+  doc.setFontSize(16); doc.setFont('helvetica','bold');
+  doc.text('MAGNOLIA PEACH LOGISTICS', mg, 15);
+  doc.setFontSize(7); doc.setFont('helvetica','normal');
+  doc.setTextColor(253,208,13);
+  doc.text('Motor Carrier  |  USDOT# 8904308  |  Atlanta, Georgia  |  loaded@magnoliapeachlogistics.com', mg, 22);
+
+  // INVOICE label right side
+  doc.setTextColor(255,255,255);
   doc.setFontSize(18); doc.setFont('helvetica','bold');
-  doc.text('Magnolia Peach Logistics', mg, 20);
-  doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
-  doc.text('Motor Carrier  ·  USDOT# 8904308  ·  Atlanta, Georgia', mg, 27);
-  doc.text('loaded@magnoliapeachlogistics.com', mg, 32);
+  doc.text('INVOICE', W - mg, 19, { align: 'right' });
 
-  // "INVOICE" label — right side
-  doc.setTextColor(0,112,45);
-  doc.setFontSize(28); doc.setFont('helvetica','bold');
-  doc.text('INVOICE', W - mg, 22, { align: 'right' });
+  // Gold bottom strip
+  doc.setFillColor(253,208,13);
+  doc.rect(0, 34, W, 3, 'F');
 
-  // Thin green rule
-  doc.setDrawColor(0,112,45); doc.setLineWidth(0.5);
-  doc.line(mg, 38, W - mg, 38);
-
-  // ── Invoice meta row ──
+  // ── Invoice meta ──
   let y = 46;
-  // Left: invoice # + BOL
-  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,100,100);
   doc.text('INVOICE NUMBER', mg, y);
-  doc.setFontSize(11); doc.setFont('helvetica','bold'); doc.setTextColor(10,15,30);
+  doc.setFontSize(11); doc.setFont('helvetica','bold'); doc.setTextColor(30,30,30);
   doc.text(inv.invoiceNum || '-', mg, y + 6);
-  doc.setFontSize(7.5); doc.setFont('helvetica','normal'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(130,130,130);
   doc.text('Ref: ' + inv.bol, mg, y + 11.5);
 
-  // Right: date + terms
-  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,100,100);
   doc.text('DATE', W - mg - 60, y);
-  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(10,15,30);
+  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
   doc.text(new Date(inv.publishedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}), W - mg - 60, y + 6);
-  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(130,130,130);
+  doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,100,100);
   doc.text('PAYMENT TERMS', W - mg - 60, y + 12);
-  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(10,15,30);
-  doc.text(inv.terms || 'Net 30', W - mg - 60, y + 18);
+  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
+  doc.text(inv.terms || 'Due on Receipt', W - mg - 60, y + 18);
   y += 26;
 
-  doc.setDrawColor(230,230,230); doc.setLineWidth(0.3);
+  doc.setDrawColor(220,220,220); doc.setLineWidth(0.3);
   doc.line(mg, y, W - mg, y);
   y += 10;
 
   // ── Bill To ──
   doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
   doc.text('BILL TO', mg, y);
-  doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(10,15,30);
+  doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(30,30,30);
   doc.text(inv.client || '-', mg, y + 7);
   y += 18;
 
   // ── Services table ──
-  // Header row
-  doc.setFillColor(10,15,30); doc.rect(mg, y, W - mg * 2, 8, 'F');
+  doc.setFillColor(0,112,45); doc.rect(mg, y, W - mg * 2, 8, 'F');
   doc.setTextColor(255,255,255); doc.setFontSize(7.5); doc.setFont('helvetica','bold');
   doc.text('DESCRIPTION', mg + 3, y + 5.5);
   doc.text('DETAILS', W - mg - 55, y + 5.5);
 
   function svcRow(y2, label, val, shade) {
-    if (shade) { doc.setFillColor(248,249,250); doc.rect(mg, y2, W - mg * 2, 9, 'F'); }
-    doc.setFontSize(8.5); doc.setFont('helvetica','normal'); doc.setTextColor(10,15,30);
+    if (shade) { doc.setFillColor(242,250,245); doc.rect(mg, y2, W - mg * 2, 9, 'F'); }
+    doc.setFontSize(8.5); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
     doc.text(label, mg + 3, y2 + 6);
     doc.setTextColor(60,60,60);
     doc.text(String(val || '-'), W - mg - 55, y2 + 6);
@@ -3591,39 +3653,35 @@ function cpDownloadInvoicePDF(i, clientCode) {
 
   y += 8;
   y = svcRow(y, 'Freight Transportation Service', '', false);
-  if (inv.pickup && inv.delivery) y = svcRow(y, 'Route', (inv.pickup.city||'-') + ' → ' + (inv.delivery.city||'-'), true);
+  if (inv.pickup && inv.delivery) y = svcRow(y, 'Route', (inv.pickup.city||'-') + ' to ' + (inv.delivery.city||'-'), true);
   y = svcRow(y, 'Pickup Date', inv.pickup ? inv.pickup.date : '-', false);
   y = svcRow(y, 'Delivery Date', inv.delivery ? inv.delivery.date : '-', true);
-  y += 8;
-
-  // ── Amount Due box ──
-  // Light amount area, right-aligned feel
-  doc.setDrawColor(0,112,45); doc.setLineWidth(0.4);
-  doc.line(mg, y, W - mg, y);
-  y += 6;
-  doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
-  doc.text('Amount Due', W - mg - 55, y + 4);
-  doc.setFontSize(20); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
-  const amtStr = inv.amount ? '$' + parseFloat(inv.amount).toLocaleString('en-US', {minimumFractionDigits:2}) : '$—';
-  doc.text(amtStr, W - mg, y + 4, { align: 'right' });
-  y += 14;
-
-  doc.setDrawColor(0,112,45); doc.setLineWidth(0.4);
-  doc.line(mg, y, W - mg, y);
+  y = svcRow(y, 'Load Reference', inv.bol || '-', false);
   y += 10;
+
+  // ── Amount Due ──
+  doc.setFillColor(242,250,245); doc.rect(mg, y, W - mg * 2, 16, 'F');
+  doc.setDrawColor(0,112,45); doc.setLineWidth(0.5);
+  doc.rect(mg, y, W - mg * 2, 16, 'S');
+  doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(80,80,80);
+  doc.text('AMOUNT DUE', mg + 4, y + 10);
+  doc.setFontSize(16); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
+  const amtStr = inv.amount ? '$' + parseFloat(inv.amount).toLocaleString('en-US', {minimumFractionDigits:2}) : '$0.00';
+  doc.text(amtStr, W - mg - 4, y + 10, { align: 'right' });
+  y += 24;
 
   // ── Payment note ──
   doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
   const payNote = 'Please reference ' + (inv.invoiceNum || 'your invoice number') + ' in the payment memo.';
   doc.text(payNote, mg, y);
-  doc.text('Contact dispatch: loaded@magnoliapeachlogistics.com', mg, y + 6);
+  doc.text('Questions? loaded@magnoliapeachlogistics.com', mg, y + 6);
 
-  // ── Footer ──
-  doc.setFillColor(10,15,30); doc.rect(0, H - 14, W, 14, 'F');
-  doc.setTextColor(255,255,255); doc.setFontSize(7.5); doc.setFont('helvetica','bold');
-  doc.text('MAGNOLIA PEACH LOGISTICS LLC', mg, H - 7);
-  doc.setFont('helvetica','normal'); doc.setTextColor(160,160,160);
-  doc.text('© ' + new Date().getFullYear() + ' · loaded@magnoliapeachlogistics.com · Atlanta, Georgia', mg, H - 3);
+  // ── Footer: green band + gold company name ──
+  doc.setFillColor(0,112,45); doc.rect(0, H - 12, W, 12, 'F');
+  doc.setTextColor(253,208,13); doc.setFontSize(7.5); doc.setFont('helvetica','bold');
+  doc.text('MAGNOLIA PEACH LOGISTICS LLC', mg, H - 5);
+  doc.setFont('helvetica','normal'); doc.setTextColor(255,255,255);
+  doc.text('loaded@magnoliapeachlogistics.com  |  Atlanta, Georgia', W - mg, H - 5, { align: 'right' });
 
   doc.save(inv.invoiceNum + '.pdf');
 }
