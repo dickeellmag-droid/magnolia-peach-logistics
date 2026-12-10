@@ -1853,6 +1853,7 @@ const EMAILJS_KEY  = 'fPv0uJyUx_yAf4_zl';
 const MPL_SB_URL = 'https://eercahvkfvmcigertpxq.supabase.co';
 const MPL_SB_KEY = 'sb_publishable_wgAKIXptmAVq69FA0hEUgA_V-c8TIym';
 let mplCache = {};
+let mplSent = {};
 let mplRole = '', mplCode = '';
 let mplQueue = Promise.resolve();
 
@@ -1873,8 +1874,8 @@ async function mplRpc(fn, args) {
 async function mplHydrate(role, code) {
   try {
     const rows = await mplRpc('mpl_pull', { p_role: role, p_code: code });
-    mplCache = {};
-    (rows || []).forEach(r => { mplCache[r.key] = r.value; });
+    mplCache = {}; mplSent = {};
+    (rows || []).forEach(r => { mplCache[r.key] = r.value; mplSent[r.key] = JSON.stringify(r.value); });
     mplRole = role; mplCode = code;
     return true;
   } catch (e) {
@@ -1890,11 +1891,11 @@ function mplQueuePush(fn, args) {
   });
 }
 function mplPut(key, value) {
-  mplCache[key] = value;
+  mplCache[key] = value; mplSent[key] = JSON.stringify(value);
   mplQueuePush('mpl_put', { p_role: mplRole, p_code: mplCode, p_key: key, p_value: value });
 }
 function mplDel(key) {
-  delete mplCache[key];
+  delete mplCache[key]; delete mplSent[key];
   mplQueuePush('mpl_del', { p_role: mplRole, p_code: mplCode, p_key: key });
 }
 function mplList(prefix) {
@@ -1905,7 +1906,7 @@ function mplSyncList(prefix, list) {
   const keep = {};
   list.forEach(o => {
     const k = prefix + o.code; keep[k] = true;
-    if (JSON.stringify(mplCache[k]) !== JSON.stringify(o)) mplPut(k, o);
+    if (mplSent[k] !== JSON.stringify(o)) mplPut(k, o);
   });
   Object.keys(mplCache).forEach(k => { if (k.indexOf(prefix) === 0 && !keep[k] && mplRole === 'dispatch') mplDel(k); });
 }
@@ -2016,6 +2017,10 @@ function dpSetChk(id, choice) {
 
 function dpSaveSession() {
   try {
+    const drv = dpDriverCode ? dpGetDriver(dpDriverCode) : null;
+    if (drv) { drv.session = { bol: dpLoadNumber, step: dpCurrentStep }; dpSaveDriver(drv); }
+  } catch(e) {}
+  try {
     localStorage.setItem('mpl_dp_session', JSON.stringify({
       code: dpDriverCode,
       name: dpDriverName,
@@ -2026,6 +2031,10 @@ function dpSaveSession() {
 }
 
 function dpClearSession() {
+  try {
+    const drv = dpDriverCode ? dpGetDriver(dpDriverCode) : null;
+    if (drv && drv.session) { delete drv.session; dpSaveDriver(drv); }
+  } catch(e) {}
   try { localStorage.removeItem('mpl_dp_session'); } catch(e) {}
 }
 
@@ -2051,7 +2060,8 @@ async function dpLogin() {
 
   // Check for existing session for this driver
   try {
-    const saved = JSON.parse(localStorage.getItem('mpl_dp_session') || 'null');
+    let saved = driver.session ? { code: code, bol: driver.session.bol, step: driver.session.step } : null;
+    if (!saved) saved = JSON.parse(localStorage.getItem('mpl_dp_session') || 'null');
     if (saved && saved.code === code && saved.bol && saved.step > 1) {
       dpLoadNumber = saved.bol;
       dpGoStep(saved.step);
