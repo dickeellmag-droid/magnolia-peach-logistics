@@ -1847,13 +1847,97 @@ const EMAILJS_SVC  = 'service_qcks0nt';
 const EMAILJS_TPL  = 'template_76xpuml';
 const EMAILJS_KEY  = 'fPv0uJyUx_yAf4_zl';
 
-// Dynamic drivers — stored in localStorage under 'mpl_drivers'
+// ══════════════════════════════════════════════════════════
+// CLOUD STORAGE (Supabase) — in-memory cache, synced through secure RPC
+// ══════════════════════════════════════════════════════════
+const MPL_SB_URL = 'https://eercahvkfvmcigertpxq.supabase.co';
+const MPL_SB_KEY = 'sb_publishable_wgAKIXptmAVq69FA0hEUgA_V-c8TIym';
+let mplCache = {};
+let mplRole = '', mplCode = '';
+let mplQueue = Promise.resolve();
+
+async function mplRpc(fn, args) {
+  const r = await fetch(MPL_SB_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { 'apikey': MPL_SB_KEY, 'Authorization': 'Bearer ' + MPL_SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args)
+  });
+  if (!r.ok) {
+    const t = await r.text();
+    const err = new Error(t); err.denied = /denied/.test(t); throw err;
+  }
+  const txt = await r.text();
+  return txt ? JSON.parse(txt) : null;
+}
+// returns true = ok, false = wrong code, null = connection problem
+async function mplHydrate(role, code) {
+  try {
+    const rows = await mplRpc('mpl_pull', { p_role: role, p_code: code });
+    mplCache = {};
+    (rows || []).forEach(r => { mplCache[r.key] = r.value; });
+    mplRole = role; mplCode = code;
+    return true;
+  } catch (e) {
+    if (e.denied) return false;
+    console.error('MPL storage error', e);
+    return null;
+  }
+}
+function mplQueuePush(fn, args) {
+  mplQueue = mplQueue.then(() => mplRpc(fn, args)).catch(e => {
+    console.error('MPL save failed', e);
+    alert('Could not save to the cloud. Check your connection and try again.');
+  });
+}
+function mplPut(key, value) {
+  mplCache[key] = value;
+  mplQueuePush('mpl_put', { p_role: mplRole, p_code: mplCode, p_key: key, p_value: value });
+}
+function mplDel(key) {
+  delete mplCache[key];
+  mplQueuePush('mpl_del', { p_role: mplRole, p_code: mplCode, p_key: key });
+}
+function mplList(prefix) {
+  return Object.keys(mplCache).filter(k => k.indexOf(prefix) === 0).map(k => mplCache[k])
+    .sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+}
+function mplSyncList(prefix, list) {
+  const keep = {};
+  list.forEach(o => {
+    const k = prefix + o.code; keep[k] = true;
+    if (JSON.stringify(mplCache[k]) !== JSON.stringify(o)) mplPut(k, o);
+  });
+  Object.keys(mplCache).forEach(k => { if (k.indexOf(prefix) === 0 && !keep[k] && mplRole === 'dispatch') mplDel(k); });
+}
+function mplInv(code) { return mplCache['invoices:' + code] || []; }
+
+// One-time import of data saved in this browser before cloud storage existed
+function mplMigrateLocal() {
+  try {
+    if (localStorage.getItem('mpl_migrated_v1')) return;
+    const ls = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e) { return null; } };
+    (ls('mpl_drivers') || []).forEach(d => { if (d && d.code && !mplCache['driver:' + d.code]) mplPut('driver:' + d.code, d); });
+    (ls('mpl_clients') || []).forEach(c => { if (c && c.code && !mplCache['client:' + c.code]) mplPut('client:' + c.code, c); });
+    const loads = ls('mpl_disp_loads');
+    if (loads && loads.length && !mplCache['loads']) mplPut('loads', loads);
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf('mpl_invoices_') === 0) {
+        const code = k.slice('mpl_invoices_'.length), inv = ls(k);
+        if (inv && inv.length && !mplCache['invoices:' + code]) mplPut('invoices:' + code, inv);
+      }
+    }
+    localStorage.setItem('mpl_migrated_v1', '1');
+  } catch(e) { console.error('migration', e); }
+}
+
+// Dynamic drivers — stored in the cloud (key prefix 'driver:')
 // Each entry: { code, driverName, createdAt }
 function dpGetAllDrivers() {
-  try { return JSON.parse(localStorage.getItem('mpl_drivers') || '[]'); } catch(e) { return []; }
+  return mplList('driver:');
 }
 function dpSaveAllDrivers(list) {
-  try { localStorage.setItem('mpl_drivers', JSON.stringify(list)); } catch(e) {}
+  mplSyncList('driver:', list);
 }
 function dpGetDriver(code) {
   return dpGetAllDrivers().find(d => d.code === code.toUpperCase()) || null;
@@ -1870,10 +1954,10 @@ const DRIVERS = {};
 // Dynamic clients — stored in localStorage under 'mpl_clients'
 // Each entry: { code, companyName, contactName, createdAt }
 function cpGetAllClients() {
-  try { return JSON.parse(localStorage.getItem('mpl_clients') || '[]'); } catch(e) { return []; }
+  return mplList('client:');
 }
 function cpSaveAllClients(list) {
-  try { localStorage.setItem('mpl_clients', JSON.stringify(list)); } catch(e) {}
+  mplSyncList('client:', list);
 }
 function cpGetClient(code) {
   return cpGetAllClients().find(c => c.code === code.toUpperCase()) || null;
@@ -1945,9 +2029,11 @@ function dpClearSession() {
   try { localStorage.removeItem('mpl_dp_session'); } catch(e) {}
 }
 
-function dpLogin() {
+async function dpLogin() {
   const code = document.getElementById('dp-access-code').value.trim().toUpperCase();
-  const driver = dpGetDriver(code);
+  const ok = await mplHydrate('driver', code);
+  if (ok === null) { alert('Connection problem. Please try again.'); return; }
+  const driver = ok ? dpGetDriver(code) : null;
   if (!driver) {
     document.getElementById('dp-code-err').style.display = 'block';
     return;
@@ -2414,11 +2500,13 @@ function cpShowScreen(id) {
   if (el) el.classList.add('active');
 }
 
-function cpLogin() {
+async function cpLogin() {
   const code = document.getElementById('cp-access-code').value.trim().toUpperCase();
   const errEl = document.getElementById('cp-code-err');
   if (!code) { errEl.style.display = 'block'; return; }
-  const client = cpGetClient(code);
+  const ok = await mplHydrate('client', code);
+  if (ok === null) { alert('Connection problem. Please try again.'); return; }
+  const client = ok ? cpGetClient(code) : null;
   if (!client) {
     errEl.style.display = 'block';
     return;
@@ -2495,9 +2583,9 @@ async function cpSubmitPayment() {
 
     // Mark matching invoice as "in process"
     try {
-      let published = JSON.parse(localStorage.getItem('mpl_invoices_' + cpClientCode) || '[]');
+      let published = mplInv(cpClientCode).slice();
       const match = published.find(inv => inv.invoiceNum && inv.invoiceNum.slice(-4) === invoice);
-      if (match) { match.status = 'process'; localStorage.setItem('mpl_invoices_' + cpClientCode, JSON.stringify(published)); }
+      if (match) { match.status = 'process'; mplPut('invoices:' + cpClientCode, published); }
     } catch(e) {}
 
     document.getElementById('cp-pay-loader').style.display = 'none';
@@ -2826,7 +2914,7 @@ function dispPopulateClientDropdowns() {
 
 function dispClearAllClients() {
   if (!confirm('Delete ALL client codes and their data? Cannot be undone.')) return;
-  try { localStorage.removeItem('mpl_clients'); } catch(e) {}
+  mplSyncList('client:', []);
   dispRenderClientList();
   dispPopulateClientDropdowns();
   const msg = document.getElementById('disp-clear-msg');
@@ -2891,7 +2979,7 @@ function dispDeleteDriver(code) {
 
 function dispClearAllDrivers() {
   if (!confirm('Delete ALL driver codes? Cannot be undone.')) return;
-  try { localStorage.removeItem('mpl_drivers'); } catch(e) {}
+  mplSyncList('driver:', []);
   dispRenderDriverList();
   const msg = document.getElementById('disp-clear-msg');
   msg.textContent = '✅ All driver data cleared.';
@@ -2901,15 +2989,16 @@ function dispClearAllDrivers() {
 
 // DISPATCH PORTAL
 // ══════════════════════════════════════════════════════════
-const DISPATCH_CODE = 'MPLDS12';
-
-function dispLogin() {
+async function dispLogin() {
   const code = document.getElementById('disp-access-code').value.trim();
-  if (code !== DISPATCH_CODE) {
+  const ok = await mplHydrate('dispatch', code);
+  if (ok === null) { alert('Connection problem. Please try again.'); return; }
+  if (!ok) {
     document.getElementById('disp-code-err').style.display = 'block';
     return;
   }
   document.getElementById('disp-code-err').style.display = 'none';
+  mplMigrateLocal();
   document.getElementById('nav-dispatch-li').style.display = '';
   dispShowDash();
 }
@@ -2927,7 +3016,7 @@ function dispShowScreen(id) {
 
 function dispRenderRoster() {
   // Clients roster
-  const clients = cpGetAllClients ? cpGetAllClients() : (function(){ try { return JSON.parse(localStorage.getItem('mpl_clients')||'[]'); } catch(e){ return []; } })();
+  const clients = cpGetAllClients ? cpGetAllClients() : [];
   const cEl = document.getElementById('disp-roster-clients');
   if (cEl) {
     if (!clients.length) {
@@ -2944,7 +3033,7 @@ function dispRenderRoster() {
     }
   }
   // Drivers roster
-  const drivers = dpGetAllDrivers ? dpGetAllDrivers() : (function(){ try { return JSON.parse(localStorage.getItem('mpl_drivers')||'[]'); } catch(e){ return []; } })();
+  const drivers = dpGetAllDrivers ? dpGetAllDrivers() : [];
   const dEl = document.getElementById('disp-roster-drivers');
   if (dEl) {
     if (!drivers.length) {
@@ -2973,10 +3062,10 @@ function dispShowDash() {
 
 // ── LocalStorage helpers ──
 function dispGetLoads() {
-  try { return JSON.parse(localStorage.getItem('mpl_disp_loads') || '[]'); } catch(e) { return []; }
+  return mplCache['loads'] || [];
 }
 function dispSaveLoads(loads) {
-  try { localStorage.setItem('mpl_disp_loads', JSON.stringify(loads)); } catch(e) {}
+  mplPut('loads', loads);
 }
 
 // ── Import a load from email data code ──
@@ -3033,7 +3122,7 @@ function dispGetInvoiceStatus(bol) {
   const clientCodes = cpGetAllClients().map(c => c.code);
   for (const code of clientCodes) {
     try {
-      const invoices = JSON.parse(localStorage.getItem('mpl_invoices_' + code) || '[]');
+      const invoices = mplInv(code).slice();
       const match = invoices.find(inv => inv.bol === bol);
       if (match) return match.status || 'unpaid';
     } catch(e) {}
@@ -3393,7 +3482,7 @@ function dispPublishInvoice() {
 
   // Save to published invoices store
   let published = [];
-  try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + clientCode) || '[]'); } catch(e) {}
+  try { published = mplInv(clientCode).slice(); } catch(e) {}
 
   const inv = {
     bol: load.bol,
@@ -3409,7 +3498,7 @@ function dispPublishInvoice() {
 
   const idx = published.findIndex(p => p.bol === load.bol);
   if (idx >= 0) published[idx] = inv; else published.unshift(inv);
-  try { localStorage.setItem('mpl_invoices_' + clientCode, JSON.stringify(published)); } catch(e) {}
+  try { mplPut('invoices:' + clientCode, published); } catch(e) {}
 
   const sucDiv = document.getElementById('disp-publish-success');
   const cliObj = cpGetClient(clientCode);
@@ -3427,14 +3516,14 @@ function dispMarkPaid() {
   if (!load) return;
 
   let published = [];
-  try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + clientCode) || '[]'); } catch(e) {}
+  try { published = mplInv(clientCode).slice(); } catch(e) {}
 
   const match = published.find(inv => inv.bol === load.bol);
   if (!match) { alert('No published invoice found for this load under that client. Make sure you published it first.'); return; }
 
   match.status = 'paid';
   match.paidAt = new Date().toISOString();
-  try { localStorage.setItem('mpl_invoices_' + clientCode, JSON.stringify(published)); } catch(e) {}
+  try { mplPut('invoices:' + clientCode, published); } catch(e) {}
 
   const sucDiv = document.getElementById('disp-markpaid-success');
   const cliObj2 = cpGetClient(clientCode);
@@ -3447,7 +3536,7 @@ function dispMarkPaid() {
 // ── Clear test invoices / loads ──
 function dispClearInvoices(clientCode) {
   if (!confirm('Delete ALL invoices for ' + clientCode + '? This cannot be undone.')) return;
-  try { localStorage.removeItem('mpl_invoices_' + clientCode); } catch(e) {}
+  try { mplDel('invoices:' + clientCode); } catch(e) {}
   const msg = document.getElementById('disp-clear-msg');
   msg.textContent = '✅ Invoices cleared for ' + clientCode + '.';
   msg.style.display = 'block';
@@ -3455,7 +3544,7 @@ function dispClearInvoices(clientCode) {
 }
 function dispClearLoads() {
   if (!confirm('Delete ALL imported loads? This cannot be undone.')) return;
-  try { localStorage.removeItem('mpl_disp_loads'); } catch(e) {}
+  mplDel('loads');
   const msg = document.getElementById('disp-clear-msg');
   msg.textContent = '✅ All loads cleared.';
   msg.style.display = 'block';
@@ -3498,7 +3587,7 @@ function cpLoadInvoices(clientCode) {
 // ── Render history (paid invoices) ──
 function cpRenderHistory() {
   let published = [];
-  try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + cpClientCode) || '[]'); } catch(e) {}
+  try { published = mplInv(cpClientCode).slice(); } catch(e) {}
   const container = document.getElementById('cp-history-list');
   const paid = published.filter(inv => (inv.status || 'unpaid') === 'paid');
   if (!paid.length) {
@@ -3526,7 +3615,7 @@ function cpRenderHistory() {
 
 function cpRenderInvoices() {
   let published = [];
-  try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + cpClientCode) || '[]'); } catch(e) {}
+  try { published = mplInv(cpClientCode).slice(); } catch(e) {}
   const container = document.getElementById('cp-invoice-list');
 
   // Only show unpaid + process here — paid lives in History tab
@@ -3569,7 +3658,7 @@ function cpRenderInvoices() {
 
 function cpDownloadInvoicePDF(i, clientCode) {
   let published = [];
-  try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + clientCode) || '[]'); } catch(e) {}
+  try { published = mplInv(clientCode).slice(); } catch(e) {}
   const inv = published[i];
   if (!inv) return;
 
@@ -3688,7 +3777,7 @@ function cpDownloadInvoicePDF(i, clientCode) {
 
 function cpDownloadReceiptPDF(i, clientCode) {
   let published = [];
-  try { published = JSON.parse(localStorage.getItem('mpl_invoices_' + clientCode) || '[]'); } catch(e) {}
+  try { published = mplInv(clientCode).slice(); } catch(e) {}
   const inv = published[i];
   if (!inv) return;
   const client = cpGetClient(clientCode);
