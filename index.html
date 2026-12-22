@@ -1364,6 +1364,23 @@ footer::after {
 .cp-success { background: #ffffff; border: 1.5px solid var(--rose); border-radius: 10px; padding: 1.5rem; text-align: center; display: none; }
 .cp-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--rose); margin-bottom: 0.5rem; }
 .cp-error { background: #fff0f0; border: 1.5px solid #c62828; color: #c62828; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.85rem; margin-top: 0.75rem; display: none; }
+.cp-total { background: #fff; border: 1.5px solid var(--rose); border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.cp-total b { font-size: 1.6rem; color: var(--rose); }
+.cp-total span { font-size: 0.8rem; color: #555; }
+.cp-how { border-top-width: 1.5px; border-top-color: var(--border); }
+.cp-how summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--rose); }
+.cp-how p { font-size: 0.85rem; color: #555; margin: 0.8rem 0; }
+.cp-item { border: 1.5px solid var(--border); border-left: 4px solid var(--rose); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 0.75rem; }
+.cp-item-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.cp-num { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--rose); }
+.cp-meta { font-size: 0.8rem; color: #555; margin-top: 4px; line-height: 1.6; }
+.cp-pill { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; }
+.cp-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.cp-actions .btn { font-size: 0.82rem; padding: 0.5rem 1.1rem; }
+.cp-pay { border-top: 1px solid var(--border); margin-top: 0.9rem; padding-top: 0.9rem; font-size: 0.85rem; color: #333; }
+.cp-pay-row { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; margin: 0.6rem 0 0.2rem; }
+.cp-pay-row input[type=date] { font: inherit; padding: 0.4rem 0.6rem; border: 1.5px solid var(--border); border-radius: 8px; }
+.cp-empty { color: #666; font-size: 0.85rem; text-align: center; padding: 1rem 0; }
 .cp-loader { text-align: center; padding: 0.75rem; display: none; color: var(--rose); font-size: 0.85rem; }
 </style>
 
@@ -1419,21 +1436,32 @@ footer::after {
 
     <!-- TOP TABS -->
     <div style="display:flex;gap:0;margin-bottom:1.5rem;border-bottom:2px solid var(--border);">
-      <button id="cp-dash-btn-invoices" onclick="cpSwitchDashTab('invoices')" style="padding:0.6rem 1.4rem;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:none;background:none;color:var(--rose);cursor:pointer;border-bottom:2px solid var(--rose);margin-bottom:-2px;">Invoices</button>
-      <button id="cp-dash-btn-history"  onclick="cpSwitchDashTab('history')"  style="padding:0.6rem 1.4rem;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:none;background:none;color:#A0AECF;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;">History</button>
+      <button id="cp-dash-btn-invoices" onclick="cpSwitchDashTab('invoices')" style="padding:0.6rem 1.1rem;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;color:var(--rose);cursor:pointer;border-bottom:2px solid var(--rose);margin-bottom:-2px;">Invoices</button>
+      <button id="cp-dash-btn-loads"  onclick="cpSwitchDashTab('loads')"  style="padding:0.6rem 1.1rem;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;color:#A0AECF;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;">My Loads</button>
+      <button id="cp-dash-btn-history"  onclick="cpSwitchDashTab('history')"  style="padding:0.6rem 1.1rem;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:none;background:none;color:#A0AECF;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;">History</button>
     </div>
 
-    <!-- TAB: INVOICES (unpaid + in process) -->
+    <!-- TAB: INVOICES (waiting for payment) -->
     <div id="cp-dash-invoices">
+      <div id="cp-total"></div>
       <div class="cp-card">
-        <div class="cp-card-title">📄 Active Invoices</div>
-        <div style="display:flex;gap:0;margin-bottom:1rem;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;">
-          <button id="cp-tab-unpaid"  onclick="cpShowTab('unpaid')"  style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;cursor:pointer;background:#fff3f3;color:#c62828;letter-spacing:0.03em;">UNPAID</button>
-          <button id="cp-tab-process" onclick="cpShowTab('process')" style="flex:1;padding:0.55rem 0.5rem;font-size:0.78rem;font-weight:700;border:none;border-left:1.5px solid var(--border);cursor:pointer;background:#fffbea;color:#b45309;letter-spacing:0.03em;">IN PROCESS</button>
-        </div>
-        <div id="cp-invoice-list">
-          <p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No active invoices. Contact dispatch for details.</p>
-        </div>
+        <div class="cp-card-title">📄 Invoices</div>
+        <div id="cp-invoice-list"></div>
+      </div>
+      <details class="cp-card cp-how">
+        <summary>How to pay (ACH or Zelle)</summary>
+        <p><strong>ACH / Direct deposit.</strong> Dispatch gives you the bank details directly. Transfers take 1–2 business days.</p>
+        <p><strong>Zelle.</strong> Open your bank app, go to Zelle, and send to the email provided by dispatch.</p>
+        <p>Put your invoice number in the memo, then tap <strong>I paid this</strong> on the invoice.</p>
+        <a href="mailto:loaded@magnoliapeachlogistics.com?subject=Payment%20Info%20Request" class="btn btn-rose" style="font-size:0.82rem;padding:0.5rem 1.2rem;">Ask for payment details</a>
+      </details>
+    </div>
+
+    <!-- TAB: MY LOADS -->
+    <div id="cp-dash-loads" style="display:none;">
+      <div class="cp-card">
+        <div class="cp-card-title">🚛 My Loads</div>
+        <div id="cp-load-list"></div>
       </div>
     </div>
 
@@ -1445,36 +1473,6 @@ footer::after {
           <p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No paid invoices yet.</p>
         </div>
       </div>
-    </div>
-
-    <!-- PAYMENT -->
-    <div class="cp-card">
-      <div class="cp-card-title">💳 Make a Payment</div>
-      <p style="font-size:0.85rem;color:#555;margin-bottom:1rem;">To receive payment instructions, please contact MPL dispatch directly. Once confirmed, use this form to submit your payment notification.</p>
-      <div class="cp-zelle-box">
-        <div class="cp-zelle-title">🏦 Option 1 — ACH / Direct Deposit</div>
-        <div class="cp-zelle-note">Banking details are provided directly by dispatch. Please reference your invoice in the memo when sending payment. ACH transfers process within 1–2 business days.</div>
-        <div style="margin-top:0.75rem;"><a href="mailto:loaded@magnoliapeachlogistics.com?subject=ACH%20Payment%20Info%20Request" style="display:inline-block;background:var(--rose);color:#fff;padding:0.5rem 1.2rem;border-radius:20px;font-size:0.82rem;font-weight:600;text-decoration:none;">Contact Dispatch ↗</a></div>
-      </div>
-      <div class="cp-zelle-box" style="margin-top:0.75rem;">
-        <div class="cp-zelle-title">📲 Option 2 — Zelle</div>
-        <div class="cp-zelle-note">Zelle is available through most major bank apps. Open your bank app, go to Zelle, and send to the email provided by dispatch. Include your invoice in the memo. Instant, no fees.</div>
-        <div style="margin-top:0.75rem;font-size:0.82rem;color:#666;">Don't have Zelle yet? Find it inside your bank's app — no separate download needed for most banks.</div>
-      </div>
-      <div class="cp-field"><label>Last 4 of Load / Invoice Number *</label><input type="text" id="cp-invoice-num" placeholder="e.g. 1234" maxlength="4" pattern="[0-9]{4}" inputmode="numeric"></div>
-      <div class="cp-field"><label>Payment Amount *</label><input type="text" id="cp-amount" placeholder="e.g. $1,250.00"></div>
-      <div class="cp-field"><label>Your Name / Company *</label><input type="text" id="cp-payer-name" placeholder="Your name or company"></div>
-      <div class="cp-field"><label>Payment Date</label><input type="date" id="cp-pay-date"></div>
-      <div class="cp-field"><label>Notes (optional)</label><textarea id="cp-pay-notes" rows="2" placeholder="Any additional info…" style="resize:vertical;"></textarea></div>
-      <div id="cp-pay-loader" class="cp-loader">⏳ Sending confirmation…</div>
-      <div id="cp-pay-error" class="cp-error"></div>
-      <div id="cp-pay-success" class="cp-success">
-        <div style="font-size:2rem;margin-bottom:0.5rem;">✅</div>
-        <h3>Confirmation Sent</h3>
-        <p style="color:#555;font-size:0.85rem;">We've received your payment notification and will confirm receipt shortly.</p>
-        <button class="btn btn-rose" style="margin-top:1rem;" onclick="cpResetPayment()">Submit Another</button>
-      </div>
-      <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;" id="cp-pay-btn" onclick="cpSubmitPayment()">Submit Payment Confirmation</button>
     </div>
 
     <div class="cp-card" style="text-align:center;border-top-color:var(--border);">
@@ -1662,6 +1660,14 @@ footer::after {
     </div>
 
     <div class="disp-card">
+      <div class="disp-card-title">👤 Client</div>
+      <div class="disp-field" style="margin-bottom:0;">
+        <label for="disp-load-client">Who is this load for? They can follow it in their portal.</label>
+        <select id="disp-load-client" onchange="dispSetClient(this.value)"></select>
+      </div>
+    </div>
+
+    <div class="disp-card">
       <div class="disp-card-title">📄 Generate PDF</div>
       <p style="font-size:0.83rem;color:#555;margin-bottom:1rem;">Generate the BOL and Invoice PDF for this load. You can download it directly to your iPad.</p>
 
@@ -1694,13 +1700,6 @@ footer::after {
       <!-- Publish to client portal -->
       <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #eee;">
         <div class="disp-card-title" style="font-size:1rem;margin-bottom:0.5rem;">📤 Publish to Client Portal</div>
-        <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Make this invoice visible to the client in their portal.</p>
-        <div class="disp-field">
-          <label>Client</label>
-          <select id="disp-publish-client">
-            <option value="">— Select client —</option>
-          </select>
-        </div>
         <button class="btn" style="background:var(--rose);color:#fff;width:100%;border-radius:30px;" onclick="dispPublishInvoice()">Publish Invoice to Client</button>
         <div id="disp-publish-success" class="disp-success" style="margin-top:0.5rem;"></div>
       </div>
@@ -1708,13 +1707,7 @@ footer::after {
       <!-- Mark as Paid -->
       <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #eee;">
         <div class="disp-card-title" style="font-size:1rem;margin-bottom:0.5rem;">✅ Mark Invoice as Paid</div>
-        <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Once you've received and confirmed the payment, mark it here. The invoice will move to the client's Paid tab.</p>
-        <div class="disp-field">
-          <label>Client</label>
-          <select id="disp-markpaid-client">
-            <option value="">— Select client —</option>
-          </select>
-        </div>
+        <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Once you've received and confirmed the payment, mark it here. The invoice will move to the client's History tab.</p>
         <button class="btn" style="background:#00702D;color:#fff;width:100%;border-radius:30px;" onclick="dispMarkPaid()">Mark as Paid</button>
         <div id="disp-markpaid-success" class="disp-success" style="margin-top:0.5rem;"></div>
       </div>
@@ -2567,12 +2560,15 @@ function cpCompleteSetup() {
 
 function cpEnterDash() {
   document.getElementById('cp-client-name').textContent = cpClientName;
-  document.getElementById('cp-pay-date').value = new Date().toISOString().split('T')[0];
-  cpLoadInvoices(cpClientCode);
+  cpLoads = null;
+  cpFetchLoads();
+  cpSwitchDashTab('invoices');
+  cpRenderInvoices();
   cpShowScreen('cp-screen-dash');
 }
 
 function cpLogout() {
+  mplRole = ''; mplCode = ''; mplCache = {}; mplSent = {}; cpLoads = null;
   cpClientName = '';
   cpClientCode = '';
   cpShowScreen('cp-screen-gate');
@@ -2580,64 +2576,149 @@ function cpLogout() {
   document.getElementById('cp-code-err').style.display = 'none';
 }
 
-async function cpSubmitPayment() {
-  const invoice = document.getElementById('cp-invoice-num').value.trim();
-  const amount  = document.getElementById('cp-amount').value.trim();
-  const payer   = document.getElementById('cp-payer-name').value.trim();
-  if (!invoice || !amount || !payer) { alert('Please fill in Invoice #, Amount, and your Name.'); return; }
+function mplMoney(v) {
+  const n = parseFloat(String(v || '').replace(/[^0-9.]/g, ''));
+  return isNaN(n) ? 0 : n;
+}
+function mplUSD(v) { return '$' + mplMoney(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function mplDay(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+// 'YYYY-MM-DD' as a local day (no time zone shift)
+function mplDate(iso) { return iso && /^\d{4}-\d{2}-\d{2}/.test(iso) ? mplDay(new Date(iso.slice(0, 10) + 'T12:00:00')) : ''; }
+function mplToday() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+// Due date from the terms: Net 30 = 30 days after the invoice date. null for Due on Receipt.
+function mplDue(inv) {
+  const m = /Net (\d+)/.exec(inv.terms || '');
+  if (!m || !inv.publishedAt) return null;
+  const d = new Date(inv.publishedAt); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + Number(m[1]));
+  return d;
+}
+function mplOverdue(inv) {
+  const due = mplDue(inv), t = new Date(); t.setHours(0, 0, 0, 0);
+  return (inv.status || 'unpaid') === 'unpaid' && !!due && t > due;
+}
 
-  const btn = document.getElementById('cp-pay-btn');
-  btn.disabled = true;
-  document.getElementById('cp-pay-loader').style.display = 'block';
-  document.getElementById('cp-pay-error').style.display = 'none';
-
+function cpOpenPay(bol) {
+  const el = document.getElementById('cp-pay-' + bol);
+  el.hidden = !el.hidden;
+}
+async function cpReportPaid(bol) {
+  const box = document.getElementById('cp-pay-' + bol);
+  const inv = mplInv(cpClientCode).find(x => x.bol === bol);
+  const method = (box.querySelector('input[type=radio]:checked') || {}).value;
+  const date = box.querySelector('input[type=date]').value || mplToday();
+  const msg = box.querySelector('.cp-error');
+  msg.style.display = 'none';
+  if (!method) { msg.textContent = 'Please choose ACH or Zelle.'; msg.style.display = 'block'; return; }
+  const btn = box.querySelector('button');
+  btn.disabled = true; btn.textContent = 'Sending…';
   try {
-    emailjs.init(EMAILJS_KEY);
-    const payDate = document.getElementById('cp-pay-date').value || '—';
-    const payNotes = document.getElementById('cp-pay-notes').value || 'None';
+    await mplRpc('mpl_client_paid', { p_code: cpClientCode, p_bol: bol, p_method: method, p_date: date });
+  } catch(e) {
+    console.error('Payment not reported', e);
+    msg.textContent = 'This could not be sent. Please try again, or email loaded@magnoliapeachlogistics.com.';
+    msg.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Confirm payment';
+    return;
+  }
+  inv.status = 'process'; inv.payment = { method: method, date: date };
+  cpRenderInvoices();
+  try {
     await emailjs.send(EMAILJS_SVC, EMAILJS_TPL, {
-      bol_number: 'Payment - ' + cpClientName + ' - $' + amount,
-      driver_name: payer,
-      driver_cdl: '',
-      driver_phone: '',
-      client_name: '',
-      photo_summary: 'Client: ' + cpClientName + '\nPayer: ' + payer + '\nAmount: $' + amount + '\nPayment Date: ' + payDate + '\nInvoice (last 4): ' + invoice + '\nNotes: ' + payNotes,
+      bol_number: 'Payment - ' + cpClientName + ' - ' + mplUSD(inv.amount),
+      driver_name: '', driver_cdl: '', driver_phone: '', client_name: '',
+      photo_summary: 'Client: ' + cpClientName + '\nInvoice: ' + inv.invoiceNum + '\nAmount: ' + mplUSD(inv.amount) + '\nPaid by: ' + method + '\nPayment Date: ' + mplDate(date) + '\n\nCheck your bank, then mark this invoice as paid in the Dispatch Portal.',
       submission_time: new Date().toLocaleString('en-US'),
-      name: 'MPL — Payment Notification',
+      name: 'MPL - Payment Notification',
       email: 'noreply@magnoliapeachlogistics.com',
       signature_image: '',
     });
-
-    // Mark matching invoice as "in process"
-    try {
-      let published = mplInv(cpClientCode).slice();
-      const match = published.find(inv => inv.invoiceNum && inv.invoiceNum.slice(-4) === invoice);
-      if (match) { match.status = 'process'; mplPut('invoices:' + cpClientCode, published); }
-    } catch(e) {}
-
-    document.getElementById('cp-pay-loader').style.display = 'none';
-    document.getElementById('cp-pay-btn').style.display = 'none';
-    document.getElementById('cp-pay-success').style.display = 'block';
-    cpRenderInvoices();
-
-  } catch(err) {
-    document.getElementById('cp-pay-loader').style.display = 'none';
-    const errDiv = document.getElementById('cp-pay-error');
-    errDiv.textContent = '⚠ Error sending: ' + (err && err.text ? err.text : err && err.message ? err.message : JSON.stringify(err));
-    errDiv.style.display = 'block';
-    btn.disabled = false;
-  }
+  } catch(e) { console.error('Payment email not sent (dispatch still shows it)', e); }
 }
 
-function cpResetPayment() {
-  document.getElementById('cp-invoice-num').value = '';
-  document.getElementById('cp-amount').value = '';
-  document.getElementById('cp-payer-name').value = '';
-  document.getElementById('cp-pay-notes').value = '';
-  document.getElementById('cp-pay-date').value = new Date().toISOString().split('T')[0];
-  document.getElementById('cp-pay-success').style.display = 'none';
-  document.getElementById('cp-pay-btn').style.display = 'block';
-  document.getElementById('cp-pay-btn').disabled = false;
+// ── My Loads ──
+let cpLoads = null;
+async function cpFetchLoads() {
+  try { cpLoads = mplClean(await mplRpc('mpl_client_loads', { p_code: cpClientCode })); }
+  catch(e) { console.error('Loads', e); cpLoads = 'error'; }
+  cpRenderLoads();
+}
+function cpLoadStatus(l) {
+  if (!l.delivery) return ['Picked up', '#7a5c00', '#fff6cc'];
+  if (l.delivery.status === 'Refused') return ['Refused', '#c62828', '#fdecec'];
+  return ['Delivered', '#00702D', '#e3f5ea'];
+}
+const CP_CONDITION = { Clean: 'No issues', Short: 'Missing pieces', Damaged: 'Damage noted', Refused: 'Refused by receiver' };
+function cpRenderLoads() {
+  const box = document.getElementById('cp-load-list');
+  if (cpLoads === null) { box.innerHTML = '<p class="cp-empty">Loading…</p>'; return; }
+  if (cpLoads === 'error') { box.innerHTML = '<p class="cp-empty">Your loads could not be loaded. Please try again.</p>'; return; }
+  if (!cpLoads.length) { box.innerHTML = '<p class="cp-empty">No loads yet. They appear here once your freight is picked up.</p>'; return; }
+  box.innerHTML = cpLoads.map(l => {
+    const [label, color, bg] = cpLoadStatus(l), p = l.pickup || {}, d = l.delivery;
+    return `<div class="cp-item">
+      <div class="cp-item-top"><span class="cp-num">${l.bol}</span><span class="cp-pill" style="color:${color};background:${bg};">${label}</span></div>
+      <div class="cp-meta">${p.city || '-'} → ${d ? d.city : 'on the way'}<br>
+        Picked up ${mplDate(p.date) || '-'}${d ? `<br>${d.status === 'Refused' ? 'Arrived' : 'Delivered'} ${mplDate(d.date) || '-'}${d.receiver ? ' · Received by ' + d.receiver : ''}` : ''}
+        ${d && d.status && d.status !== 'Clean' ? `<br>Condition: ${CP_CONDITION[d.status] || d.status}` : ''}</div>
+      ${d ? `<div class="cp-actions"><button class="btn btn-rose" onclick="cpDownloadPOD('${l.bol}', this)">⬇ Proof of delivery</button></div>` : ''}
+    </div>`;
+  }).join('');
+}
+async function cpDownloadPOD(bol, btn) {
+  const l = cpLoads.find(x => x.bol === bol), d = l.delivery, p = l.pickup || {};
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Preparing…';
+  let photos = null;
+  try { photos = await mplRpc('mpl_client_pod', { p_code: cpClientCode, p_bol: bol }) || []; } catch(e) { console.error('POD', e); }
+  btn.disabled = false; btn.textContent = label;
+  if (!photos) { alert('Connection problem. Please try again.'); return; }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'mm', format: 'letter' });
+  const W = 215.9, H = 279.4, mg = 18;
+  function frame() {
+    doc.setFillColor(253,208,13); doc.rect(0, 0, W, 4, 'F'); doc.rect(0, 34, W, 3, 'F');
+    doc.setFillColor(0,112,45); doc.rect(0, 4, W, 30, 'F'); doc.rect(0, H - 12, W, 12, 'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(16); doc.setFont('helvetica','bold');
+    doc.text('MAGNOLIA PEACH LOGISTICS', mg, 15);
+    doc.setFontSize(13); doc.text('PROOF OF DELIVERY', mg, 29);
+    doc.setTextColor(253,208,13); doc.setFontSize(7); doc.setFont('helvetica','normal');
+    doc.text('Motor Carrier  |  USDOT# 8904308  |  Atlanta, Georgia  |  loaded@magnoliapeachlogistics.com', mg, 21);
+    doc.setFontSize(7.5); doc.setFont('helvetica','bold');
+    doc.text('MAGNOLIA PEACH LOGISTICS LLC', mg, H - 5);
+    doc.setTextColor(255,255,255); doc.setFont('helvetica','normal');
+    doc.text(bol, W - mg, H - 5, { align: 'right' });
+  }
+  function bar(y, t) {
+    doc.setFillColor(0,112,45); doc.rect(mg, y, W - mg * 2, 8, 'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(8); doc.setFont('helvetica','bold');
+    doc.text(t, mg + 3, y + 5.5);
+    return y + 8;
+  }
+  function rows(y, list) {
+    list.forEach(([k, v], i) => {
+      if (i % 2) { doc.setFillColor(242,250,245); doc.rect(mg, y, W - mg * 2, 9, 'F'); }
+      doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(90,90,90); doc.text(k, mg + 3, y + 6);
+      doc.setFont('helvetica','bold'); doc.setTextColor(30,30,30); doc.text(String(v || '-').slice(0, 60), mg + 55, y + 6);
+      y += 9;
+    });
+    return y + 7;
+  }
+  frame();
+  let y = rows(bar(45, 'LOAD'), [['Load number', bol], ['Client', cpClientName]]);
+  y = rows(bar(y, 'PICKUP'), [['Shipper', p.shipper], ['City', p.city], ['Date', [mplDate(p.date), p.time].filter(Boolean).join('  ')]]);
+  y = rows(bar(y, 'DELIVERY'), [['Consignee', d.consignee], ['City', d.city], ['Date', [mplDate(d.date), d.time].filter(Boolean).join('  ')],
+    ['Pieces', d.pieces], ['Received by', d.receiver], ['Condition', CP_CONDITION[d.status] || d.status]]);
+  const cw = (W - mg * 2 - 6) / 2, ch = 62;
+  photos.forEach((data, n) => {
+    const slot = n % 6;
+    if (!slot) { doc.addPage(); frame(); bar(45, 'DELIVERY PHOTOS (' + photos.length + ')'); }
+    const x = mg + (slot % 2) * (cw + 6), py = 57 + Math.floor(slot / 2) * (ch + 5);
+    const im = doc.getImageProperties(data), k = Math.min(cw / im.width, ch / im.height);
+    doc.addImage(data, 'JPEG', x + (cw - im.width * k) / 2, py + (ch - im.height * k) / 2, im.width * k, im.height * k);
+    doc.setDrawColor(0,112,45); doc.setLineWidth(0.3); doc.rect(x, py, cw, ch);
+  });
+  doc.save('POD-' + bol + '.pdf');
 }
 // ── FORM REVEAL TOGGLE ──────────────────────────────────────────────────────
 function toggleForm(wrapperId, btn) {
@@ -2947,10 +3028,22 @@ function dispPopulateClientDropdowns() {
       `<option value="${c.code}">${c.companyName || 'Pending setup'} (${c.code})</option>`
     ).join('');
   };
-  const pub = document.getElementById('disp-publish-client');
-  const paid = document.getElementById('disp-markpaid-client');
-  if (pub) pub.innerHTML = makeOptions();
-  if (paid) paid.innerHTML = makeOptions();
+  document.getElementById('disp-load-client').innerHTML = makeOptions();
+}
+// Which client a load belongs to: chosen by dispatch, or found from an invoice already published
+function dispLoadClient(load) {
+  if (load.clientCode) return load.clientCode;
+  const c = cpGetAllClients().find(x => mplInv(x.code).some(i => i.bol === load.bol));
+  return c ? c.code : '';
+}
+function dispSetClient(code) {
+  const loads = dispGetLoads();
+  const load = loads.find(l => l.bol === dispCurrentBol);
+  if (!load) return;
+  load.clientCode = code;
+  dispSaveLoads(loads);
+  const c = code && cpGetClient(code);
+  if (c && c.companyName) document.getElementById('disp-invoice-client').value = c.companyName;
 }
 
 function dispClearAllClients() {
@@ -3139,8 +3232,9 @@ function dispRefreshLoads() {
   mplQueue = mplQueue.then(async () => {
     const rows = mplClean(await mplRpc('mpl_pull', { p_role: 'dispatch', p_code: mplCode }));
     if (mplRole !== 'dispatch') return;
-    Object.keys(mplCache).forEach(k => { if (k.indexOf('load:') === 0) { delete mplCache[k]; delete mplSent[k]; } });
-    rows.forEach(x => { if (x.key.indexOf('load:') === 0) { mplCache[x.key] = x.value; mplSent[x.key] = JSON.stringify(x.value); } });
+    const live = k => k.indexOf('load:') === 0 || k.indexOf('invoices:') === 0;
+    Object.keys(mplCache).forEach(k => { if (live(k)) { delete mplCache[k]; delete mplSent[k]; } });
+    rows.forEach(x => { if (live(x.key)) { mplCache[x.key] = x.value; mplSent[x.key] = JSON.stringify(x.value); } });
     dispRenderLoadList();
   }).catch(e => console.error('Refresh failed', e));
 }
@@ -3267,13 +3361,23 @@ function dispOpenLoad(i) {
 
   // Pre-fill invoice fields
   document.getElementById('disp-invoice-amount').value = load.invoiceAmount || '';
-  document.getElementById('disp-invoice-client').value = load.invoiceClient || '';
+  dispPopulateClientDropdowns();
+  const loadClient = dispLoadClient(load), clientObj = loadClient && cpGetClient(loadClient);
+  document.getElementById('disp-load-client').value = clientObj ? loadClient : '';
+  document.getElementById('disp-invoice-client').value = load.invoiceClient || (clientObj && clientObj.companyName) || '';
   document.getElementById('disp-invoice-terms').value = load.invoiceTerms || 'Net 30';
   document.getElementById('disp-invoice-notes').value = '';
   ['disp-publish-success', 'disp-markpaid-success'].forEach(id => { document.getElementById(id).style.display = 'none'; });
 
   // Build detail content
   let html = '';
+
+  const curInv = clientObj && mplInv(loadClient).find(x => x.bol === load.bol);
+  if (curInv && curInv.status === 'process') {
+    const pay = curInv.payment || {};
+    html += `<div style="background:#fff6cc;border:1.5px solid #FDD00D;border-radius:8px;padding:0.8rem 1rem;margin-bottom:1rem;font-size:0.88rem;">
+      <strong>The client says they paid ${mplUSD(curInv.amount)}</strong>${pay.method ? ' by ' + pay.method : ''}${pay.date ? ' on ' + mplDate(pay.date) : ''}. Check your bank, then mark it as paid below.</div>`;
+  }
 
   // Driver info
   html += `<div class="disp-detail-section">
@@ -3564,7 +3668,7 @@ async function dispGeneratePDF() {
   doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(80,80,80);
   doc.text('AMOUNT DUE', mg2 + 4, y2 + 10);
   doc.setFontSize(16); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
-  const amtStr2 = amount ? '$' + parseFloat(amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '$0.00';
+  const amtStr2 = amount ? mplUSD(amount) : '$0.00';
   doc.text(amtStr2, W - mg2 - 4, y2 + 10, { align: 'right' });
   y2 += 24;
 
@@ -3597,12 +3701,17 @@ function dispPublishInvoice() {
   const load = loads.find(l => l.bol === dispCurrentBol);
   if (!load) return;
 
-  const clientCode = document.getElementById('disp-publish-client').value;
-  if (!clientCode) { alert('Please select a client.'); return; }
+  const clientCode = document.getElementById('disp-load-client').value;
+  if (!clientCode) { alert('Please choose the client for this load first.'); return; }
 
   const amount = document.getElementById('disp-invoice-amount').value.trim();
   const clientName = document.getElementById('disp-invoice-client').value.trim();
   const terms = document.getElementById('disp-invoice-terms').value;
+
+  if (!mplMoney(amount)) { alert('Please enter the invoice amount.'); return; }
+
+  load.clientCode = clientCode; load.invoiceAmount = amount; load.invoiceClient = clientName; load.invoiceTerms = terms;
+  dispSaveLoads(loads);
 
   // Save to published invoices store
   let published = [];
@@ -3621,7 +3730,12 @@ function dispPublishInvoice() {
   };
 
   const idx = published.findIndex(p => p.bol === load.bol);
-  if (idx >= 0) published[idx] = inv; else published.unshift(inv);
+  if (idx >= 0) {
+    // Publishing again is a correction: keep the invoice date and any payment already recorded
+    const old = published[idx];
+    ['publishedAt', 'status', 'paidAt', 'payment'].forEach(k => { if (old[k]) inv[k] = old[k]; });
+    published[idx] = inv;
+  } else published.unshift(inv);
   try { mplPut('invoices:' + clientCode, published); } catch(e) {}
 
   const sucDiv = document.getElementById('disp-publish-success');
@@ -3632,8 +3746,8 @@ function dispPublishInvoice() {
 
 // ── Mark invoice as Paid (from dispatch) ──
 function dispMarkPaid() {
-  const clientCode = document.getElementById('disp-markpaid-client').value;
-  if (!clientCode) { alert('Please select a client.'); return; }
+  const clientCode = document.getElementById('disp-load-client').value;
+  if (!clientCode) { alert('Please choose the client for this load first.'); return; }
 
   const loads = dispGetLoads();
   const load = loads.find(l => l.bol === dispCurrentBol);
@@ -3679,34 +3793,15 @@ function dispClearLoads() {
 
 // ── Client portal dash tabs ──
 function cpSwitchDashTab(tab) {
-  document.getElementById('cp-dash-invoices').style.display = tab === 'invoices' ? 'block' : 'none';
-  document.getElementById('cp-dash-history').style.display  = tab === 'history'  ? 'block' : 'none';
-  const base = 'padding:0.6rem 1.4rem;font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:none;background:none;cursor:pointer;margin-bottom:-2px;';
-  document.getElementById('cp-dash-btn-invoices').style.cssText = base + (tab==='invoices' ? 'color:#00702D;border-bottom:2px solid #00702D;' : 'color:#A0AECF;border-bottom:2px solid transparent;');
-  document.getElementById('cp-dash-btn-history').style.cssText  = base + (tab==='history'  ? 'color:#00702D;border-bottom:2px solid #00702D;' : 'color:#A0AECF;border-bottom:2px solid transparent;');
-  if (tab === 'history') cpRenderHistory();
-}
-
-// ── Invoice tabs (within Invoices tab) ──
-let cpActiveTab = 'unpaid';
-function cpShowTab(tab) {
-  cpActiveTab = tab;
-  const tabs = {unpaid:'cp-tab-unpaid', process:'cp-tab-process'};
-  const colors = {unpaid:'#c62828', process:'#b45309'};
-  Object.keys(tabs).forEach(t => {
-    const btn = document.getElementById(tabs[t]);
-    if (!btn) return;
-    if (t === tab) { btn.style.boxShadow = 'inset 0 -3px 0 ' + colors[t]; btn.style.fontWeight = '800'; }
-    else { btn.style.boxShadow = 'none'; btn.style.fontWeight = '700'; }
+  ['invoices', 'loads', 'history'].forEach(t => {
+    const on = t === tab;
+    document.getElementById('cp-dash-' + t).style.display = on ? 'block' : 'none';
+    const b = document.getElementById('cp-dash-btn-' + t);
+    b.style.color = on ? '#00702D' : '#5b6b8c';
+    b.style.borderBottomColor = on ? '#00702D' : 'transparent';
   });
-  cpRenderInvoices();
-}
-
-// ── Load invoice list in client portal ──
-function cpLoadInvoices(clientCode) {
-  cpActiveTab = 'unpaid';
-  cpSwitchDashTab('invoices');
-  cpShowTab('unpaid');
+  if (tab === 'history') cpRenderHistory();
+  if (tab === 'loads') { cpRenderLoads(); if (cpLoads !== null) cpFetchLoads(); }
 }
 
 // ── Render history (paid invoices) ──
@@ -3729,7 +3824,7 @@ function cpRenderHistory() {
             <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#00702D;">${inv.invoiceNum}</span>
             <span style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;color:#00702D;background:#D1FAE5;padding:2px 7px;border-radius:20px;">PAID</span>
           </div>
-          <div style="font-size:0.78rem;color:#666;margin-top:3px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '-'}</div>
+          <div style="font-size:0.78rem;color:#666;margin-top:3px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? mplUSD(inv.amount) : '-'}</div>
           <div style="font-size:0.75rem;color:#aaa;">Paid ${paidDate}</div>
         </div>
         <button class="btn btn-rose" style="font-size:0.8rem;padding:0.4rem 1rem;background:#00702D;border-color:#00702D;" onclick="cpDownloadReceiptPDF(${realIdx}, '${cpClientCode}')">⬇ Receipt</button>
@@ -3739,44 +3834,51 @@ function cpRenderHistory() {
 }
 
 function cpRenderInvoices() {
-  let published = [];
-  try { published = mplInv(cpClientCode).slice(); } catch(e) {}
-  const container = document.getElementById('cp-invoice-list');
+  const all = mplInv(cpClientCode);
+  // Waiting for payment first, then payments being checked. Paid ones live in History.
+  const open = all.filter(x => (x.status || 'unpaid') === 'unpaid')
+    .sort((a, b) => (mplDue(a) || 0) - (mplDue(b) || 0));
+  const checking = all.filter(x => x.status === 'process');
+  const sum = list => list.reduce((t, x) => t + mplMoney(x.amount), 0);
+  const late = open.filter(mplOverdue).length;
 
-  // Only show unpaid + process here — paid lives in History tab
-  const active = published.filter(inv => (inv.status || 'unpaid') !== 'paid');
-  const filtered = active.filter(inv => (inv.status || 'unpaid') === cpActiveTab);
+  document.getElementById('cp-total').innerHTML = open.length || checking.length ? `<div class="cp-total">
+      <div><span>Total due</span><br><b>${mplUSD(sum(open))}</b></div>
+      <span style="text-align:right;">${late ? `<strong style="color:#c62828;">${late} overdue</strong><br>` : ''}${checking.length ? mplUSD(sum(checking)) + ' payment being confirmed' : ''}</span>
+    </div>` : '';
 
-  if (!active.length) {
-    container.innerHTML = '<p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No active invoices. Contact dispatch for details.</p>';
+  const box = document.getElementById('cp-invoice-list');
+  if (!open.length && !checking.length) {
+    box.innerHTML = '<p class="cp-empty">Nothing to pay right now.</p>';
     return;
   }
-  if (!filtered.length) {
-    const labels = {unpaid:'unpaid invoices', process:'invoices in process'};
-    container.innerHTML = `<p style="color:#aaa;font-size:0.85rem;text-align:center;padding:1.2rem 0;">No ${labels[cpActiveTab] || 'invoices'} at this time.</p>`;
-    return;
-  }
-
-  const statusColors = {unpaid:'#c62828', process:'#b45309', paid:'#00702D'};
-  const statusLabels = {unpaid:'UNPAID', process:'IN PROCESS', paid:'PAID'};
-
-  container.innerHTML = filtered.map((inv, i) => {
-    const realIdx = published.indexOf(inv);
-    const st = inv.status || 'unpaid';
-    const borderColor = statusColors[st];
-    return `
-    <div style="border:1.5px solid var(--border);border-left:4px solid ${borderColor};border-radius:8px;padding:1rem 1.2rem;margin-bottom:0.75rem;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.5rem;">
-            <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--rose);">${inv.invoiceNum}</span>
-            <span style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;color:${borderColor};background:${borderColor}18;padding:2px 7px;border-radius:20px;">${statusLabels[st]}</span>
-          </div>
-          <div style="font-size:0.78rem;color:#666;margin-top:3px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? '$'+parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '-'} &nbsp;·&nbsp; ${inv.terms||''}</div>
-          <div style="font-size:0.78rem;color:#888;">${inv.pickup ? inv.pickup.city : '-'} - ${inv.delivery ? inv.delivery.city : '-'}</div>
-        </div>
-        <button class="btn btn-rose" style="font-size:0.8rem;padding:0.4rem 1rem;" onclick="cpDownloadInvoicePDF(${realIdx}, '${cpClientCode}')">⬇ Download PDF</button>
+  box.innerHTML = open.concat(checking).map(inv => {
+    const i = all.indexOf(inv), due = mplDue(inv), isLate = mplOverdue(inv), chk = inv.status === 'process';
+    const [label, color, bg] = chk ? ['Confirming', '#7a5c00', '#fff6cc'] : isLate ? ['Overdue', '#c62828', '#fdecec'] : ['To pay', '#00702D', '#e3f5ea'];
+    const pay = inv.payment || {};
+    return `<div class="cp-item" style="border-left-color:${color};">
+      <div class="cp-item-top">
+        <span class="cp-num">${inv.invoiceNum}</span><span class="cp-pill" style="color:${color};background:${bg};">${label}</span>
       </div>
+      <div style="font-size:1.25rem;font-weight:700;color:#0A0F1E;margin-top:2px;">${mplUSD(inv.amount)}</div>
+      <div class="cp-meta">${chk
+        ? `You reported this payment${pay.method ? ' by ' + pay.method : ''}${pay.date ? ' on ' + mplDate(pay.date) : ''}. We will confirm it once received.`
+        : `<strong style="color:${isLate ? '#c62828' : '#333'};">${due ? 'Due ' + mplDay(due) : 'Due on receipt'}</strong>`}
+        <br>${inv.pickup ? inv.pickup.city : '-'} → ${inv.delivery ? inv.delivery.city : '-'}</div>
+      <div class="cp-actions">
+        ${chk ? '' : `<button class="btn btn-rose" onclick="cpOpenPay('${inv.bol}')">I paid this</button>`}
+        <button class="btn btn-outline" onclick="cpDownloadInvoicePDF(${i}, '${cpClientCode}')">⬇ Invoice PDF</button>
+      </div>
+      ${chk ? '' : `<div class="cp-pay" id="cp-pay-${inv.bol}" hidden>
+        How did you pay ${mplUSD(inv.amount)}?
+        <div class="cp-pay-row">
+          <label><input type="radio" name="m-${inv.bol}" value="ACH"> ACH</label>
+          <label><input type="radio" name="m-${inv.bol}" value="Zelle"> Zelle</label>
+          <label>Date <input type="date" value="${mplToday()}" max="${mplToday()}"></label>
+        </div>
+        <div class="cp-error"></div>
+        <div class="cp-actions"><button class="btn btn-rose" onclick="cpReportPaid('${inv.bol}')">Confirm payment</button></div>
+      </div>`}
     </div>`;
   }).join('');
 }
@@ -3834,7 +3936,7 @@ function cpDownloadInvoicePDF(i, clientCode) {
   doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,100,100);
   doc.text('PAYMENT TERMS', W - mg - 60, y + 12);
   doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
-  doc.text(inv.terms || 'Due on Receipt', W - mg - 60, y + 18);
+  doc.text((inv.terms || 'Due on Receipt') + (mplDue(inv) ? '  (due ' + mplDay(mplDue(inv)) + ')' : ''), W - mg - 60, y + 18);
   y += 26;
 
   doc.setDrawColor(220,220,220); doc.setLineWidth(0.3);
@@ -3880,7 +3982,7 @@ function cpDownloadInvoicePDF(i, clientCode) {
   doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(80,80,80);
   doc.text('AMOUNT DUE', mg + 4, y + 10);
   doc.setFontSize(16); doc.setFont('helvetica','bold'); doc.setTextColor(0,112,45);
-  const amtStr = inv.amount ? '$' + parseFloat(inv.amount).toLocaleString('en-US', {minimumFractionDigits:2}) : '$0.00';
+  const amtStr = inv.amount ? mplUSD(inv.amount) : '$0.00';
   doc.text(amtStr, W - mg - 4, y + 10, { align: 'right' });
   y += 24;
 
@@ -3968,7 +4070,7 @@ function cpDownloadReceiptPDF(i, clientCode) {
   doc.setTextColor(0,112,45); doc.setFontSize(8); doc.setFont('helvetica','bold');
   doc.text('AMOUNT PAID', margin+6, y+8);
   doc.setTextColor(0,112,45); doc.setFontSize(18); doc.setFont('helvetica','bold');
-  const amt = inv.amount ? '$' + parseFloat(inv.amount).toLocaleString('en-US',{minimumFractionDigits:2}) : '-';
+  const amt = inv.amount ? mplUSD(inv.amount) : '-';
   doc.text(amt, margin+6, y+18);
   doc.setTextColor(0,112,45); doc.setFontSize(9); doc.setFont('helvetica','bold');
   doc.text('PAID IN FULL', W-margin-35, y+13);
