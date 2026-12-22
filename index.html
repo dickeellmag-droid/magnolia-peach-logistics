@@ -1152,8 +1152,8 @@ footer::after {
       </div>
     </div>
 
-    <div class="dp-card">
-      <div class="dp-card-title">Notes</div>
+    <details class="dp-card roll" id="dp-n1">
+      <summary class="dp-card-title">Notes (optional)</summary>
       <div class="dp-field">
         <label>Items with issues (describe each)</label>
         <textarea id="dp-pretrip-issues" rows="2" placeholder="e.g. Left rear tire low pressure — still operable; Windshield small crack bottom corner" style="resize:vertical;"></textarea>
@@ -1162,7 +1162,7 @@ footer::after {
         <label>Additional notes (optional)</label>
         <textarea id="dp-pretrip-notes" rows="2" placeholder="Any other observations…" style="resize:vertical;"></textarea>
       </div>
-    </div>
+    </details>
 
     <div id="dp-s1-loader" class="dp-loader">⏳ Sending report…</div>
     <div id="dp-s1-error" class="dp-error"></div>
@@ -1219,13 +1219,13 @@ footer::after {
       <div class="dp-photo-thumbs" id="dp-pickup-thumbs"></div>
     </div>
 
-    <div class="dp-card">
-      <div class="dp-card-title">Notes</div>
+    <details class="dp-card roll" id="dp-n2">
+      <summary class="dp-card-title">Notes (optional)</summary>
       <div class="dp-field">
         <label>Pickup notes (optional)</label>
         <textarea id="dp-pickup-notes" rows="3" placeholder="Any issues, delays, or comments at pickup…" style="resize:vertical;"></textarea>
       </div>
-    </div>
+    </details>
 
     <div id="dp-s2-loader" class="dp-loader">⏳ Saving photos &amp; sending report…</div>
     <div id="dp-s2-error" class="dp-error"></div>
@@ -1295,13 +1295,13 @@ footer::after {
       <div class="dp-photo-thumbs" id="dp-delivery-thumbs"></div>
     </div>
 
-    <div class="dp-card">
-      <div class="dp-card-title">Notes</div>
+    <details class="dp-card roll" id="dp-n3">
+      <summary class="dp-card-title">Notes (optional)</summary>
       <div class="dp-field">
         <label>Delivery notes (optional)</label>
         <textarea id="dp-delivery-notes" rows="3" placeholder="Any issues, exceptions, or comments at delivery…" style="resize:vertical;"></textarea>
       </div>
-    </div>
+    </details>
 
     <div id="dp-s3-loader" class="dp-loader">⏳ Saving photos &amp; sending report…</div>
     <div id="dp-s3-error" class="dp-error"></div>
@@ -1375,7 +1375,7 @@ footer::after {
 .cp-how p { font-size: 0.85rem; color: #555; margin: 0.8rem 0; }
 .cp-item { border: 1.5px solid var(--border); border-left: 4px solid var(--rose); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 0.75rem; }
 .cp-item-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-.cp-num { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--rose); }
+.cp-num { font-family: 'Inter', sans-serif; font-variant-numeric: lining-nums tabular-nums; font-size: 0.98rem; font-weight: 600; color: var(--rose); }
 .cp-meta { font-size: 0.8rem; color: #555; margin-top: 4px; line-height: 1.6; }
 .cp-pill { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; }
 .cp-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
@@ -1451,7 +1451,7 @@ footer::after {
         <div class="cp-card-title">📄 Invoices</div>
         <div id="cp-invoice-list"></div>
       </div>
-      <details class="cp-card cp-how">
+      <details class="cp-card cp-how roll">
         <summary>How to pay (ACH or Zelle)</summary>
         <p><strong>ACH / Direct deposit.</strong> Dispatch gives you the bank details directly. Transfers take 1–2 business days.</p>
         <p><strong>Zelle.</strong> Open your bank app, go to Zelle, and send to the email provided by dispatch.</p>
@@ -1466,6 +1466,10 @@ footer::after {
         <div class="cp-card-title">🚛 My Loads</div>
         <div id="cp-load-list"></div>
       </div>
+      <details class="cp-card roll" data-roll="cp-past" id="cp-past" hidden>
+        <summary class="cp-card-title">🗂 Past loads <span class="roll-n" id="n-cp-past"></span></summary>
+        <div id="cp-past-list"></div>
+      </details>
     </div>
 
     <!-- TAB: HISTORY (paid) -->
@@ -1496,9 +1500,18 @@ footer::after {
 .disp-screen { display:none; }
 .disp-screen.active { display:block; }
 .disp-header { background:var(--rose);border-radius:10px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between; }
+#disp-detail-bol { font-family:'Inter',sans-serif;font-variant-numeric:lining-nums tabular-nums;font-size:1.15rem; }
 .disp-header-title { font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--gold); }
 .disp-header-sub { font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(253,208,13,0.65);margin-bottom:3px; }
 .disp-card { background:#fff;border:1.5px solid var(--border);border-top:3px solid var(--rose);border-radius:10px;padding:1.5rem;margin-bottom:1.2rem; }
+details.roll > summary { cursor:pointer;list-style:none;display:flex;align-items:center;gap:0.5rem;margin:0; }
+details.roll > summary::-webkit-details-marker { display:none; }
+details.roll > summary::after { content:'';margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--rose);border-bottom:2px solid var(--rose);transform:rotate(45deg);transition:transform .2s;margin-right:4px; }
+details.roll[open] > summary::after { transform:rotate(225deg); }
+details.roll[open] > summary { margin-bottom:1rem; }
+details.roll > summary:focus-visible { outline:2px solid var(--rose);outline-offset:4px;border-radius:4px; }
+.roll-n { font-family:'Inter',sans-serif;font-size:0.75rem;font-weight:700;color:var(--rose);background:#e3f5ea;border-radius:20px;padding:0.1rem 0.55rem; }
+.roll-n:empty { display:none; }
 .disp-card-title { font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--ink);margin-bottom:1rem; }
 .disp-field { margin-bottom:1rem; }
 .disp-field label { display:block;font-size:0.78rem;font-weight:600;color:var(--ink);margin-bottom:0.35rem; }
@@ -1509,7 +1522,7 @@ footer::after {
 .disp-load-list { display:flex;flex-direction:column;gap:0.75rem; }
 .disp-load-item { background:#fff;border:1.5px solid var(--border);border-left:4px solid var(--rose);border-radius:8px;padding:1rem 1.2rem;cursor:pointer;transition:box-shadow 0.15s; }
 .disp-load-item:hover { box-shadow:0 2px 12px rgba(0,112,45,0.12); }
-.disp-load-bol { font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--rose); }
+.disp-load-bol { font-family:'Inter',sans-serif;font-variant-numeric:lining-nums tabular-nums;font-size:1rem;font-weight:600;color:var(--rose); }
 .disp-load-meta { font-size:0.78rem;color:#666;margin-top:3px; }
 .disp-load-badge { display:inline-block;padding:0.15rem 0.6rem;border-radius:20px;font-size:0.7rem;font-weight:700;letter-spacing:0.06em; }
 .disp-badge-complete { background:#e8f5e9;color:#00702D; }
@@ -1565,14 +1578,19 @@ footer::after {
     <div id="disp-tab-loads">
       <!-- LOAD LIST -->
       <div class="disp-card">
-        <div class="disp-card-title">📋 All Loads</div>
+        <div class="disp-card-title">📋 Ongoing</div>
         <div id="disp-load-list" class="disp-load-list">
           <p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No loads yet. They appear here when a driver submits a pickup.</p>
         </div>
       </div>
+      <!-- PAST LOADS -->
+      <details class="disp-card roll" data-roll="past-loads" id="disp-past">
+        <summary class="disp-card-title">🗂 Past loads &amp; invoices <span class="roll-n" id="n-past"></span></summary>
+        <div id="disp-past-list" class="disp-load-list"></div>
+      </details>
       <!-- IMPORT LOAD -->
-      <details class="disp-card" style="border-top-width:1.5px;border-top-color:var(--border);">
-        <summary style="cursor:pointer;font-size:0.85rem;color:#555;">Backup: import a load from an email</summary>
+      <details class="disp-card roll" style="border-top-width:1.5px;border-top-color:var(--border);">
+        <summary style="font-size:0.85rem;color:#555;">Backup: import a load from an email</summary>
         <p style="font-size:0.83rem;color:#555;margin:1rem 0;">Only needed if a delivery email contains a DATA code. Paste the email below.</p>
         <div class="disp-import-box">
           <div class="disp-field" style="margin-bottom:0.5rem;">
@@ -1588,18 +1606,18 @@ footer::after {
 
     <!-- TAB: ROSTER -->
     <div id="disp-tab-roster" style="display:none;">
-      <div class="disp-card" style="margin-top:1rem;">
-        <div class="disp-card-title">👥 Active Clients</div>
+      <details data-roll="roster-clients" class="disp-card roll" style="margin-top:1rem;">
+        <summary class="disp-card-title">👥 Active Clients <span class="roll-n" id="n-roster-clients"></span></summary>
                 <div id="disp-roster-clients" style="display:flex;flex-direction:column;gap:0.5rem;">
           <p style="font-size:0.82rem;color:#aaa;">No clients yet.</p>
         </div>
-      </div>
-      <div class="disp-card" style="margin-top:1.5rem;">
-        <div class="disp-card-title">🚛 Active Drivers</div>
+      </details>
+      <details data-roll="roster-drivers" class="disp-card roll" style="margin-top:1.5rem;">
+        <summary class="disp-card-title">🚛 Active Drivers <span class="roll-n" id="n-roster-drivers"></span></summary>
                 <div id="disp-roster-drivers" style="display:flex;flex-direction:column;gap:0.5rem;">
           <p style="font-size:0.82rem;color:#aaa;">No drivers yet.</p>
         </div>
-      </div>
+      </details>
     </div>
 
     <!-- TAB: ADMIN -->
@@ -1613,9 +1631,11 @@ footer::after {
           <div id="disp-gen-code-out" style="font-family:monospace;font-size:1.1rem;font-weight:700;color:#00702D;letter-spacing:0.08em;display:none;"></div>
           <button id="disp-gen-code-copy" style="display:none;background:#f0faf4;border:1px solid #00702D;color:#00702D;border-radius:20px;padding:0.3rem 0.8rem;font-size:0.78rem;font-weight:600;cursor:pointer;" onclick="dispCopyCode()">Copy</button>
         </div>
+        <details class="roll" data-roll="admin-clients"><summary style="font-size:0.88rem;font-weight:600;">Current clients <span class="roll-n" id="n-admin-clients"></span></summary>
         <div id="disp-client-list" style="display:flex;flex-direction:column;gap:0.5rem;">
           <p style="font-size:0.82rem;color:#aaa;">No clients yet.</p>
         </div>
+        </details>
       </div>
 
       <!-- MANAGE DRIVERS -->
@@ -1627,14 +1647,16 @@ footer::after {
           <div id="disp-gen-driver-code-out" style="font-family:monospace;font-size:1.1rem;font-weight:700;color:#00702D;letter-spacing:0.08em;display:none;"></div>
           <button id="disp-gen-driver-code-copy" style="display:none;background:#f0faf4;border:1px solid #00702D;color:#00702D;border-radius:20px;padding:0.3rem 0.8rem;font-size:0.78rem;font-weight:600;cursor:pointer;" onclick="dispCopyDriverCode()">Copy</button>
         </div>
+        <details class="roll" data-roll="admin-drivers"><summary style="font-size:0.88rem;font-weight:600;">Current drivers <span class="roll-n" id="n-admin-drivers"></span></summary>
         <div id="disp-driver-list" style="display:flex;flex-direction:column;gap:0.5rem;">
           <p style="font-size:0.82rem;color:#aaa;">No drivers yet.</p>
         </div>
+        </details>
       </div>
 
       <!-- CLEAR TEST DATA -->
-      <div class="disp-card" style="border:1.5px dashed #ddd;margin-top:2rem;">
-        <div class="disp-card-title" style="color:#888;">🧹 Clear Test Data</div>
+      <details data-roll="clear" class="disp-card roll" style="border:1.5px dashed #ddd;margin-top:2rem;">
+        <summary class="disp-card-title" style="color:#888;">🧹 Clear Test Data</summary>
         <p style="font-size:0.82rem;color:#888;margin-bottom:0.75rem;">Remove test data. Cannot be undone.</p>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
           <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearLoads()">Clear All Loads</button>
@@ -1642,7 +1664,7 @@ footer::after {
           <button class="btn" style="background:#f5f5f5;color:#555;font-size:0.8rem;padding:0.4rem 1rem;" onclick="dispClearAllDrivers()">Clear All Drivers</button>
         </div>
         <div id="disp-clear-msg" style="display:none;margin-top:0.5rem;font-size:0.82rem;color:#00702D;"></div>
-      </div>
+      </details>
     </div>
   </div>
 
@@ -1670,9 +1692,8 @@ footer::after {
       </div>
     </div>
 
-    <div class="disp-card">
-      <div class="disp-card-title">📄 Generate PDF</div>
-      <p style="font-size:0.83rem;color:#555;margin-bottom:1rem;">Generate the BOL and Invoice PDF for this load. You can download it directly to your iPad.</p>
+    <details id="disp-invoice-card" class="disp-card roll">
+      <summary class="disp-card-title">📄 Invoice</summary>
 
       <div class="disp-row" style="margin-bottom:1rem;">
         <div class="disp-field">
@@ -1707,14 +1728,15 @@ footer::after {
         <div id="disp-publish-success" class="disp-success" style="margin-top:0.5rem;"></div>
       </div>
 
-      <!-- Mark as Paid -->
-      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #eee;">
+      <!-- Mark as Paid: only once an invoice is published -->
+      <div id="disp-paid-box" style="margin-top:1rem;padding-top:1rem;border-top:1px solid #eee;">
         <div class="disp-card-title" style="font-size:1rem;margin-bottom:0.5rem;">✅ Mark Invoice as Paid</div>
-        <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Once you've received and confirmed the payment, mark it here. The invoice will move to the client's History tab.</p>
+        <p style="font-size:0.83rem;color:#555;margin-bottom:0.75rem;">Once you've received and confirmed the payment, mark it here. The load then moves to your past loads, and the invoice to the client's History.</p>
         <button class="btn" style="background:#00702D;color:#fff;width:100%;border-radius:30px;" onclick="dispMarkPaid()">Mark as Paid</button>
         <div id="disp-markpaid-success" class="disp-success" style="margin-top:0.5rem;"></div>
       </div>
-    </div>
+    </details>
+    <button class="btn" id="disp-done-btn" style="display:block;margin:0 auto;background:none;border:none;color:#555;text-decoration:underline;font-size:0.85rem;font-weight:500;"></button>
   </div>
 
 </div><!-- .disp-wrap -->
@@ -2092,6 +2114,7 @@ function dpSetChk(id, choice) {
   } else {
     noBtn.style.opacity = '1';
     noBtn.style.transform = 'scale(1.1)';
+    document.getElementById('dp-n1').open = true; // an issue needs a description
     if (lbl) lbl.classList.add('issue-text');
   }
   // Clear red outline if was highlighted
@@ -2682,10 +2705,19 @@ function cpLoadStatus(l) {
 const CP_CONDITION = { Clean: 'No issues', Short: 'Missing pieces', Damaged: 'Damage noted', Refused: 'Refused by receiver' };
 function cpRenderLoads() {
   const box = document.getElementById('cp-load-list');
+  document.getElementById('cp-past').hidden = true;
   if (cpLoads === null) { box.innerHTML = '<p class="cp-empty">Loading…</p>'; return; }
   if (cpLoads === 'error') { box.innerHTML = '<p class="cp-empty">Your loads could not be loaded. Please try again.</p>'; return; }
   if (!cpLoads.length) { box.innerHTML = '<p class="cp-empty">No loads yet. They appear here once your freight is picked up.</p>'; return; }
-  box.innerHTML = cpLoads.map(l => {
+  const isPast = l => l.delivery && mplInv(cpClientCode).some(x => x.bol === l.bol && x.status === 'paid');
+  const past = cpLoads.filter(isPast), now = cpLoads.filter(l => !isPast(l));
+  document.getElementById('cp-past').hidden = !past.length;
+  document.getElementById('n-cp-past').textContent = past.length || '';
+  document.getElementById('cp-past-list').innerHTML = cpLoadCards(past);
+  box.innerHTML = cpLoadCards(now) || '<p class="cp-empty">No ongoing loads right now.</p>';
+}
+function cpLoadCards(list) {
+  return list.map(l => {
     const [label, color, bg] = cpLoadStatus(l), p = l.pickup || {}, d = l.delivery;
     return `<div class="cp-item">
       <div class="cp-item-top"><span class="cp-num">${l.bol}</span><span class="cp-pill" style="color:${color};background:${bg};">${label}</span></div>
@@ -2752,6 +2784,15 @@ async function cpDownloadPOD(bol, btn) {
   });
   doc.save('POD-' + bol + '.pdf');
 }
+// Roll-ups start closed and remember, on this device, what you left open
+function mplRolls(root) {
+  root.querySelectorAll('details[data-roll]').forEach(d => {
+    const k = 'mpl_roll_' + d.dataset.roll;
+    try { d.open = localStorage.getItem(k) === '1'; } catch(e) {}
+    d.addEventListener('toggle', () => { try { localStorage.setItem(k, d.open ? '1' : '0'); } catch(e) {} });
+  });
+}
+document.addEventListener('DOMContentLoaded', () => mplRolls(document));
 // ── FORM REVEAL TOGGLE ──────────────────────────────────────────────────────
 function toggleForm(wrapperId, btn) {
   const wrap = document.getElementById(wrapperId);
@@ -3043,6 +3084,7 @@ function dispCopyCode() {
 }
 
 function dispRenderClientList() {
+  document.getElementById('n-admin-clients').textContent = cpGetAllClients().length || '';
   const clients = cpGetAllClients();
   const container = document.getElementById('disp-client-list');
   if (!container) return;
@@ -3137,6 +3179,7 @@ function dispCopyDriverCode() {
 function dispRenderDriverList() {
   const drivers = dpGetAllDrivers();
   const container = document.getElementById('disp-driver-list');
+  document.getElementById('n-admin-drivers').textContent = drivers.length || '';
   if (!container) return;
   if (!drivers.length) {
     container.innerHTML = '<p style="font-size:0.82rem;color:#aaa;">No drivers yet.</p>';
@@ -3202,6 +3245,8 @@ function dispShowScreen(id) {
 }
 
 function dispRenderRoster() {
+  document.getElementById('n-roster-clients').textContent = cpGetAllClients().length || '';
+  document.getElementById('n-roster-drivers').textContent = dpGetAllDrivers().length || '';
   // Clients roster
   const clients = cpGetAllClients ? cpGetAllClients() : [];
   const cEl = document.getElementById('disp-roster-clients');
@@ -3358,14 +3403,25 @@ function dispGetInvoiceStatus(bol) {
 }
 
 // ── Render load list ──
-function dispRenderLoadList() {
+// A load is over once its invoice is paid, or when dispatch moved it to past loads
+function dispIsPast(l) { return !!l.done || dispGetInvoiceStatus(l.bol) === 'paid'; }
+function dispSetDone(done) {
   const loads = dispGetLoads();
-  const container = document.getElementById('disp-load-list');
-  if (!loads.length) {
-    container.innerHTML = '<p style="color:#888;font-size:0.85rem;text-align:center;padding:1rem 0;">No loads yet. They appear here when a driver submits a pickup.</p>';
-    return;
-  }
-  container.innerHTML = loads.map((l, i) => {
+  const load = loads.find(l => l.bol === dispCurrentBol);
+  if (!load) return;
+  load.done = done;
+  dispSaveLoads(loads);
+  dispShowDash();
+}
+function dispRenderLoadList() {
+  const all = dispGetLoads(), ongoing = all.filter(l => !dispIsPast(l)), past = all.filter(dispIsPast);
+  document.getElementById('disp-load-list').innerHTML = ongoing.length ? ongoing.map(l => dispLoadCard(l, all.indexOf(l))).join('')
+    : `<p style="color:#666;font-size:0.85rem;text-align:center;padding:1rem 0;">${all.length ? 'All caught up. New loads appear here by themselves.' : 'No loads yet. They appear here when a driver submits a pickup.'}</p>`;
+  document.getElementById('disp-past').hidden = !past.length;
+  document.getElementById('n-past').textContent = past.length || '';
+  document.getElementById('disp-past-list').innerHTML = past.map(l => dispLoadCard(l, all.indexOf(l))).join('');
+}
+function dispLoadCard(l, i) {
     const hasDelivery = !!(l.delivery && l.delivery.consignee);
     const hasPickup = !!(l.pickup && l.pickup.shipper);
     const loadBadge = hasDelivery ? '<span class="disp-load-badge disp-badge-complete">Complete</span>' : '<span class="disp-load-badge disp-badge-partial">Partial</span>';
@@ -3387,7 +3443,6 @@ function dispRenderLoadList() {
       </div>
       <div class="disp-load-meta">Driver: ${l.driver || '—'} &nbsp;·&nbsp; ${hasPickup ? l.pickup.city : '?'} → ${hasDelivery ? l.delivery.city : 'pending'} &nbsp;·&nbsp; ${l.importedAt ? new Date(l.importedAt).toLocaleDateString('en-US') : ''}</div>
     </div>`;
-  }).join('');
 }
 
 let dispCurrentBol = '';
@@ -3428,6 +3483,10 @@ function dispOpenLoad(i) {
     html += `<div style="background:#fff6cc;border:1.5px solid #FDD00D;border-radius:8px;padding:0.8rem 1rem;margin-bottom:1rem;font-size:0.88rem;">
       <strong>The client says they paid ${mplUSD(curInv.amount)}</strong>${pay.method ? ' by ' + pay.method : ''}${pay.date ? ' on ' + mplDate(pay.date) : ''}. Check your bank, then mark it as paid below.</div>`;
   }
+
+  // Trip details, rolled up
+  const past = dispIsPast(load), invState = dispGetInvoiceStatus(load.bol);
+  html += `<details class="roll" data-roll="trip"><summary class="disp-card-title"><span>${load.pickup ? load.pickup.city : '?'} → ${hasDelivery ? load.delivery.city : 'on the way'}</span></summary>`;
 
   // Driver info
   html += `<div class="disp-detail-section">
@@ -3473,7 +3532,14 @@ function dispOpenLoad(i) {
     </div>`;
   }
 
+  html += '</details>';
   document.getElementById('disp-detail-content').innerHTML = html;
+  mplRolls(document.getElementById('disp-detail-content'));
+  document.getElementById('disp-invoice-card').open = !past;
+  document.getElementById('disp-paid-box').hidden = !invState || invState === 'paid';
+  document.getElementById('disp-done-btn').hidden = invState === 'paid';
+  document.getElementById('disp-done-btn').textContent = load.done ? 'Move back to ongoing' : 'Done with this load? Move it to past loads';
+  document.getElementById('disp-done-btn').onclick = () => dispSetDone(!load.done);
   dispShowScreen('disp-screen-detail');
 }
 
@@ -3790,6 +3856,7 @@ function dispPublishInvoice() {
 
   const sucDiv = document.getElementById('disp-publish-success');
   const cliObj = cpGetClient(clientCode);
+  document.getElementById('disp-paid-box').hidden = (inv.status || 'unpaid') === 'paid';
   sucDiv.textContent = '✅ Invoice published to ' + (cliObj?.companyName || clientCode) + '\'s portal.';
   sucDiv.style.display = 'block';
 }
@@ -3817,7 +3884,7 @@ function dispMarkPaid() {
   const cliObj2 = cpGetClient(clientCode);
   sucDiv.textContent = '✅ Invoice marked as Paid for ' + (cliObj2?.companyName || clientCode) + '.';
   sucDiv.style.display = 'block';
-  // Update badge on the load list in the background
+  document.getElementById('disp-done-btn').hidden = true;
   try { dispRenderLoadList(); } catch(e) {}
 }
 
@@ -3871,7 +3938,7 @@ function cpRenderHistory() {
       <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
         <div>
           <div style="display:flex;align-items:center;gap:0.5rem;">
-            <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#00702D;">${inv.invoiceNum}</span>
+            <span class="cp-num">${inv.invoiceNum}</span>
             <span style="font-size:0.68rem;font-weight:800;letter-spacing:0.08em;color:#00702D;background:#D1FAE5;padding:2px 7px;border-radius:20px;">PAID</span>
           </div>
           <div style="font-size:0.78rem;color:#666;margin-top:3px;">BOL: ${inv.bol} &nbsp;·&nbsp; ${inv.amount ? mplUSD(inv.amount) : '-'}</div>
