@@ -10,16 +10,16 @@
 .hero-visual .mpl-logo { height: auto; width: 320px; max-width: 100%; }
 @media (max-width: 700px) { .nav-logo .mpl-logo { height: 50px; } .hero-visual .mpl-logo { width: 230px; } }
 </style>
-<title>Magnolia Peach Logistics | Atlanta Freight Carrier</title>
-<meta name="description" content="Atlanta-based motor carrier hauling palletized, crated and general freight by box truck across Georgia and the Southeast. Request a quote.">
+<title>Magnolia Peach Logistics | Freight Carrier</title>
+<meta name="description" content="Motor carrier hauling palletized, crated and general freight by box truck across Georgia and the Southeast. Request a quote.">
 <link rel="canonical" href="https://magnoliapeachlogistics.com/">
 <link rel="icon" type="image/png" href="mpl-icon.png">
 <link rel="apple-touch-icon" href="mpl-icon.png">
 <meta name="theme-color" content="#00702D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Magnolia Peach Logistics">
-<meta property="og:title" content="Magnolia Peach Logistics | Atlanta Freight Carrier">
-<meta property="og:description" content="Atlanta-based motor carrier hauling palletized, crated and general freight by box truck across Georgia and the Southeast. Request a quote.">
+<meta property="og:title" content="Magnolia Peach Logistics | Freight Carrier">
+<meta property="og:description" content="Motor carrier hauling palletized, crated and general freight by box truck across Georgia and the Southeast. Request a quote.">
 <meta property="og:url" content="https://magnoliapeachlogistics.com/">
 <meta property="og:image" content="https://magnoliapeachlogistics.com/mpl-logo-preview.png">
 <meta property="og:image:width" content="1200">
@@ -1630,48 +1630,19 @@ body { font-family: 'IBM Plex Sans', sans-serif; }
         <p class="cp-gate-sub">Secure Access</p>
         <h2 class="cp-gate-title">Client Portal</h2>
 <div class="au" id="au-client">
-<form data-view="login" onsubmit="auSubmit(event, 'client', 'login')">
-<div class="cp-field"><label for="cp-access-code">Client Access Code</label><input type="text" id="cp-access-code" required placeholder="Enter your code" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" ></div>
-<div class="cp-field"><label for="cp-pass">Password</label><div class="pw"><input type="password" id="cp-pass" required  autocomplete="current-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
+<form data-view="login" onsubmit="cpEnter(event)">
+<div class="cp-field"><label for="cp-access-code">Client Access Code</label><div class="pw"><input type="password" id="cp-access-code" name="code" required placeholder="Enter your code" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false"><button type="button" onclick="pwShow(this)">Show</button></div></div>
 <p class="cp-msg" id="cp-login-err" role="alert" hidden></p>
 <button class="btn btn-rose" style="width:100%;">Access Portal</button>
-<button type="button" class="cp-link" onclick="auShow('client', 'first')">First time here? Create your password</button>
-<button type="button" class="cp-link" id="cp-reset-link" onclick="auShow('client', 'recover')" hidden>Reset password</button>
-</form>
-<form data-view="first" onsubmit="auSubmit(event, 'client', 'first')" hidden>
-<p class="cp-help">Use the code we gave you, then choose a password only you know.</p>
-<div class="cp-field"><label for="cp-first-code">Client Access Code</label><input type="text" id="cp-first-code" required placeholder="Enter your code" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" ></div>
-<div class="cp-field"><label for="cp-first-pass">New password (8 characters or more)</label><div class="pw"><input type="password" id="cp-first-pass" required minlength="8" maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<div class="cp-field"><label for="cp-first-again">Type it again</label><div class="pw"><input type="password" id="cp-first-again" required maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<p class="cp-msg" id="cp-first-err" role="alert" hidden></p>
-<button class="btn btn-rose" style="width:100%;">Create Password</button>
-<button type="button" class="cp-link" onclick="auShow('client', 'login')">Already have a password? Log in</button>
 </form>
 <div data-view="wait" hidden>
-<p class="cp-help"><strong>Too many tries.</strong><br>For your safety, this login is paused. You can try again or reset your password in:</p>
-<p class="au-time" id="cp-time" role="timer">15:00</p>
+<p class="cp-help"><strong>Too many tries.</strong><br>For your safety, this page is paused. You can try again in:</p>
+<p class="au-time" id="cp-time" role="timer">3:00</p>
 </div>
 <div data-view="choice" hidden>
-<p class="cp-help">The wait is over. What would you like to do?</p>
+<p class="cp-help">The wait is over.</p>
 <button type="button" class="btn btn-rose" style="width:100%;" onclick="auShow('client', 'login')">Try again</button>
-<button type="button" class="btn btn-outline au-2" onclick="auShow('client', 'recover')">Reset password</button>
-</div>
-<form data-view="recover" onsubmit="auSubmit(event, 'client', 'recover')" hidden>
-<p class="cp-help">Enter the recovery code you saved when you created your password, then choose a new one.</p>
-<div class="cp-field"><label for="cp-recover-code">Client Access Code</label><input type="text" id="cp-recover-code" required placeholder="Enter your code" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" ></div>
-<div class="cp-field"><label for="cp-recover-key">Recovery code</label><input type="text" id="cp-recover-key" required placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20"></div>
-<div class="cp-field"><label for="cp-recover-pass">New password (8 characters or more)</label><div class="pw"><input type="password" id="cp-recover-pass" required minlength="8" maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<div class="cp-field"><label for="cp-recover-again">Type it again</label><div class="pw"><input type="password" id="cp-recover-again" required maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<p class="cp-msg" id="cp-recover-err" role="alert" hidden></p>
-<button class="btn btn-rose" style="width:100%;">Reset Password</button>
-<button type="button" class="cp-link" onclick="auShow('client', 'login')">Back to log in</button>
-<p class="cp-help">Lost your recovery code? Contact dispatch and we will reset it for you.</p>
-</form>
-<div data-view="saved" hidden>
-<p class="cp-help"><strong>Save your recovery code.</strong><br>If you ever forget your password, you need it to reset it yourself. We show it only this once.</p>
-<p class="au-key" id="cp-key"></p>
-<button type="button" class="btn btn-outline au-2" onclick="auCopy(this, 'cp-key')">Copy</button>
-<button type="button" class="btn btn-rose" style="width:100%;" id="cp-go">I saved it, continue</button>
+<p class="cp-help" style="margin-top:1rem;">Forgot your code? Contact dispatch and we will give you a new one.</p>
 </div>
 </div>
         <p style="font-size:0.95rem;color:#56635C;margin-top:1.2rem;">Need your access code? Contact us at<br><strong style="color:var(--rose)">loaded@magnoliapeachlogistics.com</strong></p>
@@ -1682,20 +1653,20 @@ body { font-family: 'IBM Plex Sans', sans-serif; }
   <!-- FIRST-TIME SETUP -->
   <div class="cp-screen" id="cp-screen-setup">
     <div class="cp-gate">
-      <div class="cp-gate-card" style="text-align:left;">
-        <p class="cp-gate-sub" style="text-align:center;">First time here?</p>
-        <h2 class="cp-gate-title" style="text-align:center;font-size:1.7rem;">Set Up Your Account</h2>
-        <p style="font-size:0.95rem;color:#56635C;margin-bottom:1.5rem;text-align:center;">Just your company name and you're in.</p>
-        <div class="cp-field">
-          <label>Company Name *</label>
-          <input type="text" id="cp-setup-company" placeholder="e.g. Speedy Freight Co." autocomplete="organization">
-        </div>
-        <div class="cp-field">
-          <label>Your Name (optional)</label>
-          <input type="text" id="cp-setup-contact" placeholder="Your name">
-        </div>
-        <p id="cp-setup-err" style="color:#c62828;font-size:0.8rem;display:none;margin-bottom:0.5rem;">Please enter your company name.</p>
-        <button class="btn btn-rose" style="width:100%;margin-top:0.5rem;" onclick="cpCompleteSetup()">Set Up My Portal</button>
+      <div class="cp-gate-card">
+        <p class="cp-gate-sub">First time here?</p>
+        <h2 class="cp-gate-title">Set Up Your Account</h2>
+        <form onsubmit="cpCompleteSetup(event)">
+          <div class="cp-field"><label for="cp-setup-company">Company Name *</label>
+            <input type="text" id="cp-setup-company" required maxlength="80" placeholder="e.g. Speedy Freight Co." autocomplete="organization"></div>
+          <div class="cp-field"><label for="cp-setup-contact">Your Name (optional)</label>
+            <input type="text" id="cp-setup-contact" maxlength="80" placeholder="Your name" autocomplete="name"></div>
+          <div class="cp-field"><label for="cp-setup-code">Choose your own code *</label>
+            <input type="text" id="cp-setup-code" required minlength="6" maxlength="20" placeholder="6 or more letters and numbers" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-describedby="cp-setup-help"></div>
+          <p class="cp-help" id="cp-setup-help">You choose it only once, and you keep it. The temporary code stops working after this.</p>
+          <p class="cp-msg" id="cp-setup-err" role="alert" hidden></p>
+          <button class="btn btn-rose" style="width:100%;">Set Up My Portal</button>
+        </form>
       </div>
     </div>
   </div>
@@ -1822,49 +1793,25 @@ details.roll > summary:focus-visible { outline:2px solid var(--rose);outline-off
                 <p class="cp-gate-sub">Magnolia Peach Logistics</p>
         <h2 class="cp-gate-title">Dispatch Portal</h2>
 <div class="au" id="au-dispatch">
-<form data-view="login" onsubmit="auSubmit(event, 'dispatch', 'login')">
-<div class="cp-field"><label for="disp-access-code">Dispatch Access Code</label><input type="text" id="disp-access-code" required placeholder="Enter your code" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" ></div>
-<div class="cp-field"><label for="disp-pass">Password</label><div class="pw"><input type="password" id="disp-pass" required  autocomplete="current-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
+<form data-view="login" onsubmit="dispEnter(event)">
+<div class="cp-field"><label for="disp-access-code">Dispatch Access Code</label><div class="pw"><input type="password" id="disp-access-code" name="code" required placeholder="Enter your code" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false"><button type="button" onclick="pwShow(this)">Show</button></div></div>
 <p class="cp-msg" id="disp-login-err" role="alert" hidden></p>
 <button class="btn btn-rose" style="width:100%;">Enter Dispatch</button>
-<button type="button" class="cp-link" onclick="auShow('dispatch', 'first')">First time here? Create your password</button>
-<button type="button" class="cp-link" id="disp-reset-link" onclick="auShow('dispatch', 'recover')" hidden>Reset password</button>
 </form>
-<form data-view="first" onsubmit="auSubmit(event, 'dispatch', 'first')" hidden>
-<p class="cp-help">Choose your own code and a password only you know. The current code stops working right after.</p>
-<div class="cp-field"><label for="disp-first-code">Current dispatch code</label><input type="text" id="disp-first-code" required placeholder="Enter your code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" ></div>
-<div class="cp-field"><label for="disp-first-new">Your new code (letters and numbers, 4 or more)</label><input type="text" id="disp-first-new" required placeholder="Choose a code" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" minlength="4" maxlength="20" pattern="[A-Za-z0-9]{4,20}"></div>
-<div class="cp-field"><label for="disp-first-pass">New password (8 characters or more)</label><div class="pw"><input type="password" id="disp-first-pass" required minlength="8" maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<div class="cp-field"><label for="disp-first-again">Type it again</label><div class="pw"><input type="password" id="disp-first-again" required maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<p class="cp-msg" id="disp-first-err" role="alert" hidden></p>
-<button class="btn btn-rose" style="width:100%;">Create Password</button>
-<button type="button" class="cp-link" onclick="auShow('dispatch', 'login')">Already have a password? Log in</button>
+<form data-view="setup" onsubmit="dispSetup(event)" hidden>
+<div class="cp-field"><label for="disp-setup-code">Choose your own code</label><input type="text" id="disp-setup-code" required minlength="6" maxlength="20" placeholder="6 or more letters and numbers" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></div>
+<p class="cp-help">The code you just used stops working after this. Only you will know the new one.</p>
+<p class="cp-msg" id="disp-setup-err" role="alert" hidden></p>
+<button class="btn btn-rose" style="width:100%;">Save my code</button>
 </form>
 <div data-view="wait" hidden>
-<p class="cp-help"><strong>Too many tries.</strong><br>For your safety, this login is paused. You can try again or reset your password in:</p>
-<p class="au-time" id="disp-time" role="timer">15:00</p>
+<p class="cp-help"><strong>Too many tries.</strong><br>For your safety, this page is paused. You can try again in:</p>
+<p class="au-time" id="disp-time" role="timer">3:00</p>
 </div>
 <div data-view="choice" hidden>
-<p class="cp-help">The wait is over. What would you like to do?</p>
+<p class="cp-help">The wait is over.</p>
 <button type="button" class="btn btn-rose" style="width:100%;" onclick="auShow('dispatch', 'login')">Try again</button>
-<button type="button" class="btn btn-outline au-2" onclick="auShow('dispatch', 'recover')">Reset password</button>
-</div>
-<form data-view="recover" onsubmit="auSubmit(event, 'dispatch', 'recover')" hidden>
-<p class="cp-help">Enter the recovery code you saved when you created your password, then choose a new one.</p>
-<div class="cp-field"><label for="disp-recover-code">Dispatch Access Code</label><input type="text" id="disp-recover-code" required placeholder="Enter your code" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" ></div>
-<div class="cp-field"><label for="disp-recover-key">Recovery code</label><input type="text" id="disp-recover-key" required placeholder="XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20"></div>
-<div class="cp-field"><label for="disp-recover-pass">New password (8 characters or more)</label><div class="pw"><input type="password" id="disp-recover-pass" required minlength="8" maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<div class="cp-field"><label for="disp-recover-again">Type it again</label><div class="pw"><input type="password" id="disp-recover-again" required maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<p class="cp-msg" id="disp-recover-err" role="alert" hidden></p>
-<button class="btn btn-rose" style="width:100%;">Reset Password</button>
-<button type="button" class="cp-link" onclick="auShow('dispatch', 'login')">Back to log in</button>
-<p class="cp-help">Lost your recovery code too? Follow the last lines of your logins file.</p>
-</form>
-<div data-view="saved" hidden>
-<p class="cp-help"><strong>Save your recovery code.</strong><br>If you ever forget your password, you need it to reset it yourself. We show it only this once.</p>
-<p class="au-key" id="disp-key"></p>
-<button type="button" class="btn btn-outline au-2" onclick="auCopy(this, 'disp-key')">Copy</button>
-<button type="button" class="btn btn-rose" style="width:100%;" id="disp-go">I saved it, continue</button>
+<p class="cp-help" style="margin-top:1rem;">Forgot your code? Get a temporary one with the last line of the codes file.</p>
 </div>
 </div>
 
@@ -1908,7 +1855,7 @@ details.roll > summary:focus-visible { outline:2px solid var(--rose);outline-off
       <!-- MANAGE CLIENTS -->
       <div class="disp-card">
         <div class="disp-card-title">Clients</div>
-        <p style="font-size:0.95rem;color:#56635C;margin-bottom:1rem;">Generate a code to give a new client access to their portal. They create their own password the first time.</p>
+        <p style="font-size:0.95rem;color:#56635C;margin-bottom:1rem;">Generate a temporary code for a new client. The first time they log in, they enter their company name and choose their own code.</p>
         <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;">
           <button class="btn btn-rose" style="font-size:0.88rem;" onclick="dispGenerateClientCode()">Generate Client Code</button>
           <div id="disp-gen-code-out" style="font-size:1.25rem;font-weight:700;color:#00702D;letter-spacing:0.08em;display:none;"></div>
@@ -1937,19 +1884,14 @@ details.roll > summary:focus-visible { outline:2px solid var(--rose);outline-off
     </div>
     <div id="disp-tab-login" style="display:none;">
       <div class="disp-card">
-        <div class="disp-card-title">My login</div>
+        <div class="disp-card-title">My code</div>
         <form id="my-login" onsubmit="dispChange(event)">
-          <p class="cp-help">Fill in only what you want to change.</p>
-<div class="cp-field"><label for="my-code">New code (letters and numbers, 4 or more)</label><input type="text" id="my-code" placeholder="Leave empty to keep it" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" minlength="4" maxlength="20" pattern="[A-Za-z0-9]{4,20}"></div>
-<div class="cp-field"><label for="my-pass">New password (8 characters or more)</label><div class="pw"><input type="password" id="my-pass" minlength="8" maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<div class="cp-field"><label for="my-again">Type the new password again</label><div class="pw"><input type="password" id="my-again" maxlength="64" autocomplete="new-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
-<div class="cp-field"><label for="my-now">Your current password</label><div class="pw"><input type="password" id="my-now" required  autocomplete="current-password"><button type="button" onclick="pwShow(this)">Show</button></div></div>
+          <div class="cp-field"><label for="my-now">Your current code</label><div class="pw"><input type="password" id="my-now" required autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false"><button type="button" onclick="pwShow(this)">Show</button></div></div>
+          <div class="cp-field"><label for="my-code">Your new code</label><input type="text" id="my-code" required minlength="6" maxlength="20" placeholder="6 or more letters and numbers" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"></div>
           <p class="cp-msg" id="my-err" role="alert" hidden></p>
           <button class="btn btn-rose">Save</button>
         </form>
-        <div id="my-done" hidden><p class="cp-help" id="my-done-text"></p><p class="au-key" id="my-key"></p>
-          <button type="button" class="btn btn-outline au-2" id="my-copy" onclick="auCopy(this, 'my-key')">Copy</button>
-          <button type="button" class="btn btn-rose" onclick="dispChangeReset()">Done</button></div>
+        <p class="cp-help" id="my-done" role="status" hidden>Saved. Use your new code next time.</p>
       </div>
     </div>
     <div id="disp-tab-clear" style="display:none;">
@@ -2270,7 +2212,7 @@ details.disp-card { border-bottom: 0; } #disp-paid-box { border-bottom: 1px soli
 .btn + .cp-link { margin-top: 1rem; }
 .cp-help { font-size: 0.98rem; line-height: 1.55; color: var(--ink); margin: 0.3rem 0 1rem; }
 .cp-msg { color: #c62828; font-size: 0.98rem; margin-bottom: 0.9rem; }
-.p-name { font-size: 1rem; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; } .p-code { font-size: 0.92rem; color: #56635C; margin-top: 2px; }
+.p-name { font-size: 1rem; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; } .p-on { color: var(--rose); } .p-code { font-size: 0.92rem; color: #56635C; margin-top: 2px; }
 .p-act { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1rem; flex: none; max-width: 55%; } .p-act .put-away { margin: 0; min-height: 40px; }
 #disp-tab-clear details.disp-card { padding: 1.1rem 0; }
 </style>
@@ -3125,13 +3067,8 @@ function cpShowScreen(id) {
 // ── LOGINS (clients and dispatch) ──
 // Passwords are checked by the database. After that the page only holds a temporary login key.
 const AU = {
-  client: { p: 'cp', fn: 'mpl_client_', open: t => cpOpen(t), help: 'contact dispatch' },
-  dispatch: { p: 'disp', fn: 'mpl_dispatch_', open: t => dispOpen(t), help: 'check the code' },
-};
-const AU_WHY = {
-  wrong: 'The code or the password is not right.', short: 'Use 8 characters or more.', newcode: 'For the new code, use 4 to 20 letters and numbers, no spaces.',
-  exists: 'This login already has a password. Please log in.', notyet: 'A reset is possible only after too many wrong tries. Please try to log in first.',
-  norecovery: 'There is no recovery code for this login. Please contact dispatch.', code: 'This code is not right.',
+  client: { p: 'cp', open: t => cpOpen(t) },
+  dispatch: { p: 'disp', open: t => dispOpen(t) },
 };
 const el = id => document.getElementById(id);
 function pwShow(b) {
@@ -3140,20 +3077,11 @@ function pwShow(b) {
 }
 function cpSay(id, text) { const p = el(id); p.textContent = text; p.hidden = !text; }
 function auShow(role, view) {
-  const p = AU[role].p;
-  const code = ['access', 'first', 'recover'].map(k => el(p + '-' + k + '-code').value).find(Boolean) || '';
   document.querySelectorAll('#au-' + role + ' [data-view]').forEach(d => { d.hidden = d.dataset.view !== view; });
-  ['login', 'first', 'recover'].forEach(k => cpSay(p + '-' + k + '-err', ''));
-  const f = { login: 'access', recover: 'recover', first: 'first' }[view];
-  if (f && code) el(p + '-' + f + '-code').value = code;
+  cpSay(AU[role].p + '-login-err', '');
 }
 function auClean(root) {
   root.querySelectorAll('.pw input').forEach(i => { i.value = ''; i.type = 'password'; i.nextElementSibling.textContent = 'Show'; });
-}
-async function auCopy(b, id) {
-  try { await navigator.clipboard.writeText(el(id).textContent); b.textContent = 'Copied'; }
-  catch(e) { const g = getSelection(); g.selectAllChildren(el(id)); b.textContent = 'Selected, now copy it'; }
-  setTimeout(() => { b.textContent = 'Copy'; }, 2500);
 }
 // The pause itself is enforced by the database. This only shows the clock, also after a page refresh.
 const auTimer = {};
@@ -3165,45 +3093,17 @@ function auClock(role, until) {
   clearInterval(auTimer[role]); auShow(role, 'wait');
   const tick = () => {
     const left = Math.ceil((until - Date.now()) / 1000);
-    if (left <= 0) { clearInterval(auTimer[role]); el(AU[role].p + '-reset-link').hidden = false; auShow(role, 'choice'); return; }
+    if (left <= 0) { clearInterval(auTimer[role]); auShow(role, 'choice'); return; }
     el(AU[role].p + '-time').textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
   };
   auTimer[role] = setInterval(tick, 1000); tick();
 }
 function auUnlock(role) {
   try { localStorage.removeItem('mpl_lock_' + role); } catch(e) {}
-  clearInterval(auTimer[role]); el(AU[role].p + '-reset-link').hidden = true;
+  clearInterval(auTimer[role]);
 }
 ['client', 'dispatch'].forEach(role => { let t = 0; try { t = +localStorage.getItem('mpl_lock_' + role); } catch(e) {} if (t) auClock(role, t); });
-async function auSubmit(e, role, step) {
-  e.preventDefault();
-  const a = AU[role], v = k => el(a.p + '-' + k).value, err = a.p + '-' + step + '-err', btn = e.target.querySelector('.btn'), label = btn.textContent;
-  if (step !== 'login' && v(step + '-pass') !== v(step + '-again')) { cpSay(err, 'The two passwords are not the same.'); return; }
-  const code = v((step === 'login' ? 'access' : step) + '-code').trim().toUpperCase();
-  const args = step === 'login' ? { p_code: code, p_password: v('pass') }
-    : step === 'recover' ? { p_code: code, p_recovery: v('recover-key'), p_password: v('recover-pass') }
-    : role === 'dispatch' ? { p_code: code, p_new_code: v('first-new'), p_password: v('first-pass') } : { p_code: code, p_password: v('first-pass') };
-  btn.disabled = true; btn.textContent = 'One moment…'; cpSay(err, '');
-  try {
-    const x = await mplRpc(a.fn + step, args) || {};
-    if (x.ok) {
-      auUnlock(role); auClean(el('au-' + role));
-      ['access', 'first', 'recover'].forEach(k => { el(a.p + '-' + k + '-code').value = ''; });
-      el(a.p + '-access-code').value = args.p_new_code || code;
-      if (x.recovery) {
-        el(a.p + '-key').textContent = x.recovery; auShow(role, 'saved');
-        el(a.p + '-go').onclick = () => { el(a.p + '-key').textContent = ''; a.open(x.token); };
-      } else await a.open(x.token);
-    } else if (x.reason === 'locked') auLock(role, x.wait);
-    else if (x.reason === 'first' && step !== 'first') { auShow(role, 'first'); cpSay(a.p + '-first-err', 'This login has no password yet. Create one here.'); }
-    else {
-      if (x.reset) el(a.p + '-reset-link').hidden = false;
-      cpSay(err, (x.reason === 'wrong' && step === 'recover' ? 'The recovery code is not right.' : AU_WHY[x.reason] || 'Please try again.')
-        + (x.left ? ' ' + x.left + (x.left === 1 ? ' try' : ' tries') + ' left.' : '') + (x.reason === 'code' ? ' Please ' + a.help + '.' : ''));
-    }
-  } catch(x) { console.error('Login', x); cpSay(err, 'Connection problem. Please try again.'); }
-  btn.disabled = false; btn.textContent = label;
-}
+const AU_CODE = { newcode: 'Use 6 or more letters and numbers, with at least one of each.', same: 'Choose a code that is different from the one you just used.' };
 let cpToken = '';
 async function cpOpen(token) {
   const ok = await mplHydrate('client', token);
@@ -3212,26 +3112,41 @@ async function cpOpen(token) {
   if (!client) { auShow('client', 'login'); cpSay('cp-login-err', 'Please log in again.'); return; }
   cpToken = token; cpClientCode = client.code;
   auShow('client', 'login');
-  // First time: no company name yet
-  if (!client.companyName) { cpShowScreen('cp-screen-setup'); return; }
   cpClientName = client.companyName;
   cpEnterDash();
 }
 
-function cpCompleteSetup() {
-  const company = document.getElementById('cp-setup-company').value.trim();
-  const contact = document.getElementById('cp-setup-contact').value.trim();
-  const errEl = document.getElementById('cp-setup-err');
-  if (!company) { errEl.style.display = 'block'; return; }
-  errEl.style.display = 'none';
-  const client = cpGetClient(cpClientCode);
-  client.companyName = company;
-  if (contact) client.contactName = contact;
-  cpSaveClient(client);
-  cpClientName = company;
-  // Also refresh dispatch client list if open
-  try { dispRenderClientList(); } catch(e) {}
-  cpEnterDash();
+// One code to enter. A temporary code from dispatch opens the setup page instead, once.
+let cpTemp = '';
+async function cpEnter(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn'), code = el('cp-access-code').value.trim();
+  btn.disabled = true; btn.textContent = 'One moment…'; cpSay('cp-login-err', '');
+  try {
+    const x = await mplRpc('mpl_client_enter', { p_code: code }) || {};
+    if (x.ok) { auUnlock('client'); auClean(el('au-client')); }
+    if (x.setup) {
+      cpTemp = code;
+      el('cp-setup-company').value = x.company || ''; el('cp-setup-contact').value = x.contact || ''; el('cp-setup-code').value = '';
+      cpSay('cp-setup-err', ''); cpShowScreen('cp-screen-setup'); window.scrollTo(0, 0);
+    } else if (x.ok) await cpOpen(x.token);
+    else if (x.reason === 'locked') auLock('client', x.wait);
+    else cpSay('cp-login-err', 'This code is not right.' + cpLeft(x));
+  } catch(err) { console.error('Client login', err); cpSay('cp-login-err', 'Connection problem. Please try again.'); }
+  btn.disabled = false; btn.textContent = 'Access Portal';
+}
+function cpLeft(x) { return x.left ? ' ' + x.left + (x.left === 1 ? ' try' : ' tries') + ' left.' : ''; }
+async function cpCompleteSetup(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn');
+  btn.disabled = true; cpSay('cp-setup-err', '');
+  try {
+    const x = await mplRpc('mpl_client_setup', { p_temp: cpTemp, p_company: el('cp-setup-company').value, p_contact: el('cp-setup-contact').value, p_code: el('cp-setup-code').value }) || {};
+    if (x.ok) { cpTemp = ''; el('cp-setup-code').value = ''; await cpOpen(x.token); }
+    else if (x.reason === 'locked') { cpShowScreen('cp-screen-gate'); auLock('client', x.wait); }
+    else cpSay('cp-setup-err', x.reason2 === 'taken' ? 'Please choose a different code.' : { company: 'Please enter your company name.', newcode: AU_CODE.newcode, same: AU_CODE.same, wrong: 'This temporary code no longer works. Please contact dispatch.' }[x.reason] || 'Please try again.');
+  } catch(err) { console.error('Setup', err); cpSay('cp-setup-err', 'Connection problem. Please try again.'); }
+  btn.disabled = false;
 }
 
 function cpEnterDash() {
@@ -3250,7 +3165,7 @@ function cpLogout() {
   cpClientName = '';
   cpClientCode = '';
   cpShowScreen('cp-screen-gate');
-  ['access', 'first', 'recover'].forEach(k => { el('cp-' + k + '-code').value = ''; });
+  cpTemp = '';
   auClean(el('au-client')); auShow('client', 'login');
 }
 
@@ -3670,7 +3585,7 @@ function lookupBOL() {
 // ── PORTAL MENUS ── one section on screen at a time, picked from the menu button
 const PM = {
   dispatch: { title: 'Dispatch', box: 'disp-tab-', now: 'ongoing', go: t => dispSwitchTab(t),
-    items: [['ongoing', 'Ongoing loads'], ['past', 'Past loads'], ['clients', 'Clients'], ['drivers', 'Drivers'], ['clear', 'Remove access'], ['login', 'My login']] },
+    items: [['ongoing', 'Ongoing loads'], ['past', 'Past loads'], ['clients', 'Clients'], ['drivers', 'Drivers'], ['clear', 'Remove access'], ['login', 'My code']] },
   client: { title: 'Client Portal', box: 'cp-dash-', now: 'invoices', go: t => cpSwitchDashTab(t),
     items: [['invoices', 'Invoices'], ['history', 'Payment history'], ['loads', 'Current loads'], ['past', 'Past loads'], ['pay', 'How to pay'], ['contact', 'Contact us']] },
 };
@@ -3696,7 +3611,7 @@ function pmShow(portal, id) {
 }
 window.addEventListener('popstate', () => { const b = document.getElementById('pm'); if (b.open) b.close(); });
 function dispSwitchTab(tab) {
-  mplKeep('mpl_disp_tab', pmShow('dispatch', tab));
+  mplKeep('mpl_disp_tab', pmShow('dispatch', tab)); dispChangeReset();
   dispShowDash();
 }
 
@@ -3747,47 +3662,51 @@ function dispCopyCode() {
 function dispCodeUsed(code) { return Object.keys(mplCache).some(k => k.split(':').pop() === code); }
 const DISP_KIND = { client: ['companyName', 'client'], driver: ['driverName', 'driver'] };
 function dispWho(kind, o) { return o[DISP_KIND[kind][0]] || ''; }
-function dispPeople(id, list, empty, nameOf, noteOf, buttons) {
+function dispPeople(id, list, empty, nameOf, noteOf, buttons, hide, on) {
   const box = document.getElementById(id);
   box.innerHTML = '';
   if (!list.length) { const p = document.createElement('p'); p.className = 'cp-empty'; p.textContent = empty; box.appendChild(p); return; }
   list.forEach(o => {
     const row = document.createElement('div'), txt = document.createElement('div'), name = document.createElement('div'), code = document.createElement('div'), act = document.createElement('div');
-    row.className = 'p-row'; name.className = 'p-name'; code.className = 'p-code'; act.className = 'p-act';
-    name.textContent = nameOf(o) || 'Pending setup'; code.textContent = o.code + (noteOf(o) ? ' · ' + noteOf(o) : '');
+    row.className = 'p-row'; name.className = 'p-name' + (on && on(o) ? ' p-on' : ''); code.className = 'p-code'; act.className = 'p-act';
+    name.textContent = nameOf(o) || 'Pending setup'; code.textContent = (hide && hide(o) ? [] : [o.code]).concat(noteOf(o) || []).join(' · ');
     txt.append(name, code);
     buttons(o).forEach(([label, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'put-away'; b.textContent = label; b.setAttribute('aria-label', label + ' ' + (nameOf(o) || o.code)); b.onclick = () => fn(o, b); act.appendChild(b); });
     row.append(txt, act); box.appendChild(row);
   });
 }
-let dispPass = null; // codes that have a password. The passwords themselves never reach this page.
+// dispCodes: client -> temporary code still waiting, or '' once they chose their own. Their own code never reaches this page.
+let dispCodes = null;
+const dispSetupDone = o => !!dispCodes && dispCodes[o.code] === '';
 async function dispRenderClientList() {
   const draw = () => {
-    dispPeople('disp-client-list', cpGetAllClients(), 'No clients yet.', o => o.companyName, o => dispPass ? (dispPass.includes(o.code) ? 'Password created' : 'No password yet') : '',
-      o => dispPass && dispPass.includes(o.code) ? [['Reset password', dispResetPassword]] : []);
+    dispPeople('disp-client-list', cpGetAllClients(), 'No clients yet.', o => o.companyName,
+      o => !dispCodes ? '' : dispSetupDone(o) ? 'Active' : 'Temporary code: ' + (dispCodes[o.code] || o.code),
+      o => dispSetupDone(o) ? [['Give a new code', dispNewCode]] : [], () => !!dispCodes, dispSetupDone);
     dispRenderAccess();
   };
   draw();
   if (mplRole !== 'dispatch') return;
-  try { dispPass = await mplRpc('mpl_client_passwords', { p_code: mplCode }) || []; } catch(e) { console.error('Passwords', e); dispPass = null; }
+  try { dispCodes = await mplRpc('mpl_client_status', { p_code: mplCode }) || {}; } catch(e) { console.error('Client codes', e); dispCodes = null; }
   draw();
 }
-async function dispResetPassword(o, b) {
+async function dispNewCode(o, b) {
   const who = o.companyName || o.code;
-  if (!confirm('Reset the password for ' + who + '? They will be logged out and will create a new one with the same code.')) return;
+  if (!confirm('Give ' + who + ' a new temporary code? The code they use now stops working, and they will choose a new one.')) return;
   b.disabled = true;
-  try { await mplRpc('mpl_client_reset', { p_code: mplCode, p_client: o.code }); }
-  catch(e) { console.error('Reset', e); alert('The password could not be reset. Please try again.'); b.disabled = false; return; }
-  alert('Done. Tell ' + who + ' to open the Client Portal, tap "First time here", and create a new password with code ' + o.code + '.');
+  try {
+    const t = await mplRpc('mpl_client_newcode', { p_code: mplCode, p_client: o.code });
+    alert('New temporary code for ' + who + ': ' + t);
+  } catch(e) { console.error('New code', e); alert('The new code could not be made. Please try again.'); b.disabled = false; return; }
   dispRenderClientList();
 }
 // Removing access keeps a history: who they were, and when they left
 function dispFormer(kind, code) { return mplCache['former:' + kind + ':' + code] || null; }
 function dispRenderAccess() {
   const day = o => 'Removed ' + mplDay(new Date(o.removedAt));
-  ['client', 'driver'].forEach(k => dispPeople('disp-rm-' + k, k === 'client' ? cpGetAllClients() : dpGetAllDrivers(), 'No ' + k + 's yet.', o => dispWho(k, o), () => '', o => [['Remove access', (x, b) => dispRemove(k, x, b)]]));
+  ['client', 'driver'].forEach(k => dispPeople('disp-rm-' + k, k === 'client' ? cpGetAllClients() : dpGetAllDrivers(), 'No ' + k + 's yet.', o => dispWho(k, o), () => '', o => [['Remove access', (x, b) => dispRemove(k, x, b)]], o => k === 'client' && !!o.companyName));
   dispPeople('disp-former', mplList('former:').sort((a, b) => String(b.removedAt).localeCompare(String(a.removedAt))), 'Nobody yet.', o => dispWho(o.kind, o.record), o => (o.kind === 'client' ? 'Client' : 'Driver') + ' · ' + day(o),
-    () => [['Give access back', dispGiveBack], ['Delete', dispForget]]);
+    () => [['Give access back', dispGiveBack], ['Delete', dispForget]], o => o.kind === 'client' && !!o.record.companyName);
 }
 async function dispMove(b, steps, fail) {
   b.disabled = true;
@@ -3803,15 +3722,15 @@ async function dispRemove(kind, o, b) {
   if (!confirm('Remove access for ' + (dispWho(kind, o) || o.code) + '? Their code stops working right away. Their loads and invoices stay.')) return;
   const code = o.code;
   await dispMove(b, [['mpl_put', 'former:' + kind + ':' + code, { kind: kind, code: code, removedAt: new Date().toISOString(), record: o }], ['mpl_del', kind + ':' + code]], 'Access could not be removed. Please try again.');
-  if (kind === 'client') mplRpc('mpl_client_reset', { p_code: mplCode, p_client: code }).catch(e => console.error('Reset', e));
 }
 function dispGiveBack(o, b) {
   if (!confirm('Give access back to ' + (dispWho(o.kind, o.record) || o.code) + '? The same code will work again.')) return;
   return dispMove(b, [['mpl_put', o.kind + ':' + o.code, o.record], ['mpl_del', 'former:' + o.kind + ':' + o.code]], 'Access could not be given back. Please try again.');
 }
-function dispForget(o, b) {
+async function dispForget(o, b) {
   if (!confirm('Delete ' + (dispWho(o.kind, o.record) || o.code) + ' from this history? This cannot be undone.')) return;
-  return dispMove(b, [['mpl_del', 'former:' + o.kind + ':' + o.code]], 'This could not be deleted. Please try again.');
+  await dispMove(b, [['mpl_del', 'former:' + o.kind + ':' + o.code]], 'This could not be deleted. Please try again.');
+  if (o.kind === 'client') mplRpc('mpl_client_forget', { p_code: mplCode, p_client: o.code }).catch(e => console.error('Forget', e));
 }
 
 function dispClientObj(code) { return cpGetClient(code || '') || (dispFormer('client', code) || {}).record || null; }
@@ -3820,7 +3739,7 @@ function dispPopulateClientDropdowns(extra) {
   const makeOptions = () => {
     if (!clients.length && !extra) return '<option value="">— No clients yet —</option>';
     return '<option value="">— Select client —</option>' + clients.map(c =>
-      `<option value="${c.code}">${c.companyName || 'Pending setup'} (${c.code})</option>`
+      `<option value="${c.code}">${c.companyName || 'Pending setup (' + c.code + ')'}</option>`
     ).join('');
   };
   document.getElementById('disp-load-client').innerHTML = makeOptions();
@@ -3898,30 +3817,47 @@ function dispLogout() {
   if (mplRole === 'dispatch' && mplCode) mplRpc('mpl_client_logout', { p_code: mplCode }).catch(e => console.error('Logout', e));
   mplForget('dispatch'); pmShow('dispatch', 'ongoing'); mplKeep('mpl_disp_tab', '');
   dispShowScreen('disp-screen-gate');
-  ['access', 'first', 'recover'].forEach(k => { el('disp-' + k + '-code').value = ''; });
+  dispTemp = ''; el('disp-setup-code').value = '';
   auClean(el('au-dispatch')); auShow('dispatch', 'login'); dispChangeReset();
 }
-// Change my own code or password
-function dispChangeReset() {
-  el('my-login').reset(); auClean(el('my-login')); cpSay('my-err', '');
-  el('my-login').hidden = false; el('my-done').hidden = true; el('my-key').textContent = '';
+// One code to enter. The first code, or a temporary one, asks to choose your own.
+let dispTemp = '';
+async function dispEnter(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn'), code = el('disp-access-code').value.trim();
+  btn.disabled = true; btn.textContent = 'One moment…'; cpSay('disp-login-err', '');
+  try {
+    const x = await mplRpc('mpl_dispatch_enter', { p_code: code }) || {};
+    if (x.ok) { auUnlock('dispatch'); auClean(el('au-dispatch')); }
+    if (x.setup) { dispTemp = code; cpSay('disp-setup-err', ''); auShow('dispatch', 'setup'); }
+    else if (x.ok) await dispOpen(x.token);
+    else if (x.reason === 'locked') auLock('dispatch', x.wait);
+    else cpSay('disp-login-err', 'This code is not right.' + cpLeft(x));
+  } catch(err) { console.error('Dispatch login', err); cpSay('disp-login-err', 'Connection problem. Please try again.'); }
+  btn.disabled = false; btn.textContent = 'Enter Dispatch';
 }
+async function dispSetup(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn');
+  btn.disabled = true; cpSay('disp-setup-err', '');
+  try {
+    const x = await mplRpc('mpl_dispatch_setup', { p_temp: dispTemp, p_code: el('disp-setup-code').value }) || {};
+    if (x.ok) { dispTemp = ''; el('disp-setup-code').value = ''; await dispOpen(x.token); }
+    else if (x.reason === 'locked') auLock('dispatch', x.wait);
+    else cpSay('disp-setup-err', AU_CODE[x.reason] || 'The first code no longer works. Please start again.');
+  } catch(err) { console.error('Dispatch setup', err); cpSay('disp-setup-err', 'Connection problem. Please try again.'); }
+  btn.disabled = false;
+}
+function dispChangeReset() { el('my-login').reset(); auClean(el('my-login')); cpSay('my-err', ''); el('my-done').hidden = true; }
 async function dispChange(e) {
   e.preventDefault();
-  const code = el('my-code').value.trim(), pass = el('my-pass').value, btn = e.target.querySelector('.btn');
-  if (!code && !pass) { cpSay('my-err', 'Type a new code, a new password, or both.'); return; }
-  if (pass !== el('my-again').value) { cpSay('my-err', 'The two new passwords are not the same.'); return; }
-  btn.disabled = true; cpSay('my-err', '');
+  const btn = e.target.querySelector('.btn');
+  btn.disabled = true; cpSay('my-err', ''); el('my-done').hidden = true;
   try {
-    const x = await mplRpc('mpl_dispatch_change', { p_code: mplCode, p_password: el('my-now').value, p_new_code: code, p_new_password: pass }) || {};
-    if (x.ok) {
-      if (x.token) { mplCode = x.token; mplKeep('mpl_login_dispatch', x.token); }
-      auClean(el('my-login')); el('my-login').hidden = true; el('my-done').hidden = false;
-      el('my-key').textContent = x.recovery || ''; el('my-key').hidden = el('my-copy').hidden = !x.recovery;
-      el('my-done-text').textContent = 'Saved.' + (x.recovery ? ' This is your new recovery code. The old one no longer works. Keep it somewhere safe, we show it only this once.' : ' Use your new code next time.');
-    } else cpSay('my-err', x.reason === 'wrong' ? 'Your current password is not right.' + (x.left ? ' ' + x.left + (x.left === 1 ? ' try' : ' tries') + ' left.' : '')
-      : x.reason === 'locked' ? 'Too many tries. Please wait ' + Math.ceil(x.wait / 60) + ' minutes.' : AU_WHY[x.reason] || 'Please try again.');
-  } catch(x) { console.error('My login', x); cpSay('my-err', 'Connection problem. Please try again.'); }
+    const x = await mplRpc('mpl_dispatch_change', { p_code: mplCode, p_now: el('my-now').value, p_new: el('my-code').value }) || {};
+    if (x.ok) { mplCode = x.token; mplKeep('mpl_login_dispatch', x.token); dispChangeReset(); el('my-done').hidden = false; }
+    else cpSay('my-err', x.reason === 'locked' ? 'Too many tries. Please wait 3 minutes.' : AU_CODE[x.reason] || 'Your current code is not right.' + cpLeft(x));
+  } catch(err) { console.error('My code', err); cpSay('my-err', 'Connection problem. Please try again.'); }
   btn.disabled = false;
 }
 
@@ -3974,10 +3910,10 @@ function dispRefreshLoads() {
   mplQueue = mplQueue.then(async () => {
     const rows = mplClean(await mplRpc('mpl_pull', { p_role: 'dispatch', p_code: mplCode }));
     if (mplRole !== 'dispatch') return;
-    const live = k => k.indexOf('load:') === 0 || k.indexOf('invoices:') === 0;
+    const live = k => /^(load|invoices|client|driver|former):/.test(k);
     Object.keys(mplCache).forEach(k => { if (live(k)) { delete mplCache[k]; delete mplSent[k]; } });
     rows.forEach(x => { if (live(x.key)) { mplCache[x.key] = x.value; mplSent[x.key] = JSON.stringify(x.value); } });
-    dispRenderLoadList();
+    dispRenderLoadList(); dispRenderClientList(); dispRenderDriverList();
   }).catch(e => console.error('Refresh failed', e));
 }
 function dispDashVisible() {
